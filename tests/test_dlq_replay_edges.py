@@ -1,0 +1,37 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+from telemetry.dlq_replay import (
+    _build_export_record,
+    _matches_reason,
+    extract_replay_payload,
+    parse_dlq_envelope,
+)
+
+
+def test_parse_dlq_envelope_handles_bytes_dict_and_invalid() -> None:
+    raw = json.dumps({"source_topic": "sensor-telemetry", "error": "validation"}).encode("utf-8")
+    parsed = parse_dlq_envelope(raw)
+    assert parsed is not None
+    assert parsed["source_topic"] == "sensor-telemetry"
+    assert parse_dlq_envelope("{bad json") is None
+    assert parse_dlq_envelope(None) is None
+
+
+def test_extract_replay_payload_and_reason_filter() -> None:
+    env = {
+        "source_topic": "sensor-telemetry",
+        "error": "Sink write failed after retries: timeout",
+        "raw_payload": json.dumps({"sensor_id": "s-42", "timestamp": 10.0, "value": 3.5}),
+    }
+    key, payload = extract_replay_payload(env)
+    assert key == "s-42"
+    assert isinstance(payload, dict) and payload["value"] == 3.5
+    assert _matches_reason(env, "timeout") is True
+    assert _matches_reason(env, "validation") is False
+    rec = _build_export_record(SimpleNamespace(offset=7), env)
+    assert rec["dlq_offset"] == 7
+    assert rec["replay_key"] == "s-42"

@@ -128,3 +128,19 @@ def test_non_object_json_root_returns_nonzero(
 
     assert rc == 1
     assert captured.out.strip() != ""
+
+
+def test_non_object_schema_root_returns_nonzero(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    main = _load_validate_handover_main()
+    schema_file = tmp_path / "list_schema.json"
+    schema_file.write_text("[1, 2, 3]", encoding="utf-8")
+    payload_file = tmp_path / "payload.json"
+    payload_file.write_text('{"status": "ok"}', encoding="utf-8")
+
+    rc = main([str(payload_file), "--schema", str(schema_file)])
+    captured = capsys.readouterr()
+
+    assert rc == 1
+    assert "schema root must be a JSON object" in captured.out
