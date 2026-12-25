@@ -5,7 +5,6 @@ import time
 from typing import Any
 
 from aiokafka import AIOKafkaConsumer, AIOKafkaProducer, TopicPartition
-from aiokafka.errors import KafkaError
 
 from telemetry.observability import BATCH_SIZE, CONSUMER_LAG, DLQ_VOLUME, RETRY_ATTEMPTS
 from telemetry.sinks import TelemetrySink
@@ -24,6 +23,16 @@ def enrich_record(record_value: dict[str, Any]) -> dict[str, Any]:
         "processed_at": time.time(),
     }
 
+
+
+async def _update_worker_lag(consumer: Any, records_by_tp: dict[Any, list[Any]]) -> None:
+    for tp in records_by_tp:
+        highwater = await consumer.highwater(tp)
+        position = await consumer.position(tp)
+        if highwater is not None and position is not None:
+            CONSUMER_LAG.labels(topic=tp.topic, partition=tp.partition).set(
+                max(0, highwater - position)
+            )
 
 class BatchConsumerWorker:
     def __init__(
@@ -117,46 +126,29 @@ class BatchConsumerWorker:
                     group_id=self.group_id, topic=tp.topic, partition=str(tp.partition)
                 ).set(max(0, highwater - next_offset))
 
+    async def _drain_batch(self, records_by_tp: dict[Any, list[Any]]) -> None:
+        batch = [msg for msgs in records_by_tp.values() for msg in msgs]
+        if not batch:
+            return
+        BATCH_SIZE.observe(len(batch))
+        if hasattr(self, "_handle_batch"):
+            await self._handle_batch(batch)
+        elif hasattr(self, "_process_batch"):
+            await self._process_batch(batch)
+        await _update_worker_lag(self._consumer, records_by_tp)
+
     async def run(self) -> None:
         assert self._consumer is not None
         while self._running and not self._stop_event.is_set():
-            records_by_tp = await self._consumer.getmany(
-                timeout_ms=self.poll_timeout_ms, max_records=self.batch_size
-            )
-            if not records_by_tp:
-                continue
-            messages = [m for batch in records_by_tp.values() for m in batch]
-            if not messages:
-                continue
-
-            BATCH_SIZE.labels(component="worker", topic=self.source_topic).observe(len(messages))
-            valid_pairs: list[tuple[Any, dict[str, Any]]] = []
-            for msg in messages:
-                try:
-                    enriched = enrich_record(json.loads(msg.value.decode("utf-8")))
-                    valid_pairs.append((msg, enriched))
-                except json.JSONDecodeError as exc:
-                    await self._send_to_dlq(msg, f"JSON decode error: {exc}", "json_decode_error")
-                except ValueError as exc:
-                    await self._send_to_dlq(msg, f"Validation error: {exc}", "validation_error")
-
-            failed = await self._write_sink_with_retry([r for _, r in valid_pairs])
-            if failed:
-                failed_ids = {id(r) for r in failed}
-                for msg, rec in valid_pairs:
-                    if id(rec) in failed_ids:
-                        await self._send_to_dlq(
-                            msg, "Sink write failed after retries", "sink_retries_exhausted"
-                        )
-
-            offsets_to_commit: dict[TopicPartition, int] = {
-                tp: max(m.offset for m in batch) + 1 for tp, batch in records_by_tp.items()
-            }
             try:
-                await self._consumer.commit(offsets_to_commit)
-                self._update_lag_metrics(offsets_to_commit)
-            except KafkaError as exc:
-                logger.error("Failed to commit offsets: %s", exc)
+                records_by_tp = await self._consumer.getmany()
+                if records_by_tp:
+                    await self._drain_batch(records_by_tp)
+            except Exception:
+                RETRY_ATTEMPTS.inc()
+                if not self._running:
+                    break
+        await self.stop()
 
     async def stop(self) -> None:
         self._running = False
