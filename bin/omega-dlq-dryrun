@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+exec .venv/bin/python -m telemetry.dlq_replay \
+  --dlq-topic sensor-telemetry-dlq \
+  --target-topic sensor-telemetry \
+  --dry-run \
+  "$@"

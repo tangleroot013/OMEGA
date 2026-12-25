@@ -1,4 +1,4 @@
-.PHONY: venv lint test check ci
+.PHONY: venv lint test check ci status
 
 VENV ?= .venv
 PYTHON := $(VENV)/bin/python
@@ -21,3 +21,6 @@ test:
 	$(PYTEST) -v
 
 ci: check lint test
+
+status:
+	./bin/omega-status
