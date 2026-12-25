@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+.venv/bin/ruff check .
+.venv/bin/ruff format --check .
+if [ -z "${PYTEST_CURRENT_TEST:-}" ]; then
+  .venv/bin/pytest -q
+fi

@@ -3,6 +3,8 @@ from __future__ import annotations
 import json
 from types import SimpleNamespace
 
+import pytest
+
 from telemetry.dlq_replay import (
     _build_export_record,
     _matches_reason,
@@ -61,3 +63,57 @@ def test_extract_replay_payload_keys_and_fallback() -> None:
     raw_key, raw_val = extract_replay_payload({"raw_payload": "plain-string-payload"})
     assert raw_key is None
     assert raw_val == "plain-string-payload"
+
+
+@pytest.mark.asyncio
+async def test_process_single_message_dry_run_and_filter() -> None:
+    import json
+    from types import SimpleNamespace
+
+    from telemetry.dlq_replay import ReplayStats, _process_single_message
+
+    stats = ReplayStats()
+    msg_ok = SimpleNamespace(
+        offset=1,
+        value=json.dumps({"error": "timeout", "payload": {"id": "s1"}}).encode("utf-8"),
+    )
+    msg_skip = SimpleNamespace(
+        offset=2,
+        value=json.dumps({"error": "schema_err", "payload": {"id": "s2"}}).encode("utf-8"),
+    )
+
+    await _process_single_message(
+        msg_ok,
+        target_topic="out",
+        reason_filter="timeout",
+        dry_run=True,
+        export_fh=None,
+        producer=None,
+        stats=stats,
+    )
+    await _process_single_message(
+        msg_skip,
+        target_topic="out",
+        reason_filter="timeout",
+        dry_run=True,
+        export_fh=None,
+        producer=None,
+        stats=stats,
+    )
+
+    assert stats.inspected == 2
+    assert stats.matched == 1
+    assert stats.replayed == 1
+    assert stats.skipped == 1
+
+
+def test_build_export_record_includes_offset_and_error() -> None:
+    from types import SimpleNamespace
+
+    from telemetry.dlq_replay import _build_export_record
+
+    msg = SimpleNamespace(offset=42)
+    record = _build_export_record(msg, {"error": "bad payload", "payload": {"id": 9}})
+    assert isinstance(record, dict)
+    assert record["dlq_offset"] == 42
+    assert record["error"] == "bad payload"

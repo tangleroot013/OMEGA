@@ -22,16 +22,24 @@ if not path.is_file():
 
 reasons = Counter()
 total = 0
+malformed = 0
 with path.open(encoding="utf-8") as fh:
-    for line in fh:
-        line = line.strip()
-        if not line:
+    for line_no, raw_line in enumerate(fh, start=1):
+        cleaned = raw_line.strip()
+        if not cleaned:
+            continue
+        try:
+            row = json.loads(cleaned)
+        except ValueError:
+            malformed += 1
+            print(f"Warning: skipping malformed JSON at line {line_no}", file=sys.stderr)
             continue
         total += 1
-        row = json.loads(line)
         reasons[str(row.get("error") or "unknown")] += 1
 
 print(f"Exported DLQ records: {total}")
+if malformed:
+    print(f"Malformed lines skipped: {malformed}")
 for reason, count in reasons.most_common():
     print(f"  * {count}x: {reason}")
 PYEOF

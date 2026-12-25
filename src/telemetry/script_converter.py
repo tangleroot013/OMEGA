@@ -217,3 +217,16 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def summarize_script_batch(
+    items: list[dict[str, Any]],
+    *,
+    text_field: str = "text",
+) -> dict[str, int]:
+    """Count detected Unicode script families across a batch of records."""
+    counts: dict[str, int] = {}
+    for item in items:
+        family = detect_script_family(str(item.get(text_field, "")))
+        counts[family] = counts.get(family, 0) + 1
+    return counts
