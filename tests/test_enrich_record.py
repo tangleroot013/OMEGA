@@ -13,3 +13,9 @@ def test_enrich_record_adds_metadata_and_rejects_missing_fields() -> None:
 
     with pytest.raises(ValueError, match="Missing required fields"):
         enrich_record({"sensor_id": "s-1"})
+
+
+def test_enrich_record_preserves_extra_fields() -> None:
+    rec = enrich_record({"sensor_id": "s-9", "timestamp": 100.0, "value": 7.5, "unit": "C"})
+    assert rec["unit"] == "C"
+    assert rec["enriched"] is True

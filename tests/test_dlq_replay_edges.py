@@ -39,3 +39,10 @@ def test_extract_replay_payload_and_reason_filter() -> None:
 def test_parse_dlq_envelope_rejects_non_dict_json() -> None:
     assert parse_dlq_envelope("[1, 2, 3]") is None
     assert parse_dlq_envelope({"already": "dict"}) == {"already": "dict"}
+
+
+def test_matches_reason_and_export_fallback_fields() -> None:
+    env = {"error": "Sink write failed: connection reset"}
+    assert _matches_reason(env, None) is True
+    assert _matches_reason(env, "connection reset") is True
+    assert _matches_reason(env, "schema mismatch") is False
