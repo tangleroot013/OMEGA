@@ -15,6 +15,7 @@ check:
 
 lint:
 	$(RUFF) check .
+	$(RUFF) format --check .
 
 test:
 	$(PYTEST) -v

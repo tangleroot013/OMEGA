@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "unknown")"
+dirty="$(git status --short 2>/dev/null | wc -l | tr -d ' ')"
+
+echo "=== OMEGA Workspace Status ==="
+echo "Branch: $branch | Uncommitted entries: $dirty"
+
+if git rev-parse --verify origin/main >/dev/null 2>&1; then
+  counts="$(git rev-list --left-right --count origin/main...HEAD 2>/dev/null || echo "0 0")"
+  echo "Sync (origin/main...HEAD): $counts"
+fi
+
+if [ -x ".venv/bin/pytest" ]; then
+  echo "Virtualenv: .venv ready (Python $(.venv/bin/python -V 2>&1 | awk '{print $2}'))"
+else
+  echo "Virtualenv: missing .venv -> Next step: run 'make venv'"
+fi
+
+echo "Quick commands:"
+echo "  * Dry-run DLQ replay: .venv/bin/python -m telemetry.dlq_replay --dlq-topic sensor-telemetry-dlq --target-topic sensor-telemetry --dry-run"
+echo "  * Format & lint:      .venv/bin/ruff format . && .venv/bin/ruff check ."
+echo "  * Run tests:          .venv/bin/pytest"
