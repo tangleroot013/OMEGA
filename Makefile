@@ -1,0 +1,22 @@
+.PHONY: venv lint test check ci
+
+VENV ?= .venv
+PYTHON := $(VENV)/bin/python
+RUFF := $(VENV)/bin/ruff
+PYTEST := $(VENV)/bin/pytest
+
+venv:
+	python3 -m venv $(VENV)
+	$(PYTHON) -m pip install --upgrade pip setuptools wheel
+	$(PYTHON) -m pip install -e ".[dev]" pytest-asyncio
+
+check:
+	bash -n .devcontainer/postCreate.sh
+
+lint:
+	$(RUFF) check .
+
+test:
+	$(PYTEST) -v
+
+ci: check lint test

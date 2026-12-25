@@ -1,0 +1,121 @@
+name: "Handover JSON Validator"
+description: "Validate handover.json artifacts against a JSON Schema with optional strict warning enforcement and multi-path discovery."
+author: "tangleroot013"
+
+branding:
+  icon: "check-circle"
+  color: "blue"
+
+inputs:
+  handover-path:
+    description: "Path to a handover.json file, directory, or wildcard/glob pattern (e.g., '**/handover.json')."
+    required: false
+    default: "handover.json"
+  schema-path:
+    description: "Path to the JSON Schema file used for validation."
+    required: false
+    default: ".github/schemas/handover-schema.json"
+  fail-on-warnings:
+    description: "Fail the step when validation warnings are emitted ('true' or 'false')."
+    required: false
+    default: "false"
+  python-version:
+    description: "Python version provisioned by actions/setup-python@v5."
+    required: false
+    default: "3.11"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+        cache: "pip"
+        cache-dependency-path: "${{ github.action_path }}/requirements.txt"
+
+    - name: Install Python dependencies
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        REQ_FILE="${ACTION_PATH}/requirements.txt"
+        WHEELHOUSE_DIR="${ACTION_PATH}/.wheelhouse"
+
+        if [[ -d "${WHEELHOUSE_DIR}" ]] && compgen -G "${WHEELHOUSE_DIR}/*.whl" >/dev/null; then
+          python -m pip install --no-index --find-links="${WHEELHOUSE_DIR}" -r "${REQ_FILE}"
+        else
+          python -m pip install --upgrade pip
+          python -m pip install -r "${REQ_FILE}"
+        fi
+
+    - name: Stage validator script and JSON schema (with curl fallback)
+      id: stage
+      shell: bash
+      env:
+        ACTION_PATH: ${{ github.action_path }}
+        WORKSPACE_DIR: ${{ github.workspace }}
+        INPUT_SCHEMA: ${{ inputs.schema-path }}
+        RAW_BASE_URL: "https://raw.githubusercontent.com/tangleroot013/handover-validator/v1"
+      run: |
+        set -euo pipefail
+        STAGE_DIR="${RUNNER_TEMP}/handover-validator"
+        SCRIPT_DEST="${STAGE_DIR}/validate_handover.py"
+        SCHEMA_DEST="${STAGE_DIR}/handover-schema.json"
+
+        mkdir -p "${STAGE_DIR}"
+
+        if [[ -f "${ACTION_PATH}/scripts/validate_handover.py" ]]; then
+          cp "${ACTION_PATH}/scripts/validate_handover.py" "${SCRIPT_DEST}"
+        else
+          curl --fail --silent --show-error --location --retry 3 --retry-delay 2 \
+            "${RAW_BASE_URL}/scripts/validate_handover.py" -o "${SCRIPT_DEST}"
+        fi
+
+        RESOLVED_SCHEMA=""
+        if [[ -n "${INPUT_SCHEMA}" ]]; then
+          if [[ -f "${INPUT_SCHEMA}" ]]; then
+            RESOLVED_SCHEMA="${INPUT_SCHEMA}"
+          elif [[ -f "${WORKSPACE_DIR}/${INPUT_SCHEMA}" ]]; then
+            RESOLVED_SCHEMA="${WORKSPACE_DIR}/${INPUT_SCHEMA}"
+          fi
+        fi
+
+        if [[ -n "${RESOLVED_SCHEMA}" ]]; then
+          cp "${RESOLVED_SCHEMA}" "${SCHEMA_DEST}"
+        elif [[ -f "${ACTION_PATH}/schemas/handover-schema.json" ]]; then
+          cp "${ACTION_PATH}/schemas/handover-schema.json" "${SCHEMA_DEST}"
+        else
+          curl --fail --silent --show-error --location --retry 3 --retry-delay 2 \
+            "${RAW_BASE_URL}/schemas/handover-schema.json" -o "${SCHEMA_DEST}"
+        fi
+
+        echo "script_path=${SCRIPT_DEST}" >> "${GITHUB_OUTPUT}"
+        echo "schema_path=${SCHEMA_DEST}" >> "${GITHUB_OUTPUT}"
+
+    - name: Validate handover artifacts
+      shell: bash
+      env:
+        WORKSPACE_DIR: ${{ github.workspace }}
+        HANDOVER_PATH: ${{ inputs.handover-path }}
+        FAIL_ON_WARNINGS: ${{ inputs.fail-on-warnings }}
+        SCRIPT_PATH: ${{ steps.stage.outputs.script_path }}
+        SCHEMA_PATH: ${{ steps.stage.outputs.schema_path }}
+      run: |
+        set -euo pipefail
+        ARGS=(
+          "--workspace" "${WORKSPACE_DIR}"
+          "--path" "${HANDOVER_PATH}"
+          "--schema" "${SCHEMA_PATH}"
+        )
+
+        if [[ "${HANDOVER_PATH}" == *"*"* || "${HANDOVER_PATH}" == *"?"* || "${HANDOVER_PATH}" == *"["* ]]; then
+          ARGS+=("--all-repos")
+        fi
+
+        if [[ "${FAIL_ON_WARNINGS}" == "true" ]]; then
+          ARGS+=("--fail-on-warnings")
+        fi
+
+        python "${SCRIPT_PATH}" "${ARGS[@]}"

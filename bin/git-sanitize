@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  echo "❌ Not inside a Git repository."
+  exit 1
+fi
+
+BACKUP_BRANCH="backup-before-sanitize-$(date +%Y%m%d-%H%M%S)"
+echo "📦 Creating safety backup branch: $BACKUP_BRANCH"
+git branch "$BACKUP_BRANCH"
+
+TARGETS=(".env" ".git-credentials" ".npmrc" ".claude.json")
+
+echo "🧹 Scrubbing ${TARGETS[*]} from Git history..."
+FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch --force --index-filter \
+  "git rm --cached --ignore-unmatch ${TARGETS[*]}" \
+  --prune-empty --tag-name-filter cat -- --all
+
+rm -rf .git/refs/original/
+git reflog expire --expire=now --all
+git gc --prune=now --aggressive
+
+echo "✅ History scrubbed locally. Review 'git log' before running 'git push --force --all'."

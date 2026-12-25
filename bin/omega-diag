@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""OMEGA fast parallel diagnostic tool supporting human and --json output."""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import platform
+import shutil
+import socket
+import subprocess
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+
+
+def check_tcp_dns(host: str = "1.1.1.1", port: int = 53, timeout: float = 1.5) -> dict:
+    try:
+        with socket.create_connection((host, port), timeout=timeout):
+            return {"reachable": True, "target": f"{host}:{port}", "timeout_s": timeout}
+    except OSError as exc:
+        return {"reachable": False, "target": f"{host}:{port}", "error": str(exc)}
+
+
+def check_disk(path: Path) -> dict:
+    usage = shutil.disk_usage(path)
+    free_pct = round((usage.free / usage.total) * 100, 2) if usage.total else 0.0
+    return {
+        "path": str(path),
+        "free_pct": free_pct,
+        "free_gb": round(usage.free / (1024**3), 2),
+        "passes_15pct_budget": free_pct >= 15.0,
+    }
+
+
+def check_path_duplicates() -> dict:
+    raw_entries = [p for p in os.environ.get("PATH", "").split(":") if p]
+    seen = set()
+    dups = []
+    for entry in raw_entries:
+        if entry in seen:
+            dups.append(entry)
+        seen.add(entry)
+    return {"total_entries": len(raw_entries), "duplicates": dups, "duplicate_count": len(dups)}
+
+
+def check_git_root(cwd: Path) -> dict:
+    try:
+        res = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            cwd=cwd,
+            capture_output=True,
+            text=True,
+            timeout=1.5,
+            check=False,
+        )
+        if res.returncode == 0:
+            return {"in_git_repo": True, "toplevel": res.stdout.strip()}
+    except Exception:
+        pass
+    return {"in_git_repo": False, "toplevel": None}
+
+
+def run_diagnostics(workspace: Path) -> dict:
+    results: dict = {
+        "host": {
+            "node": platform.node(),
+            "system": platform.system(),
+            "release": platform.release(),
+            "machine": platform.machine(),
+            "shell": os.environ.get("SHELL", "unknown"),
+        },
+        "path": check_path_duplicates(),
+    }
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = {
+            pool.submit(check_tcp_dns): "network_dns",
+            pool.submit(check_disk, workspace): "disk_workspace",
+            pool.submit(check_disk, Path.home()): "disk_home",
+            pool.submit(check_git_root, workspace): "git",
+        }
+        for fut in as_completed(futures):
+            key = futures[fut]
+            try:
+                results[key] = fut.result(timeout=2.0)
+            except Exception as exc:
+                results[key] = {"error": str(exc)}
+
+    return results
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="OMEGA Parallel Environment Diagnostic")
+    parser.add_argument("--json", action="store_true", help="Emit JSON output")
+    parser.add_argument("--workspace", type=Path, default=Path.cwd(), help="Target directory")
+    args = parser.parse_args()
+
+    report = run_diagnostics(args.workspace)
+    if args.json:
+        print(json.dumps(report, indent=2))
+        return
+
+    print("=== OMEGA Parallel Diagnostic ===")
+    print(f"Host       : {report['host']['node']} ({report['host']['machine']}) | Shell: {report['host']['shell']}")
+    print(f"DNS Reach  : {report['network_dns']}")
+    print(f"Workspace  : {report['disk_workspace']}")
+    print(f"Home Disk  : {report['disk_home']}")
+    print(f"PATH Dups  : {report['path']['duplicate_count']} duplicate(s)")
+    print(f"Git Repo   : {report['git']}")
+
+
+if __name__ == "__main__":
+    main()

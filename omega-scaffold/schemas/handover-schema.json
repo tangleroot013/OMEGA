@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Software System Handover Artifact",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "system_name",
+    "release_version",
+    "handover_stage",
+    "owners",
+    "signoffs"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "system_name": { "type": "string", "minLength": 1 },
+    "release_version": { "type": "string", "minLength": 1 },
+    "handover_stage": {
+      "type": "string",
+      "enum": [
+        "requirements_to_design",
+        "implementation_to_testing",
+        "acceptance_to_maintenance",
+        "operational_closure"
+      ]
+    },
+    "owners": {
+      "type": "object",
+      "required": ["development_lead", "maintenance_lead"],
+      "properties": {
+        "development_lead": { "type": "string", "minLength": 1 },
+        "maintenance_lead": { "type": "string", "minLength": 1 },
+        "release_manager": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "runbook_url": { "type": "string", "minLength": 1 },
+    "rollout_plan": { "type": "string", "minLength": 1 },
+    "signoffs": {
+      "type": "object",
+      "required": ["maintenance_lead_approved"],
+      "properties": {
+        "maintenance_lead_approved": { "type": "boolean" },
+        "approved_at": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

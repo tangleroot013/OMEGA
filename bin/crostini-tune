@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "⚙️ Tuning ChromeOS Crostini (penguin) container..."
+
+if ! command -v qemu-aarch64-static qemu-arm-static box64 box86 >/dev/null 2>&1; then
+  echo "🔇 Masking unsupported systemd-binfmt.service..."
+  sudo systemctl mask systemd-binfmt.service >/dev/null 2>&1 || true
+  sudo systemctl reset-failed systemd-binfmt.service >/dev/null 2>&1 || true
+fi
+
+echo "🧹 Cleaning APT and Python __pycache__ artifacts..."
+sudo apt-get clean
+find "$HOME" -type d \( -name "__pycache__" -o -name ".pytest_cache" \) -exec rm -rf {} + 2>/dev/null || true
+
+if command -v docker >/dev/null 2>&1; then
+  echo "🐳 Pruning dangling Docker resources..."
+  docker system prune -f --volumes >/dev/null 2>&1 || true
+fi
+
+echo "✅ Crostini optimization complete."

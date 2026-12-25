@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "system_name": "omega-telemetry",
+  "release_version": "0.1.0",
+  "handover_stage": "acceptance_to_maintenance",
+  "owners": {
+    "development_lead": "dev@example.org",
+    "maintenance_lead": "ops@example.org"
+  },
+  "runbook_url": "https://example.org/runbooks/omega-telemetry",
+  "rollout_plan": "Staged rollout with automated health checks",
+  "signoffs": {
+    "maintenance_lead_approved": true
+  }
+}

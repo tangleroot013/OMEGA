@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+OMEGA_DIR="${OMEGA_DIR:-$HOME/omega}"
+SKILL_DIR="$OMEGA_DIR/.gemini/skills/artifact-review"
+TARGET_DIR="${1:-$OMEGA_DIR}"
+
+bash "$SKILL_DIR/scripts/verify_artifact_bundle.sh" "$TARGET_DIR"
+bash "$SKILL_DIR/tests/test_verify_artifact_bundle.sh"
+bash "$SKILL_DIR/tests/test_audit_review_manifest.sh"

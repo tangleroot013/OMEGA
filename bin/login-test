@@ -1,0 +1,17 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+echo "🧪 [1/2] Checking Zsh syntax (zsh -n)..."
+zsh -n "$HOME/.zshrc"
+echo "✅ Syntax OK"
+
+echo "🧪 [2/2] Testing pure login initialization (zsh -lic)..."
+stderr_out=$(zsh -lic 'print -r -- "✅ Login shell initialized"' 2>&1 >/dev/null)
+
+if [[ -n "$stderr_out" ]]; then
+  echo "❌ Warnings detected on stderr:"
+  print -r -- "$stderr_out"
+  exit 1
+fi
+
+echo "✅ Pure Login verified (0 nounset warnings). Quack!"

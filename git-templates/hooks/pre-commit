@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if git diff --cached --name-only | grep -qE '(^|/)\.(env|git-credentials|npmrc|claude\.json)$|\.(key|pem|cer|jks|enc)$'; then
+  echo "❌ OPSEC BLOCK: Sensitive credential or key file staged for commit."
+  exit 1
+fi
+
+if git diff --cached -U0 | grep -E '^\+' | grep -vqE '^\+\+\+' | grep -qiE '(api[_-]?key|access[_-]?key|secret[_-]?key|password|token)\s*[:=]\s*["'\'']?[A-Za-z0-9_\-]{12,}'; then
+  echo "❌ OPSEC BLOCK: Potential hardcoded secret detected in staged diff."
+  exit 1
+fi
+
+while IFS= read -r file; do
+  if [[ -f "$file" ]]; then
+    size=$(wc -c < "$file")
+    if (( size > 1048576 )); then
+      echo "❌ OPSEC BLOCK: File '$file' exceeds 1MB limit ($size bytes)."
+      exit 1
+    fi
+  fi
+done < <(git diff --cached --name-only --diff-filter=ACM)

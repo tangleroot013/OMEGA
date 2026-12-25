@@ -1,0 +1,2 @@
+- Author multi-line shell files with single-quoted heredocs (`cat <<'EOF'`) so variables do not expand unexpectedly.
+- Keep `.env`, `rclone.conf`, and private keys out of version control.

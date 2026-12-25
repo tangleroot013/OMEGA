@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+OMEGA_DIR="${OMEGA_DIR:-$HOME/omega}"
+SKILL_DIR="$OMEGA_DIR/.gemini/skills/artifact-review"
+
+mkdir -p \
+  "$OMEGA_DIR/bin" \
+  "$OMEGA_DIR/config/omega" \
+  "$OMEGA_DIR/config/router" \
+  "$OMEGA_DIR/config/zsh" \
+  "$OMEGA_DIR/docs/plans" \
+  "$OMEGA_DIR/git-templates/hooks" \
+  "$OMEGA_DIR/scripts" \
+  "$OMEGA_DIR/src/telemetry" \
+  "$OMEGA_DIR/tests" \
+  "$SKILL_DIR/references" \
+  "$SKILL_DIR/scripts" \
+  "$SKILL_DIR/tests"
+
+chmod +x \
+  "$OMEGA_DIR/bin/login-test" \
+  "$OMEGA_DIR/bin/omega-diag" \
+  "$OMEGA_DIR/bin/omega-diff-hunk-filter" \
+  "$OMEGA_DIR/bin/omega-dlq-replay" \
+  "$OMEGA_DIR/bin/omega-drift-watcher" \
+  "$OMEGA_DIR/bin/omega-media-contact-sheet" \
+  "$OMEGA_DIR/bin/omega-mermaid-linter" \
+  "$OMEGA_DIR/bin/omega-repair" \
+  "$OMEGA_DIR/bin/omega-review-policy-gate" \
+  "$OMEGA_DIR/bin/omega-review-session" \
+  "$OMEGA_DIR/bin/omega-snapshot-bundle" \
+  "$OMEGA_DIR/bin/omega-sync" \
+  "$OMEGA_DIR/git-templates/hooks/pre-commit" \
+  "$OMEGA_DIR/scripts/patch-zvm.py" \
+  "$OMEGA_DIR/scripts/recovery-backup.sh" \
+  "$SKILL_DIR/scripts/audit_review_manifest.py" \
+  "$SKILL_DIR/scripts/verify_artifact_bundle.sh" \
+  "$SKILL_DIR/tests/test_audit_review_manifest.sh" \
+  "$SKILL_DIR/tests/test_verify_artifact_bundle.sh" \
+  "$OMEGA_DIR/tests/test_review_session.sh"
+
+bash "$SKILL_DIR/scripts/verify_artifact_bundle.sh" "$OMEGA_DIR"
+bash "$SKILL_DIR/tests/test_verify_artifact_bundle.sh"
+bash "$SKILL_DIR/tests/test_audit_review_manifest.sh"
+bash "$OMEGA_DIR/tests/test_review_session.sh"

@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+OMEGA_DIR="${OMEGA_DIR:-$HOME/omega}"
+REMOTE="${OMEGA_SYNC_REMOTE:-origin}"
+BRANCH="${OMEGA_SYNC_BRANCH:-main}"
+PROBE_HOST="${OMEGA_PROBE_HOST:-github.com}"
+PROBE_PORT="${OMEGA_PROBE_PORT:-443}"
+PROBE_TIMEOUT="${OMEGA_PROBE_TIMEOUT:-3}"
+DRY_RUN=0
+AUTO_STASH=0
+STRATEGY="ff-only"
+
+usage() {
+  cat <<'USAGE'
+Usage: omega-sync [--dir PATH] [--remote NAME] [--branch NAME] [--rebase] [--autostash] [--dry-run]
+USAGE
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --dir) OMEGA_DIR="$2"; shift 2 ;;
+    --remote) REMOTE="$2"; shift 2 ;;
+    --branch) BRANCH="$2"; shift 2 ;;
+    --rebase) STRATEGY="rebase"; shift ;;
+    --autostash) AUTO_STASH=1; shift ;;
+    --dry-run) DRY_RUN=1; shift ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "Unknown option: $1" >&2; exit 2 ;;
+  esac
+done
+
+[[ -d "$OMEGA_DIR" ]] || { echo "Missing dir: $OMEGA_DIR" >&2; exit 1; }
+git -C "$OMEGA_DIR" rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "Not a git repo: $OMEGA_DIR" >&2; exit 1; }
+REPO_ROOT="$(git -C "$OMEGA_DIR" rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+git remote get-url "$REMOTE" >/dev/null 2>&1 || { echo "Missing remote: $REMOTE" >&2; exit 1; }
+
+if ! python3 - "$PROBE_HOST" "$PROBE_PORT" "$PROBE_TIMEOUT" <<'PYEOF' 2>/dev/null
+import socket, sys
+with socket.create_connection((sys.argv[1], int(sys.argv[2])), timeout=float(sys.argv[3])):
+    pass
+PYEOF
+then
+  echo "Offline (${PROBE_HOST}:${PROBE_PORT}); skipping sync."
+  exit 0
+fi
+
+git fetch --prune "$REMOTE" "$BRANCH"
+REMOTE_REF="refs/remotes/${REMOTE}/${BRANCH}"
+git show-ref --verify --quiet "$REMOTE_REF" || { echo "Missing ref: $REMOTE_REF" >&2; exit 1; }
+
+STASHED=0
+if ! git diff --quiet || ! git diff --cached --quiet || [[ -n "$(git ls-files --others --exclude-standard)" ]]; then
+  if [[ "$AUTO_STASH" -eq 1 && "$DRY_RUN" -eq 0 ]]; then
+    git stash push --include-untracked -m "omega-sync-$(date +%Y%m%d-%H%M%S)" >/dev/null
+    STASHED=1
+  elif [[ "$DRY_RUN" -eq 0 ]]; then
+    echo "Dirty working tree; commit, stash, or pass --autostash." >&2
+    exit 1
+  fi
+fi
+
+read -r BEHIND AHEAD < <(git rev-list --left-right --count "${REMOTE}/${BRANCH}...HEAD")
+if [[ "$DRY_RUN" -eq 1 ]]; then
+  echo "Dry-run: ${BEHIND} behind, ${AHEAD} ahead."
+  exit 0
+fi
+
+if [[ "$BEHIND" -eq 0 ]]; then
+  echo "Up to date (${AHEAD} ahead)."
+elif [[ "$AHEAD" -eq 0 ]]; then
+  git merge --ff-only "${REMOTE}/${BRANCH}"
+elif [[ "$STRATEGY" == "rebase" ]]; then
+  git rebase "${REMOTE}/${BRANCH}"
+else
+  echo "Diverged (${AHEAD} ahead, ${BEHIND} behind); use --rebase." >&2
+  exit 1
+fi
+
+if [[ "$STASHED" -eq 1 ]]; then
+  git stash pop >/dev/null
+fi

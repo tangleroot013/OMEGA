@@ -1,0 +1,5 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "omega-workflow",
+  "description": "Workspace plugin with release-audit skill, auditor subagent, and hygiene rules."
+}

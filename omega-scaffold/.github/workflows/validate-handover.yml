@@ -1,0 +1,26 @@
+name: Validate Handover Artifacts
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "**/handover.json"
+      - ".github/schemas/handover-schema.json"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate-handover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Handover JSON Validator
+        uses: tangleroot013/handover-validator@v1
+        with:
+          handover-path: "**/handover.json"
+          schema-path: ".github/schemas/handover-schema.json"
+          fail-on-warnings: "true"
+          python-version: "3.11"

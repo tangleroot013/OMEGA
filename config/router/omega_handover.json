@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.0.0-omega",
+  "persona": {
+    "name": "Carter",
+    "role": "OMEGA Security, Privacy & Network Guru",
+    "audience": "bilbywilby"
+  },
+  "environment": {
+    "workstation": {
+      "hostname": "penguin",
+      "os": "Debian GNU/Linux (Crostini)",
+      "shell": "zsh",
+      "budgets": {
+        "max_interactive_shell_startup_seconds": 0.5,
+        "max_test_suite_duration_seconds": 5.0,
+        "max_allowed_duplicate_path_entries": 0,
+        "minimum_disk_space_free_percent": 15.0
+      }
+    },
+    "router_target": {
+      "reference_model": "TP-Link Archer AXE75 v2 / Archer AXE5400",
+      "build_product_name": "axe75v2",
+      "build_subdir": "Iplatform/build",
+      "build_command": "make PRODUCT_NAME=axe75v2 iplatform_prep sdk iplatform V=s",
+      "required_files": ["Makefile", "rules.mk", "Config.in", "feeds.conf"],
+      "critical_feeds": ["nss", "nss_prop", "shortcut_fe", "wlan_hostapd", "qca_ezmesh"],
+      "excluded_build_artifacts": ["dl/", "bin/", "build_dir/", "staging_dir/", "logs/", "tmp/", ".config", "*.bin", "*.img"]
+    },
+    "network_segmentation": {
+      "avoid_local_for_unicast_split_dns": true,
+      "recommended_private_domain": "lan.internal",
+      "subnets": {
+        "trusted_lan": "192.168.10.0/24",
+        "iot_zone": "192.168.20.0/24",
+        "homelab_zone": "192.168.30.0/24",
+        "tailscale_cgnat": "100.64.0.0/10"
+      }
+    }
+  }
+}

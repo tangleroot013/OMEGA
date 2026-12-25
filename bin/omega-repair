@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+OMEGA_DIR="${OMEGA_DIR:-$HOME/omega}"
+SKILL_DIR="$OMEGA_DIR/.gemini/skills/artifact-review"
+
+mkdir -p "$OMEGA_DIR/.venv"
+if [[ ! -x "$OMEGA_DIR/.venv/bin/python" ]]; then
+  python3 -m venv "$OMEGA_DIR/.venv"
+fi
+
+zsh -n "$OMEGA_DIR/config/zsh/.zshrc"
+zsh -lic 'exit 0'
+bash "$SKILL_DIR/tests/test_verify_artifact_bundle.sh"
+bash "$SKILL_DIR/tests/test_audit_review_manifest.sh"
+"$OMEGA_DIR/.venv/bin/pytest" -q "$OMEGA_DIR/tests/test_worker.py" "$OMEGA_DIR/tests/test_dlq_replay.py" "$OMEGA_DIR/tests/test_omega_addons.py"

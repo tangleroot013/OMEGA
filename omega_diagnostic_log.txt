@@ -1,0 +1,316 @@
+========================================================================
+OMEGA DIAGNOSTIC LOG - Tue Dec 15 13:25:56 EST 2026
+========================================================================
+
+[1] SHELL ENVIRONMENT
+------------------------------------------------------------------------
+ZSH Version: zsh 5.9 (x86_64-debian-linux-gnu)
+NO_UNSET not explicitly set via setopt
+
+[2] LOCATING THE CULPRIT: zvm_define_widget
+------------------------------------------------------------------------
+Function definition not found in current directory.
+
+[3] SOURCE CODE DUMP: setup_omega_shell.sh
+------------------------------------------------------------------------
+#!/usr/bin/env bash
+set -euo pipefail
+
+OMEGA_DIR="${HOME}/omega"
+ZSHRC="${HOME}/.zshrc"
+MARKER="# >>> omega auto-cd >>>"
+
+echo "[1/3] Checking ~/.zshrc and zsh-vi-mode ordering..."
+touch "${ZSHRC}"
+
+if grep -qF "${MARKER}" "${ZSHRC}"; then
+  echo "[i] Auto-cd block already present in ${ZSHRC}."
+else
+  cat <<'ZSH_BLOCK' >> "${ZSHRC}"
+
+# >>> omega auto-cd >>>
+if [[ -o interactive && -d "${HOME}/omega" ]]; then
+  if [[ "${PWD}" == "${HOME}" || "${PWD}" == "/home/tangleroot013" ]]; then
+    cd "${HOME}/omega" || true
+  fi
+fi
+# <<< omega auto-cd <<<
+ZSH_BLOCK
+  echo "[+] Added auto-cd rule for ~/omega to ${ZSHRC}."
+fi
+
+if grep -rn "zvm_" "${ZSHRC}" "${HOME}/.zshrc.local" "${HOME}/.config/zsh" 2>/dev/null; then
+  echo "[!] Found zvm_* entries above. Ensure ZVM_* options are set BEFORE sourcing zsh-vi-mode, and source zsh-vi-mode BEFORE zsh-autosuggestions or zsh-syntax-highlighting."
+else
+  echo "[OK] No conflicting zvm_* entries found."
+fi
+
+echo "[2/3] Checking git status in ${OMEGA_DIR}..."
+if [[ -d "${OMEGA_DIR}" ]]; then
+  (
+    cd "${OMEGA_DIR}"
+    git status -sb
+  )
+else
+  echo "[!] Directory ${OMEGA_DIR} does not exist yet."
+  exit 1
+fi
+
+echo "[3/3] Running pytest safely in ${OMEGA_DIR}..."
+(
+  cd "${OMEGA_DIR}"
+  if python3 -m pytest --version >/dev/null 2>&1; then
+    PYTHONPATH="${OMEGA_DIR}/src:${OMEGA_DIR}" python3 -m pytest -v
+  else
+    echo "[!] pytest is not installed in this Python environment."
+  fi
+)
+
+[4] SEARCHING FOR SOURCED FILES
+------------------------------------------------------------------------
+  echo "[!] Found zvm_* entries above. Ensure ZVM_* options are set BEFORE sourcing zsh-vi-mode, and source zsh-vi-mode BEFORE zsh-autosuggestions or zsh-syntax-highlighting."
+
+[5] GLOBAL ZSH CONFIGS
+------------------------------------------------------------------------
+--- File: /home/tangleroot013/.zshrc ---
+# ==============================================================================
+# .zshrc — OMEGA Chromebook Crostini Power-User Shell (nounset-zero-warnings)
+# ==============================================================================
+
+# 1. Nounset Guards & Strict Parameter Checking
+[[ -r "$HOME/.config/zsh/00-nounset-guards.zsh" ]] && source "$HOME/.config/zsh/00-nounset-guards.zsh"
+setopt NO_UNSET
+
+# 2. Environment & XDG Base Directories
+export EDITOR="${EDITOR:-nvim}"
+export VISUAL="${VISUAL:-nvim}"
+export PAGER="${PAGER:-less}"
+export LESS="-R --use-color"
+export LANG="${LANG:-en_US.UTF-8}"
+export TERM="${TERM:-xterm-256color}"
+
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_CACHE_HOME="$HOME/.cache"
+export BUN_INSTALL="$HOME/.bun"
+export NPM_PACKAGES="$HOME/.npm-packages"
+
+# Deduplicate PATH entries while preserving precedence
+typeset -U path PATH
+path=(
+  "$HOME/.local/bin"
+  "$HOME/bin"
+  "$HOME/omega/bin"
+  "$BUN_INSTALL/bin"
+  "$NPM_PACKAGES/bin"
+  "$HOME/.npm-global/bin"
+  $path
+)
+export PATH
+export NODE_PATH="$NPM_PACKAGES/lib/node_modules${NODE_PATH:+:$NODE_PATH}"
+
+# 3. History & Interactive Safety (Disable ! bang history expansion)
+HISTSIZE=100000
+SAVEHIST=100000
+HISTFILE="$HOME/.zsh_history"
+
+setopt APPEND_HISTORY SHARE_HISTORY HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS HIST_IGNORE_SPACE
+setopt NO_BG_NICE NO_HUP NO_LIST_BEEP LOCAL_OPTIONS LOCAL_TRAPS INTERACTIVE_COMMENTS NO_BANG_HIST
+
+# 4. Ordered Plugin Contract (1st: Vi-Mode -> 2nd: Syntax -> 3rd: Suggestions)
+mkdir -p "$XDG_CACHE_HOME/zsh"
+
+unsetopt NO_UNSET
+if [[ -r "$HOME/.zsh/plugins/zsh-vi-mode/zsh-vi-mode.plugin.zsh" ]]; then
+  source "$HOME/.zsh/plugins/zsh-vi-mode/zsh-vi-mode.plugin.zsh" 2> "$XDG_CACHE_HOME/zsh/zvm.err.log"
+fi
+setopt NO_UNSET
+
+for plugin in \
+  "$HOME/.zsh/plugins/fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh" \
+  "$HOME/.zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh" \
+  "$HOME/.zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh"; do
+  [[ -r "$plugin" ]] && source "$plugin"
+done
+
+function zvm_after_init() {
+  bindkey '^[[A' history-substring-search-up
+  bindkey '^[[B' history-substring-search-down
+  bindkey -M vicmd 'k' history-substring-search-up
+  bindkey -M vicmd 'j' history-substring-search-down
+}
+
+# 5. Completions & Prompt Engines
+autoload -Uz compinit
+compinit -d "$XDG_CACHE_HOME/zsh/zcompdump-${ZSH_VERSION:-unknown}"
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+
+[[ -f "$HOME/.fzf.zsh" ]] && source "$HOME/.fzf.zsh"
+[[ -s "$BUN_INSTALL/_bun" ]] && source "$BUN_INSTALL/_bun"
+[[ -x /home/linuxbrew/.linuxbrew/bin/brew ]] && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
+command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
+
+# 6. Modular Functions, Aliases & Local Overrides
+[[ -r "$HOME/.config/zsh/20-functions.zsh" ]] && source "$HOME/.config/zsh/20-functions.zsh"
+[[ -r "$HOME/.config/zsh/30-aliases.zsh" ]] && source "$HOME/.config/zsh/30-aliases.zsh"
+[[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
+# >>> omega auto-cd >>>
+if [[ -o interactive && -d "${HOME}/omega" ]]; then
+  if [[ "${PWD}" == "${HOME}" || "${PWD}" == "/home/tangleroot013" ]]; then
+    cd "${HOME}/omega" || true
+  fi
+fi
+# <<< omega auto-cd <<<
+
+# ── Quacking Pipeline Engineer: Safe nounset & zvm_after_init Guard ──────────
+_quack_zvm_nounset_state=0
+[[ -o nounset ]] && _quack_zvm_nounset_state=1
+unsetopt nounset
+
+zvm_after_init() {
+  local first_arg="${1:-}"
+  local second_arg="${2:-}"
+  local hook_nounset=0
+  [[ -o nounset ]] && hook_nounset=1
+  unsetopt nounset
+
+  : "${first_arg}" "${second_arg}"
+
+  if (( hook_nounset == 1 )); then
+    setopt nounset
+  fi
+}
+
+if (( _quack_zvm_nounset_state == 1 )); then
+  setopt nounset
+fi
+unset _quack_zvm_nounset_state
+
+
+--- File: /etc/zsh/zshrc ---
+# /etc/zsh/zshrc: system-wide .zshrc file for zsh(1).
+#
+# This file is sourced only for interactive shells. It
+# should contain commands to set up aliases, functions,
+# options, key bindings, etc.
+#
+# Global Order: zshenv, zprofile, zshrc, zlogin
+
+READNULLCMD=${PAGER:-/usr/bin/pager}
+
+# An array to note missing features to ease diagnosis in case of problems.
+typeset -ga debian_missing_features
+
+if [[ -z "${DEBIAN_PREVENT_KEYBOARD_CHANGES-}" ]] &&
+   [[ "$TERM" != 'emacs' ]]
+then
+
+    typeset -A key
+    key=(
+        BackSpace  "${terminfo[kbs]}"
+        Home       "${terminfo[khome]}"
+        End        "${terminfo[kend]}"
+        Insert     "${terminfo[kich1]}"
+        Delete     "${terminfo[kdch1]}"
+        Up         "${terminfo[kcuu1]}"
+        Down       "${terminfo[kcud1]}"
+        Left       "${terminfo[kcub1]}"
+        Right      "${terminfo[kcuf1]}"
+        PageUp     "${terminfo[kpp]}"
+        PageDown   "${terminfo[knp]}"
+    )
+
+    function bind2maps () {
+        local i sequence widget
+        local -a maps
+
+        while [[ "$1" != "--" ]]; do
+            maps+=( "$1" )
+            shift
+        done
+        shift
+
+        sequence="${key[$1]}"
+        widget="$2"
+
+        [[ -z "$sequence" ]] && return 1
+
+        for i in "${maps[@]}"; do
+            bindkey -M "$i" "$sequence" "$widget"
+        done
+    }
+
+    bind2maps emacs             -- BackSpace   backward-delete-char
+    bind2maps       viins       -- BackSpace   vi-backward-delete-char
+    bind2maps             vicmd -- BackSpace   vi-backward-char
+    bind2maps emacs             -- Home        beginning-of-line
+    bind2maps       viins vicmd -- Home        vi-beginning-of-line
+    bind2maps emacs             -- End         end-of-line
+    bind2maps       viins vicmd -- End         vi-end-of-line
+    bind2maps emacs viins       -- Insert      overwrite-mode
+    bind2maps             vicmd -- Insert      vi-insert
+    bind2maps emacs             -- Delete      delete-char
+    bind2maps       viins vicmd -- Delete      vi-delete-char
+    bind2maps emacs viins vicmd -- Up          up-line-or-history
+    bind2maps emacs viins vicmd -- Down        down-line-or-history
+    bind2maps emacs             -- Left        backward-char
+    bind2maps       viins vicmd -- Left        vi-backward-char
+    bind2maps emacs             -- Right       forward-char
+    bind2maps       viins vicmd -- Right       vi-forward-char
+
+    # Make sure the terminal is in application mode, when zle is
+    # active. Only then are the values from $terminfo valid.
+    if (( ${+terminfo[smkx]} )) && (( ${+terminfo[rmkx]} )); then
+        function zle-line-init () {
+            emulate -L zsh
+            printf '%s' ${terminfo[smkx]}
+        }
+        function zle-line-finish () {
+            emulate -L zsh
+            printf '%s' ${terminfo[rmkx]}
+        }
+        zle -N zle-line-init
+        zle -N zle-line-finish
+    else
+        for i in {s,r}mkx; do
+            (( ${+terminfo[$i]} )) || debian_missing_features+=($i)
+        done
+        unset i
+    fi
+
+    unfunction bind2maps
+
+fi # [[ -z "$DEBIAN_PREVENT_KEYBOARD_CHANGES" ]] && [[ "$TERM" != 'emacs' ]]
+
+zstyle ':completion:*:sudo:*' command-path /usr/local/sbin \
+                                           /usr/local/bin  \
+                                           /usr/sbin       \
+                                           /usr/bin        \
+                                           /sbin           \
+                                           /bin            \
+                                           /usr/X11R6/bin
+
+(( ${+aliases[run-help]} )) && unalias run-help
+autoload -Uz run-help
+
+# If you don't want compinit called here, place the line
+# skip_global_compinit=1
+# in your $ZDOTDIR/.zshenv
+if (( ${${(@f)"$(</etc/os-release)"}[(I)ID*=*ubuntu]} )) &&
+   [[ -z "$skip_global_compinit" ]]; then
+  autoload -U compinit
+  compinit
+fi
+
+
+
+[6] FILE PERMISSIONS & OWNERSHIP
+------------------------------------------------------------------------
+-rwxr-xr-x 1 tangleroot013 tangleroot013 1438 Dec 15 02:28 setup_omega_shell.sh
+
+========================================================================
+END OF LOG
+========================================================================

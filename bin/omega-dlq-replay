@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+OMEGA_DIR="${OMEGA_DIR:-$HOME/omega}"
+exec python3 -m telemetry.dlq_replay "$@"
