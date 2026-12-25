@@ -40,12 +40,22 @@ def _extract_retry_count(msg: Any) -> int:
     return 0
 
 
+def extract_replay_payload(msg: Any) -> Any:
+    """Extract the replay payload from a DLQ message or record object."""
+    raw_value = getattr(msg, "value", msg)
+    if isinstance(raw_value, (bytes, bytearray)):
+        text = raw_value.decode("utf-8", errors="replace")
+        try:
+            return json.loads(text)
+        except ValueError:
+            return text
+    return raw_value
+
+
 def _can_replay(msg: Any, max_retries: int | None) -> bool:
     if getattr(msg, "value", None) is None:
         return False
-    if max_retries is not None and _extract_retry_count(msg) >= max_retries:
-        return False
-    return True
+    return not (max_retries is not None and _extract_retry_count(msg) >= max_retries)
 
 
 def _serialize_record_for_export(msg: Any) -> str:
@@ -97,7 +107,7 @@ async def _publish_one(
             headers=getattr(msg, "headers", None),
         )
         return True
-    except Exception:
+    except (OSError, ValueError, RuntimeError):
         return False
 
 

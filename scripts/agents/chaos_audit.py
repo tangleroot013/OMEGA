@@ -278,6 +278,7 @@ def main() -> int:
         sub_env["XDG_CONFIG_HOME"] = pytest_cfg
         lint_proc = subprocess.run(
             ["uv", "run", "ruff", "check", "."],
+            check=False,
             cwd=REPO_ROOT,
             env=sub_env,
             capture_output=True,
@@ -291,6 +292,7 @@ def main() -> int:
 
         test_proc = subprocess.run(
             ["uv", "run", "pytest", "-q"],
+            check=False,
             cwd=REPO_ROOT,
             env=sub_env,
             capture_output=True,

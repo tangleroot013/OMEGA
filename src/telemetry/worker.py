@@ -24,7 +24,6 @@ def enrich_record(record_value: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-
 async def _update_worker_lag(consumer: Any, records_by_tp: dict[Any, list[Any]]) -> None:
     for tp in records_by_tp:
         highwater = await consumer.highwater(tp)
@@ -33,6 +32,7 @@ async def _update_worker_lag(consumer: Any, records_by_tp: dict[Any, list[Any]])
             CONSUMER_LAG.labels(topic=tp.topic, partition=tp.partition).set(
                 max(0, highwater - position)
             )
+
 
 class BatchConsumerWorker:
     def __init__(
@@ -144,7 +144,7 @@ class BatchConsumerWorker:
                 records_by_tp = await self._consumer.getmany()
                 if records_by_tp:
                     await self._drain_batch(records_by_tp)
-            except Exception:
+            except (OSError, ValueError, RuntimeError):
                 RETRY_ATTEMPTS.inc()
                 if not self._running:
                     break
