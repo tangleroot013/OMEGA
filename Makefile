@@ -11,7 +11,7 @@ venv:
 	$(PYTHON) -m pip install -e ".[dev]" pytest-asyncio
 
 check:
-	bash -n .devcontainer/postCreate.sh
+	bash -n .devcontainer/postCreate.sh bin/omega-status bin/omega-dlq-dryrun bin/omega-dlq-inspect bin/omega-handover-check bin/omega-dlq-replay-yes
 
 lint:
 	$(RUFF) check .
