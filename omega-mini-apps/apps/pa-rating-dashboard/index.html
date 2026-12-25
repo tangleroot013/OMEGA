@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PA Rating Dashboard</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dark_pattern_prevalence.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">PA Rating Dashboard</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== DASHBOARD ===================== -->
+      <section id="tab-dash" class="tab-panel">
+        <div class="hero">
+          <div class="ag-display">Pennsylvania rating areas</div>
+          <p class="ag-body-s muted">RA1–RA9 · 67 counties · canonical <code class="ag-mono">rating_area_id</code> + <code class="ag-mono">county_fips</code> keys. Seed/sample rates are labeled; documented PY2027 cases are flagged.</p>
+        </div>
+
+        <div class="panel">
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Rating area</span>
+              <select class="ag-input sel" id="areaSel"></select>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">County</span>
+              <select class="ag-input sel" id="countySel"></select>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Plan year</span>
+              <select class="ag-input sel" id="yearSel">
+                <option value="2027">2027</option>
+                <option value="2026">2026 (documented)</option>
+              </select>
+            </label>
+          </div>
+          <div class="ag-row stats-grid">
+            <div class="stat" data-kpi="carriers"><div class="micro">Active carriers</div><div class="stat-big" id="kpiCarriers">—</div></div>
+            <div class="stat" data-kpi="benchmark"><div class="micro">Benchmark Silver (avg)</div><div class="stat-big" id="kpiBenchmark">—</div></div>
+            <div class="stat" data-kpi="delta"><div class="micro">Avg rate change</div><div class="stat-big" id="kpiDelta">—</div></div>
+            <div class="stat" data-kpi="enrollment"><div class="micro">Enrollment (sample)</div><div class="stat-big" id="kpiEnroll">—</div></div>
+          </div>
+          <p class="ag-caption ag-muted" id="scopeLine"></p>
+        </div>
+
+        <h2 class="ag-section">Carrier comparison</h2>
+        <div class="panel">
+          <div id="carrierList"></div>
+          <p class="ag-caption ag-muted" id="carrierEmpty" hidden>No carriers in scope.</p>
+          <p class="ag-caption ag-muted">Benchmark/avg-change figures are deterministic sample seeds per issuer+area; DOCUMENTED rows carry PID-reported requested→approved deltas.</p>
+        </div>
+
+        <h2 class="ag-section">Enrollment by county (sample)</h2>
+        <div class="panel">
+          <div id="enrollList"></div>
+          <div class="ag-row btn-row"><button class="ag-btn ag-btn-tonal" id="enrollToggleBtn" type="button">Show all counties in scope</button></div>
+        </div>
+      </section>
+
+      <!-- ===================== COUNTIES ===================== -->
+      <section id="tab-counties" class="tab-panel" hidden>
+        <h2 class="ag-section">All 67 counties</h2>
+        <div class="panel">
+          <label class="ag-field">
+            <input class="ag-input" id="countySearch" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Search county / FIPS / area</span>
+          </label>
+          <div id="countyList"></div>
+          <p class="ag-caption ag-muted" id="countyEmpty" hidden>No counties match.</p>
+        </div>
+
+        <h2 class="ag-section">County / ZIP lookup check</h2>
+        <div class="panel">
+          <label class="ag-field">
+            <input class="ag-input mono" id="lookupInput" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">County name, 42XXX FIPS, or ZIP (e.g. Lehigh · 42077 · 18001)</span>
+          </label>
+          <button class="ag-btn" id="lookupBtn" type="button">Validate lookup</button>
+          <pre class="packet-pre ag-selectable" id="lookupOut">Unmapped or ambiguous lookups warn explicitly — never silently default to an area.</pre>
+        </div>
+      </section>
+
+      <!-- ===================== AUDIT ===================== -->
+      <section id="tab-audit" class="tab-panel" hidden>
+        <div id="dark-pattern-prevalence-root"></div>
+
+        <div class="loud-banner" id="loudLatest" hidden></div>
+        <details class="panel" open>
+          <summary class="ag-section">Loud trap tester &amp; prevalence ledger</summary>
+          <p class="ag-body-s muted">PUBLIC AUDIT NOTICE — every detection fires a loud alert and upserts into the prevalence ledger below (by insurer, date, medical + CARC code), exactly like `dark_pattern_guard.py`. Test claims here; nothing leaves the phone.</p>
+          <div class="ag-row form-row">
+            <label class="ag-field grow"><input class="ag-input" id="ldInsurer" placeholder=" " autocomplete="off"><span class="ag-label">Insurer name</span></label>
+            <label class="ag-field grow"><input class="ag-input" id="ldClaimId" placeholder=" " autocomplete="off"><span class="ag-label">Claim ID</span></label>
+            <label class="ag-field grow"><input class="ag-input" id="ldDate" type="date" placeholder=" "></label>
+            <label class="ag-field grow"><input class="ag-input mono" id="ldCode" placeholder=" " autocomplete="off" autocapitalize="characters"><span class="ag-label">Medical code (CPT/HCPCS/ICD)</span></label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow"><input class="ag-input" id="ldBilled" inputmode="decimal" placeholder=" " autocomplete="off"><span class="ag-label">Billed $</span></label>
+            <label class="ag-field grow"><input class="ag-input" id="ldAllowed" inputmode="decimal" placeholder=" " autocomplete="off"><span class="ag-label">Allowed $</span></label>
+            <label class="ag-field grow"><input class="ag-input" id="ldPaid" inputmode="decimal" placeholder=" " autocomplete="off"><span class="ag-label">Paid $</span></label>
+            <label class="ag-field grow"><input class="ag-input mono" id="ldCarc" placeholder=" " autocomplete="off" autocapitalize="characters"><span class="ag-label">CARC code</span></label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide"><input class="ag-input" id="ldReason" placeholder=" " autocomplete="off"><span class="ag-label">Denial reason</span></label>
+            <label class="ag-field grow wide"><input class="ag-input mono" id="ldPeers" placeholder=" " autocomplete="off"><span class="ag-label">Peer billed $ (comma list, optional)</span></label>
+          </div>
+          <label class="ag-field">
+            <span class="ag-label-static">Raw narrative (linear scan; >16,384 chars trips the ReDoS guard)</span>
+            <textarea class="ag-input mono" id="ldNarrative" rows="3" placeholder="Optional claim narrative…" autocomplete="off" spellcheck="false"></textarea>
+          </label>
+          <div class="ag-row btn-row">
+            <button class="ag-btn" id="ldRunBtn" type="button">🔊 Run loud audit</button>
+            <button class="ag-btn ag-btn-tonal" id="ldSampleBtn" type="button">Load bad-claim sample</button>
+            <button class="ag-btn ag-btn-danger" id="ldClearBtn" type="button">Clear ledger</button>
+            <button class="ag-btn ag-btn-tonal" id="ldDlPrevBtn" type="button">⬇ Prevalence JSON</button>
+            <button class="ag-btn ag-btn-tonal" id="ldDlEventsBtn" type="button">⬇ Events JSON</button>
+          </div>
+          <p class="form-msg" id="ldMsg" role="status" aria-live="polite"></p>
+          <div id="loudBanners"></div>
+          <h3 class="ag-section">Prevalence (dark_pattern_prevalence mirror)</h3>
+          <div id="prevList"></div>
+          <p class="ag-caption ag-muted" id="prevEmpty">No trap hits yet — run the tester above.</p>
+        </details>
+
+        <details class="panel">
+          <summary class="ag-section">Filing status by rating area</summary>
+          <div id="auditList"></div>
+        </details>
+
+        <h2 class="ag-section">Dark-pattern findings (documented PY2027 cases)</h2>
+        <div class="panel">
+          <div id="findingList"></div>
+          <p class="ag-caption ag-muted" id="findingEmpty" hidden>No findings.</p>
+          <p class="ag-caption ag-muted">Detectors mirror the research harness: upward regulatory revision (approved &gt; requested), extreme shock (≥25%), tier-downgrade crosswalk, rating-area monopoly mask (area ≥3 carriers, county ≤1), subsidiary price spread (&gt;15%).</p>
+        </div>
+
+        <details class="panel">
+          <summary class="ag-section">Primary-source endpoints</summary>
+          <div id="endpointList"></div>
+          <p class="ag-caption ag-muted">Route PA pulls to the CMS SBE PUF + Rate Review Single Risk Pool PUF — the standard FFE Exchange PUF excludes State-Based Exchanges like Pennie and returns zero PA rows.</p>
+        </details>
+      </section>
+
+      <!-- ===================== ARCHIVES ===================== -->
+      <section id="tab-archives" class="tab-panel" hidden>
+        <div class="hero">
+          <div class="ag-display">Source archives</div>
+          <p class="ag-body-s muted">Record every primary-source touch here: timestamped, SHA-256 hashed, hash-chained to the previous entry, and anonymized (emails, phones, SSNs, DOBs, tokens and claim/member IDs redacted or HMAC-pseudonymized; content is hashed, never stored). Honest scope: live-seed loads and dashboard downloads log automatically; Pennie/CMS/PID/DHS pings and uploads are manual entries — this app has no network permission to ping them itself. Stored only on this phone, capped at 200 entries (oldest evicted; exports carry the chain tip so eviction stays verifiable).</p>
+        </div>
+
+        <div class="panel">
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="micro">Archived events</div><div class="stat-big" id="archCount">0</div></div>
+            <div class="stat"><div class="micro">Sources</div><div class="stat-big" id="archSources">0</div></div>
+            <div class="stat"><div class="micro">Last archived</div><div class="stat-big" id="archLast">—</div></div>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Source</span>
+              <select class="ag-input sel" id="archSourceSel">
+                <option>PID (pa.gov)</option>
+                <option>CMS SBE PUF</option>
+                <option>CMS Rate Review PUF</option>
+                <option>Pennie</option>
+                <option>PA DHS</option>
+                <option>Local seed / dashboard</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Action</span>
+              <select class="ag-input sel" id="archActionSel">
+                <option value="ping">Ping / HEAD check</option>
+                <option value="fetch">Fetch / download</option>
+                <option value="upload">Upload / ingest</option>
+                <option value="manual">Manual event</option>
+              </select>
+            </label>
+            <label class="ag-field grow wide">
+              <input class="ag-input mono" id="archUrl" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">URL or file path (query secrets are stripped)</span>
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="archActor" placeholder=" " autocomplete="off">
+              <span class="ag-label">Actor (who — defaults to local-user)</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="archHmacSecret" type="password" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">HMAC secret for personal IDs (session only, never stored/exported)</span>
+            </label>
+          </div>
+          <label class="ag-field">
+            <input class="ag-input" id="archNote" placeholder=" " autocomplete="off">
+            <span class="ag-label">Note (optional — emails/phones/SSNs/tokens auto-redacted or HMAC-pseudonymized)</span>
+          </label>
+          <label class="ag-field">
+            <span class="ag-label-static">Content to hash (optional — hashed locally, never stored)</span>
+            <textarea class="ag-input mono" id="archContent" rows="3" placeholder="Paste file content or a document snippet to hash…" autocomplete="off" spellcheck="false"></textarea>
+          </label>
+          <div class="ag-row btn-row">
+            <button class="ag-btn" id="archRecordBtn" type="button">🗂 Archive this event</button>
+            <button class="ag-btn ag-btn-tonal" id="archExportBtn" type="button">⬇ Export archives JSON</button>
+            <button class="ag-btn ag-btn-danger" id="archClearBtn" type="button">Clear archives</button>
+          </div>
+          <p class="form-msg" id="archMsg" role="status" aria-live="polite"></p>
+          <label class="ag-field">
+            <input class="ag-input" id="archSearch" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Search archives (source, action, hash prefix…)</span>
+          </label>
+          <div id="archList"></div>
+          <p class="ag-caption ag-muted" id="archEmpty">No archived events yet — archive a ping or fetch above.</p>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="hero">
+          <div class="ag-display">Keys first, averages second</div>
+          <p class="ag-body-s muted">Every metric binds to <code class="ag-mono">(rating_area_id, county_fips)</code> before any rating-area average — partial-county service areas must not inflate carrier counts.</p>
+        </div>
+        <h2 class="ag-section">Help &amp; downloads</h2>
+        <div class="panel">
+          <p><strong>What this app does, in one breath:</strong> it shows Pennsylvania health-plan rates by rating area (RA1–RA9) and county, and stress-tests claim-like records for dark patterns — vague denials, zero payments with no denial code, replayed uploads, oversized narratives, and outlier flooding — logging every hit loudly by insurer, date, and medical code.</p>
+          <p><strong>Download your data (Audit tab):</strong></p>
+          <ol class="steps">
+            <li>Run claims through the loud tester (or load the bad-claim sample and run it).</li>
+            <li>Tap <strong>⬇ Prevalence JSON</strong> for the by-insurer/date/code ledger, or <strong>⬇ Events JSON</strong> for every individual trap event. If your browser blocks file downloads, the same JSON is copied to your clipboard instead — paste it into any text editor to save it.</li>
+            <li>Share either file with an auditor/regulator exactly as-is; it is self-describing plain JSON.</li>
+          </ol>
+          <p><strong>Getting live data instead of SAMPLE:</strong> the dashboard reads `data/live_rating_seed.json` next to the app when present (SBE-PUF/PID ingest). Without it you see deterministic SAMPLE seed figures, always labeled — never silently dressed up as live.</p>
+          <p><strong>FAQ</strong></p>
+          <ul class="rules">
+            <li><em>Why is my cell missing from the public panel?</em> Cells with fewer than 11 eligible claims are suppressed (and a complementary cell may be suppressed too) so hidden values can't be recovered by subtraction. The auditor ledger below still lists them internally with the reason.</li>
+            <li><em>Why did my ZIP code warn instead of choosing a county?</em> PA ZIPs cross county lines. The lookup warns explicitly rather than guessing an area — pick the county name or its 42XXX FIPS instead.</li>
+            <li><em>Does this app send anything anywhere?</em> No. It has no network permission; downloads are files saved to your device or copied to your clipboard.</li>
+            <li><em>What should I trust?</em> Rows badged DOCUMENTED (PID-reported deltas) over everything else; SAMPLE-seed benchmarks/enrollment are placeholders until a primary-source ingest replaces them.</li>
+          </ul>
+          <p><strong>Automation behind this page (measured 2026-12-16):</strong> the Keystone_Health repo carries <strong>174 Python files, 86 test files and 42 shell scripts</strong>, with <strong>710 tests collected</strong> (`pytest --collect-only -q tests src`). This dashboard's own pipeline — SBE/PID ingest, dark-pattern guard, prevalence feed, DOM verification harness, and the Termux gate (AST purity + secret scan + manifest) — is part of that count and re-runs on every commit.</p>
+        </div>
+
+        <details class="panel">
+          <summary class="ag-section">Data model</summary>
+          <pre class="packet-pre ag-selectable">dim_pa_geography: county_fips (42XXX), county_name,
+  rating_area_id (RA1–RA9), rating_area_label
+fact_pa_plans: plan_year, market_type (Individual|Small Group),
+  rating_area_id, issuer_name, metal_level,
+  benchmark_silver_rate, avg_rate_change_pct
+fact_pa_enrollment: plan_year, rating_area_id, county_fips,
+  enrollee_count, net_premium_avg, audit_status
+  (Verified | Pending | Flagged)</pre>
+          <ul class="rules">
+            <li>Join issuers on HIOS IDs in real ingestion — legal-entity names fragment across subsidiaries (Highmark×4, Geisinger×2, Keystone East/QCC…).</li>
+            <li>Surface requested→approved delta and crosswalk flags side-by-side; headline “denied increases” anchor on inflated asks.</li>
+            <li>Gross approved % ≠ net premium: enhanced-subsidy expiry (2026) drove a ~102% average net spike and ~214k Pennie cancellations.</li>
+          </ul>
+        </details>
+        <details class="panel">
+          <summary class="ag-section">Where the numbers come from</summary>
+          <ul class="rules">
+            <li><strong>Documented:</strong> the six PY2027 PID cases in the Audit tab (requested→approved %, crosswalk flag, carrier counts) — from your research text.</li>
+            <li><strong>Seed/sample:</strong> benchmark rates, sample avg changes and enrollment are deterministic stand-ins, labeled SAMPLE — replace with PID/CMS primary pulls (SBE PUF + Rate Review PUF) before publishing.</li>
+            <li>Existing baseline fixtures elsewhere are untouched: this dashboard is a namespace-isolated view over its own seed.</li>
+          </ul>
+        </details>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="dash" aria-selected="true"><span class="ag-navbar-icon">🗺</span><span class="ag-navbar-label">Dashboard</span></button>
+      <button class="ag-navbar-item" data-tab="counties" aria-selected="false"><span class="ag-navbar-icon">📍</span><span class="ag-navbar-label">Counties</span></button>
+      <button class="ag-navbar-item" data-tab="audit" aria-selected="false"><span class="ag-navbar-icon">🔎</span><span class="ag-navbar-label">Audit</span></button>
+      <button class="ag-navbar-item" data-tab="archives" aria-selected="false"><span class="ag-navbar-icon">🗄</span><span class="ag-navbar-label">Archives</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+
+
+
+<!-- PA_LIVE_SEED_LOADER_START -->
+<script>
+(function () {
+  "use strict";
+  const LIVE_SEED_URL = "./data/live_rating_seed.json";
+
+  function isValidLivePayload(payload) {
+    return Boolean(
+      payload &&
+      typeof payload === "object" &&
+      payload.data_mode === "LIVE_INGESTED" &&
+      Array.isArray(payload.county_hios_records) &&
+      payload.county_hios_records.length > 0 &&
+      payload.by_rating_area &&
+      typeof payload.by_rating_area === "object"
+    );
+  }
+
+  function indexLiveRecords(payload) {
+    const byCountyHios = Object.create(null);
+    const byFips = Object.create(null);
+    for (const rec of payload.county_hios_records) {
+      if (!rec || !rec.county_fips || !rec.hios_issuer_id) continue;
+      const fips = String(rec.county_fips);
+      const hios = String(rec.hios_issuer_id).toUpperCase();
+      byCountyHios[fips + ":" + hios] = rec;
+      if (!byFips[fips]) byFips[fips] = [];
+      byFips[fips].push(rec);
+    }
+    return {
+      mode: "LIVE_INGESTED",
+      generatedAtUtc: payload.generated_at_utc || null,
+      byCountyHios,
+      byFips,
+      byRatingArea: payload.by_rating_area
+    };
+  }
+
+  async function hydrateLiveRatingSeed() {
+    try {
+      const res = await fetch(LIVE_SEED_URL, { cache: "no-store" });
+      if (!res.ok) return null;
+      const payload = await res.json();
+      if (!isValidLivePayload(payload)) return null;
+
+      const indexed = indexLiveRecords(payload);
+      window.__PA_LIVE_RATING_SEED__ = indexed;
+
+      // Overlay live benchmarks/enrollment without altering documented PY2027
+      // rate-filing deltas or non-destructive ZIP/unmapped lookup routing.
+      if (typeof window.applyLiveRatingSeed === "function") {
+        window.applyLiveRatingSeed(indexed);
+      }
+
+      document.documentElement.dataset.paDataMode = "LIVE_INGESTED";
+      window.dispatchEvent(
+        new CustomEvent("pa-live-seed-loaded", { detail: indexed })
+      );
+      return indexed;
+    } catch (_err) {
+      document.documentElement.dataset.paDataMode =
+        document.documentElement.dataset.paDataMode || "SAMPLE";
+      return null;
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", hydrateLiveRatingSeed, { once: true });
+  } else {
+    hydrateLiveRatingSeed();
+  }
+})();
+
+
+
+// --- PA_LIVE_SEED_RENDERER_BINDING_START ---
+(function () {
+  "use strict";
+
+  function parseNum(val) {
+    if (val === null || val === undefined || val === "") return null;
+    const cleaned = String(val).replace(/[$,%\s]/g, "");
+    const n = Number(cleaned);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function scopeRecords(indexed, ratingAreaId, countyFips) {
+    if (!indexed || typeof indexed !== "object") return [];
+    const byFips = indexed.byFips || Object.create(null);
+    const allRecords = Array.isArray(indexed.county_hios_records)
+      ? indexed.county_hios_records
+      : Object.values(byFips).flat().filter(Boolean);
+    if (countyFips) {
+      return Array.isArray(byFips[String(countyFips)]) ? byFips[String(countyFips)] : [];
+    }
+    const out = [];
+    for (const rec of allRecords) {
+      if (!rec) continue;
+      if (!ratingAreaId || ratingAreaId === "ALL" || rec.rating_area_id === ratingAreaId) {
+        out.push(rec);
+      }
+    }
+    return out;
+  }
+
+  function renderKpis(indexed, ratingAreaId, countyFips) {
+    const scoped = scopeRecords(indexed, ratingAreaId, countyFips);
+    const issuers = new Set(
+      scoped.map((r) => String(r.hios_issuer_id || "").toUpperCase()).filter(Boolean)
+    );
+    const silverVals = scoped.map((r) => parseNum(r.silver_benchmark)).filter((v) => v !== null);
+    const deltaVals = scoped.map((r) => parseNum(r.rate_change_pct)).filter((v) => v !== null);
+    const totalEnrollment = scoped
+      .map((r) => parseNum(r.enrollment))
+      .filter((v) => v !== null)
+      .reduce((acc, v) => acc + v, 0);
+
+    const avgSilver = silverVals.length
+      ? (silverVals.reduce((a, b) => a + b, 0) / silverVals.length).toFixed(2)
+      : null;
+    const avgDelta = deltaVals.length
+      ? (deltaVals.reduce((a, b) => a + b, 0) / deltaVals.length).toFixed(2)
+      : null;
+
+    document.querySelectorAll("[data-kpi], .kpi-card, .kpi-tile").forEach((card) => {
+      const kind = String(card.getAttribute("data-kpi") || card.textContent || "").toLowerCase();
+      const target = card.querySelector("[data-kpi-value], .kpi-value, .metric-value, .stat-big, strong") || card;
+      const badge = card.querySelector("[data-source-badge], .data-badge, .source-tag");
+      if (badge) badge.textContent = "LIVE";
+
+      if (kind.includes("carrier") || kind.includes("issuer")) {
+        target.textContent = String(issuers.size);
+      } else if (kind.includes("silver") || kind.includes("benchmark")) {
+        if (avgSilver !== null) target.textContent = "$" + avgSilver;
+      } else if (kind.includes("delta") || kind.includes("rate")) {
+        if (avgDelta !== null) target.textContent = (Number(avgDelta) > 0 ? "+" : "") + avgDelta + "%";
+      } else if (kind.includes("enroll")) {
+        target.textContent = totalEnrollment.toLocaleString();
+      }
+    });
+  }
+
+  function renderCarrierMatrix(indexed, ratingAreaId, countyFips) {
+    const scoped = scopeRecords(indexed, ratingAreaId, countyFips);
+    if (!scoped.length) return;
+    const byHios = Object.create(null);
+    for (const rec of scoped) {
+      const hios = String(rec.hios_issuer_id || "").toUpperCase();
+      if (hios) byHios[hios] = rec;
+    }
+
+    document.querySelectorAll("tr[data-hios], tr").forEach((row) => {
+      // Preserve documented PY2027 rate-filing rows and requested->approved deltas intact
+      if (row.getAttribute("data-documented") === "true" || row.classList.contains("documented-row")) {
+        return;
+      }
+      const hios = String(row.getAttribute("data-hios") || "").toUpperCase();
+      const rec = hios ? byHios[hios] : null;
+      if (!rec) return;
+
+      const benchCell = row.querySelector("[data-col='benchmark'], td.col-benchmark");
+      const silverNum = parseNum(rec.silver_benchmark);
+      if (benchCell && silverNum !== null) {
+        benchCell.textContent = "$" + silverNum.toFixed(2);
+      }
+
+      const enrCell = row.querySelector("[data-col='enrollment'], td.col-enrollment");
+      const enrNum = parseNum(rec.enrollment);
+      if (enrCell && enrNum !== null) {
+        enrCell.textContent = enrNum.toLocaleString();
+      }
+    });
+  }
+
+  function renderEnrollmentBars(indexed, ratingAreaId) {
+    const byFips = indexed.byFips || Object.create(null);
+    const bars = document.querySelectorAll("[data-county-fips], .enrollment-bar[data-fips]");
+    if (!bars.length) return;
+
+    const entries = [];
+    bars.forEach((el) => {
+      const fips = String(el.getAttribute("data-county-fips") || el.getAttribute("data-fips") || "");
+      const recs = Array.isArray(byFips[fips]) ? byFips[fips] : [];
+      if (!recs.length) return;
+      if (ratingAreaId && ratingAreaId !== "ALL" && recs[0].rating_area_id !== ratingAreaId) return;
+      const sum = recs
+        .map((r) => parseNum(r.enrollment))
+        .filter((v) => v !== null)
+        .reduce((a, b) => a + b, 0);
+      entries.push({ el, sum });
+    });
+
+    const peak = entries.reduce((acc, item) => Math.max(acc, item.sum), 0);
+    entries.forEach(({ el, sum }) => {
+      const widthPct = peak > 0 ? Math.max(2, Math.round((sum / peak) * 100)) : 0;
+      const fill = el.querySelector("[data-bar-fill], .bar-fill, .progress-fill");
+      if (fill) fill.style.width = widthPct + "%";
+      const label = el.querySelector("[data-bar-value], .bar-value, .enrollment-count");
+      if (label) label.textContent = sum.toLocaleString();
+    });
+  }
+
+  function currentScope() {
+    const areaCtrl = document.querySelector("[data-active-area], #areaSel, #ratingAreaSelect, select[name='rating_area']");
+    const fipsCtrl = document.querySelector("[data-active-fips], #countySel, #countySelect, select[name='county_fips']");
+    const ratingAreaId = areaCtrl
+      ? String(areaCtrl.value || areaCtrl.getAttribute("data-active-area") || "ALL")
+      : "ALL";
+    const countyFips = fipsCtrl
+      ? String(fipsCtrl.value || fipsCtrl.getAttribute("data-active-fips") || "")
+      : "";
+    return { ratingAreaId, countyFips };
+  }
+
+  window.applyLiveRatingSeed = function applyLiveRatingSeed(indexed) {
+    if (!indexed || typeof indexed !== "object") return;
+    const { ratingAreaId, countyFips } = currentScope();
+    renderKpis(indexed, ratingAreaId, countyFips);
+    renderCarrierMatrix(indexed, ratingAreaId, countyFips);
+    renderEnrollmentBars(indexed, ratingAreaId);
+  };
+
+  window.addEventListener("pa-live-seed-loaded", function (ev) {
+    if (ev && ev.detail) {
+      window.applyLiveRatingSeed(ev.detail);
+    }
+  });
+})();
+// --- PA_LIVE_SEED_RENDERER_BINDING_END ---
+</script>
+<!-- PA_LIVE_SEED_LOADER_END -->
+</body>
+</html>

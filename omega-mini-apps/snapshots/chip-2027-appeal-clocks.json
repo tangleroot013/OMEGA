@@ -1,0 +1,75 @@
+{
+  "appeal_deadlines": {
+    "aid_paid_pending": {
+      "authority_citation": "DHS/MCO adverse action notice",
+      "clock_basis": "NOTICE_DATE",
+      "window_unit": "DAYS",
+      "window_value": 15
+    },
+    "clock_notes": "Separate DHS eligibility appeals from insurer/MCO claim appeals.",
+    "dispute_scope": "BOTH",
+    "eligibility_appeal": {
+      "authority_citation": "55 Pa. Code \u00a7 275.3(b)",
+      "clock_basis": "NOTICE_DATE",
+      "window_unit": "DAYS",
+      "window_value": 30
+    },
+    "external_review": {
+      "authority_citation": "External Grievance Review Process (MCO/DHS); not PID",
+      "clock_basis": "NOTICE_DATE",
+      "window_unit": "NONE",
+      "window_value": null
+    },
+    "internal_plan_appeal": {
+      "authority_citation": "CHIP insurer/MCO denial notice",
+      "clock_basis": "NOTICE_DATE",
+      "window_unit": "DAYS",
+      "window_value": 60
+    }
+  },
+  "audit_notes": "CHIP follows the same 30/60/6-month DHS appeal structure as MA; do not route medical-necessity denials to the PID commercial external review portal.",
+  "authority_citation": "55 Pa. Code \u00a7 275.3(b); 42 CFR \u00a7 431.221",
+  "effective_date": "2027-01-01",
+  "escalation_venue": {
+    "excludes_pid_external_review": true,
+    "primary_venue": "PA DHS Bureau of Hearings and Appeals (where applicable) / CHIP MCO grievance",
+    "stages": [
+      {
+        "deadline": {
+          "authority_citation": "55 Pa. Code \u00a7 275.3(b)",
+          "clock_basis": "NOTICE_DATE",
+          "window_unit": "DAYS",
+          "window_value": 30
+        },
+        "level": "STATE_FAIR_HEARING",
+        "venue_name": "PA DHS Bureau of Hearings and Appeals",
+        "venue_type": "STATE_AGENCY"
+      }
+    ]
+  },
+  "jurisdiction": "JOINT_FED_PA",
+  "parameters": {
+    "notice_basis": "NOTICE_DATE"
+  },
+  "program": "CHIP",
+  "rule_layer": "STATUTORY_AUTHORITY",
+  "schema_version": "1.0.0",
+  "snapshot_id": "chip-2027-appeal-clocks",
+  "source_urls": [
+    {
+      "publisher": "Pennsylvania Code and Bulletin",
+      "retrieved_at": "2026-12-25",
+      "source_type": "STATE_AGENCY",
+      "url": "https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html"
+    },
+    {
+      "publisher": "Pennsylvania Department of Human Services (PA DHS)",
+      "retrieved_at": "2026-12-25",
+      "source_type": "STATE_AGENCY",
+      "url": "https://www.pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits"
+    }
+  ],
+  "status": "ACTIVE",
+  "title": "PA CHIP Eligibility Appeal and MCO Grievance Clocks",
+  "verified_date": "2026-12-25"
+}

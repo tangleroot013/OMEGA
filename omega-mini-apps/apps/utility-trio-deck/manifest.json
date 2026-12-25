@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.utilitytrio.deck",
+  "name": "Utility Trio Deck",
+  "version": "1.0.0",
+  "description": "Three utilities in one quiet deck: Android Monitor companion (simulated device/data-usage/accessibility dashboard), Fire TV remote simulator (D-pad, SSDP-style discovery, app grid), and an AiO Sideloading recommender implementing the guide matrix (TrollStore/Enterprise/SideStore/Sideloadly/paid) — offline simulation",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#2563EB"
+}

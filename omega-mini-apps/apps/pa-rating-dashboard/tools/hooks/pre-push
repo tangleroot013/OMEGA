@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd -P)"
+cd "$REPO_ROOT"
+
+if [ -L "$REPO_ROOT/.git/hooks/pre-push" ]; then
+  echo "ERROR: Refusing symlinked pre-push hook." >&2
+  exit 1
+fi
+
+PROTECTED_REFS="${PROTECTED_REFS:-refs/heads/main refs/heads/master refs/heads/production}"
+ALLOW_PROTECTED="${ALLOW_PROTECTED_PUSH:-0}"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -n "${remote_ref:-}" ] || continue
+  for prot in $PROTECTED_REFS; do
+    if [ "$remote_ref" = "$prot" ] && [ "$ALLOW_PROTECTED" != "1" ]; then
+      echo "ERROR: Direct push to protected branch '$remote_ref' blocked. Push a feature branch or set ALLOW_PROTECTED_PUSH=1 to override." >&2
+      exit 1
+    fi
+  done
+done
+
+# 1. Block push if working tree has uncommitted or untracked changes
+if [ -n "$(git status --porcelain)" ]; then
+  echo "ERROR: Push blocked — working tree is dirty. Commit or stash changes and update MANIFEST.sha256 first." >&2
+  exit 1
+fi
+
+# 2. Require and strictly verify MANIFEST.sha256
+MANIFEST_PATH="$REPO_ROOT/MANIFEST.sha256"
+if [ -L "$MANIFEST_PATH" ] || [ ! -f "$MANIFEST_PATH" ]; then
+  echo "ERROR: Push blocked — missing or symlinked MANIFEST.sha256 at $MANIFEST_PATH." >&2
+  exit 1
+fi
+
+chmod 0600 "$MANIFEST_PATH"
+(
+  cd "$REPO_ROOT"
+  LC_ALL=C sha256sum -c --strict "$MANIFEST_PATH"
+)
+
+# 3. Re-run gate script if present in repo root to confirm purity, secrets, and tests
+GATE_SCRIPT="$REPO_ROOT/run_termux_gate.sh"
+if [ -f "$GATE_SCRIPT" ]; then
+  if [ -L "$GATE_SCRIPT" ]; then
+    echo "ERROR: Push blocked — refusing symlinked gate script $GATE_SCRIPT." >&2
+    exit 1
+  fi
+  chmod 0700 "$GATE_SCRIPT"
+  "$GATE_SCRIPT" "$REPO_ROOT"
+  if [ -n "$(git status --porcelain)" ]; then
+    echo "ERROR: Push blocked — gate run modified repository files (such as MANIFEST.sha256). Amend or commit before pushing." >&2
+    exit 1
+  fi
+fi

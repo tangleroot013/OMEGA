@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-014",
+  "category": "01-pa-medicaid-ma",
+  "title": "Medicaid and CHIP recipient communications",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-recipient-communications",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). Medicaid and CHIP recipient communications. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-recipient-communications.",
+  "laymans_terms": {
+    "what_it_is": "Page explaining official renewal packets and communications sent to Medicaid and CHIP recipients.",
+    "what_it_can_tell_you": "How to recognize official renewal mailings (including pink envelopes) and what to do with them.",
+    "what_you_can_do_with_it": "Use for consumer education and anti-phishing guidance around renewal packets.",
+    "best_for": "Consumers, outreach, UX writers"
+  },
+  "source_record": {
+    "id": "PS-014",
+    "category": "01-pa-medicaid-ma",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "Medicaid and CHIP recipient communications",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-recipient-communications",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). Medicaid and CHIP recipient communications. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-recipient-communications.",
+    "laymans_terms": {
+      "what_it_is": "Page explaining official renewal packets and communications sent to Medicaid and CHIP recipients.",
+      "what_it_can_tell_you": "How to recognize official renewal mailings (including pink envelopes) and what to do with them.",
+      "what_you_can_do_with_it": "Use for consumer education and anti-phishing guidance around renewal packets.",
+      "best_for": "Consumers, outreach, UX writers"
+    },
+    "tags": [
+      "medicaid",
+      "chip",
+      "renewals",
+      "pink-envelope"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

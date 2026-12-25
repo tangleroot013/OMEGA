@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-054",
+  "category": "06-medicare-and-standards",
+  "title": "COMPASS: Apply for and manage human services benefits online",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://www.compass.dhs.pa.gov/home/#/",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). COMPASS: Apply for and manage human services benefits online. Commonwealth of Pennsylvania. https://www.compass.dhs.pa.gov/home/#/.",
+  "laymans_terms": {
+    "what_it_is": "Pennsylvania's official benefits application and case-management portal.",
+    "what_it_can_tell_you": "Where consumers apply for, renew, and update contact information for Medicaid and CHIP.",
+    "what_you_can_do_with_it": "Link from consumer guidance to the official portal and use it to explain where contact data must be kept current.",
+    "best_for": "Consumers, caseworkers, navigators"
+  },
+  "source_record": {
+    "id": "PS-054",
+    "category": "06-medicare-and-standards",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "COMPASS: Apply for and manage human services benefits online",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://www.compass.dhs.pa.gov/home/#/",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). COMPASS: Apply for and manage human services benefits online. Commonwealth of Pennsylvania. https://www.compass.dhs.pa.gov/home/#/.",
+    "laymans_terms": {
+      "what_it_is": "Pennsylvania's official benefits application and case-management portal.",
+      "what_it_can_tell_you": "Where consumers apply for, renew, and update contact information for Medicaid and CHIP.",
+      "what_you_can_do_with_it": "Link from consumer guidance to the official portal and use it to explain where contact data must be kept current.",
+      "best_for": "Consumers, caseworkers, navigators"
+    },
+    "tags": [
+      "compass",
+      "medicaid",
+      "chip",
+      "contact-data"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

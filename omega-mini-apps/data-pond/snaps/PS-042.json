@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-042",
+  "category": "05-pa-insurance-statutes",
+  "title": "Act 146 of 2022: Independent external review process (40 P.S. § 991.2164e)",
+  "author": "Pennsylvania General Assembly",
+  "year": "2022",
+  "site": "Pennsylvania General Assembly",
+  "url": "https://www.palegis.us/statutes/consolidated/view-statute?SESSYR=2022&SESSIND=0&ACTNUM=0146.&SMTHLWIND=&CHPT=000.&SCTN=007.&SUBSCTN=000",
+  "apa_7th": "Pennsylvania General Assembly (2022). Act 146 of 2022: Independent external review process (40 P.S. § 991.2164e). Pennsylvania General Assembly. https://www.palegis.us/statutes/consolidated/view-statute?SESSYR=2022&SESSIND=0&ACTNUM=0146.&SMTHLWIND=&CHPT=000.&SCTN=007.&SUBSCTN=000.",
+  "laymans_terms": {
+    "what_it_is": "Pennsylvania statute establishing the four-month window to request independent external review.",
+    "what_it_can_tell_you": "The exact four-month filing deadline after an adverse benefit determination for regulated plans.",
+    "what_you_can_do_with_it": "Cite when calculating external-review filing deadlines in Pennsylvania.",
+    "best_for": "Legal reviewers, appeals staff, auditors"
+  },
+  "source_record": {
+    "id": "PS-042",
+    "category": "05-pa-insurance-statutes",
+    "approved_primary_source": true,
+    "author": "Pennsylvania General Assembly",
+    "year": "2022",
+    "title": "Act 146 of 2022: Independent external review process (40 P.S. § 991.2164e)",
+    "site": "Pennsylvania General Assembly",
+    "url": "https://www.palegis.us/statutes/consolidated/view-statute?SESSYR=2022&SESSIND=0&ACTNUM=0146.&SMTHLWIND=&CHPT=000.&SCTN=007.&SUBSCTN=000",
+    "apa_7th": "Pennsylvania General Assembly (2022). Act 146 of 2022: Independent external review process (40 P.S. § 991.2164e). Pennsylvania General Assembly. https://www.palegis.us/statutes/consolidated/view-statute?SESSYR=2022&SESSIND=0&ACTNUM=0146.&SMTHLWIND=&CHPT=000.&SCTN=007.&SUBSCTN=000.",
+    "laymans_terms": {
+      "what_it_is": "Pennsylvania statute establishing the four-month window to request independent external review.",
+      "what_it_can_tell_you": "The exact four-month filing deadline after an adverse benefit determination for regulated plans.",
+      "what_you_can_do_with_it": "Cite when calculating external-review filing deadlines in Pennsylvania.",
+      "best_for": "Legal reviewers, appeals staff, auditors"
+    },
+    "tags": [
+      "pa-statute",
+      "act-146",
+      "40-ps-991-2164e",
+      "external-review"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "data_kind": "REAL_WORLD_PRIMARY_AUTHORITY_PARAMETERS",
+  "dataset_id": "pa-2027-program-parameters",
+  "parameters": {
+    "irs_aptc_repayment_cap_repealed_tax_year": {
+      "source": {
+        "data_pond_source_id": "PS-027",
+        "publisher": "IRS",
+        "url": "https://irs.gov/tax-professionals/eitc-central/repayment-caps-eliminated-for-excess-advance-payments-of-the-premium-tax-credit",
+        "verified_date": "2026-12-25"
+      },
+      "value": 2026
+    },
+    "medicaid_expansion_annual_income_limits_usd": {
+      "effective_date": "2026-01-13",
+      "source": {
+        "data_pond_source_id": "PS-012",
+        "publisher": "PA DHS / HealthChoices",
+        "url": "https://www.healthchoices.pa.gov",
+        "verified_date": "2026-12-25"
+      },
+      "values_by_household_size": {
+        "1": 22025,
+        "2": 29864,
+        "3": 37702,
+        "4": 45540,
+        "5": 53379,
+        "6": 61217,
+        "7": 69056,
+        "8": 76894
+      }
+    },
+    "medicaid_expansion_fpl_pct": {
+      "effective_date": "2026-01-13",
+      "source": {
+        "data_pond_source_id": "PS-012",
+        "publisher": "PA DHS / HealthChoices",
+        "url": "https://www.healthchoices.pa.gov",
+        "verified_date": "2026-12-25"
+      },
+      "unit": "percent_FPL",
+      "value": 138
+    },
+    "medicaid_hold_harmless_end": {
+      "source": {
+        "data_pond_source_id": "PS-003",
+        "publisher": "PA DHS",
+        "url": "https://www.pa.gov/agencies/dhs/newsroom/shapiro-admin-opt-in-to-six-month-hold-harmless-to-help-medicaid",
+        "verified_date": "2026-12-25"
+      },
+      "value": "2027-06-30"
+    },
+    "medicaid_hold_harmless_start": {
+      "source": {
+        "data_pond_source_id": "PS-003",
+        "publisher": "PA DHS",
+        "url": "https://www.pa.gov/agencies/dhs/newsroom/shapiro-admin-opt-in-to-six-month-hold-harmless-to-help-medicaid",
+        "verified_date": "2026-12-25"
+      },
+      "value": "2027-01-01"
+    },
+    "medicaid_renewal_cycle_months_expansion": {
+      "effective_date": "2027-01-01",
+      "source": {
+        "data_pond_source_id": "PS-001",
+        "publisher": "PA DHS",
+        "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-changes",
+        "verified_date": "2026-12-25"
+      },
+      "value": 6
+    },
+    "medicaid_retroactive_months_expansion": {
+      "effective_date": "2027-01-01",
+      "source": {
+        "data_pond_source_id": "PS-010",
+        "publisher": "PA DHS",
+        "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-omap/mab2026100101.pdf",
+        "verified_date": "2026-12-25"
+      },
+      "value": 1
+    },
+    "medicaid_retroactive_months_other_federal": {
+      "effective_date": "2027-01-01",
+      "source": {
+        "data_pond_source_id": "PS-010",
+        "publisher": "PA DHS",
+        "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-omap/mab2026100101.pdf",
+        "verified_date": "2026-12-25"
+      },
+      "value": 2
+    },
+    "medicaid_retroactive_months_state_funded": {
+      "effective_date": "2027-01-01",
+      "source": {
+        "data_pond_source_id": "PS-010",
+        "publisher": "PA DHS",
+        "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-omap/mab2026100101.pdf",
+        "verified_date": "2026-12-25"
+      },
+      "value": 3
+    },
+    "medicaid_work_enforcement_start": {
+      "source": {
+        "data_pond_source_id": "PS-003",
+        "publisher": "PA DHS",
+        "url": "https://www.pa.gov/agencies/dhs/newsroom/shapiro-admin-opt-in-to-six-month-hold-harmless-to-help-medicaid",
+        "verified_date": "2026-12-25"
+      },
+      "value": "2027-07-01"
+    },
+    "medicaid_work_engagement_hours_per_month": {
+      "effective_date": "2027-01-01",
+      "source": {
+        "data_pond_source_id": "PS-001",
+        "publisher": "PA DHS",
+        "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-changes",
+        "verified_date": "2026-12-25"
+      },
+      "value": 80
+    },
+    "medicaid_work_income_alternative_usd_per_month": {
+      "effective_date": "2027-01-01",
+      "source": {
+        "data_pond_source_id": "PS-001",
+        "publisher": "PA DHS",
+        "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-changes",
+        "verified_date": "2026-12-25"
+      },
+      "value": 580
+    },
+    "medicare_alj_amount_in_controversy_usd_2027": {
+      "source": {
+        "data_pond_source_id": "PS-061",
+        "publisher": "CMS",
+        "url": "https://cms.gov/Medicare/Appeals-and-Grievances/OrgMedFFSAppeals/OMHA-ALJ-Hearing",
+        "verified_date": "2026-12-25"
+      },
+      "value": 200
+    },
+    "medicare_federal_court_amount_in_controversy_usd_2027": {
+      "effective_date": "2027-01-01",
+      "source": {
+        "data_pond_source_id": "PS-060",
+        "publisher": "CMS",
+        "url": "https://cms.gov/medicare/appeals-and-grievances/mmcag/fed",
+        "verified_date": "2026-12-25"
+      },
+      "value": 2000
+    },
+    "medicare_redetermination_days_from_presumed_receipt": {
+      "presumed_receipt_offset_days": 5,
+      "source": {
+        "data_pond_source_id": "PS-056",
+        "publisher": "eCFR",
+        "url": "https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/subject-group-ECFRb9598276d36c135/section-405.942",
+        "verified_date": "2026-12-25"
+      },
+      "value": 120
+    },
+    "pa_dhs_automated_call_number": {
+      "source": {
+        "data_pond_source_id": "PS-005",
+        "publisher": "PA DHS",
+        "url": "https://www.pa.gov/agencies/dhs/newsroom/helping-pennsylvanians-prepare-for-major-federal-changes-to-medi",
+        "verified_date": "2026-12-25"
+      },
+      "value": "1-877-839-4782"
+    },
+    "pa_dhs_text_short_code": {
+      "source": {
+        "data_pond_source_id": "PS-005",
+        "publisher": "PA DHS",
+        "url": "https://www.pa.gov/agencies/dhs/newsroom/helping-pennsylvanians-prepare-for-major-federal-changes-to-medi",
+        "verified_date": "2026-12-25"
+      },
+      "value": "69217"
+    },
+    "pa_ma_chip_appeal_days_notice_date": {
+      "source": {
+        "data_pond_source_id": "PS-055",
+        "publisher": "Pennsylvania Code and Bulletin",
+        "url": "https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html",
+        "verified_date": "2026-12-25"
+      },
+      "value": 30
+    },
+    "pa_pid_external_review_months": {
+      "source": {
+        "data_pond_source_id": "PS-042",
+        "publisher": "PA General Assembly",
+        "url": "https://www.palegis.us/statutes/consolidated/view-statute?SESSYR=2022&SESSIND=0&ACTNUM=0146.&SMTHLWIND=&CHPT=000.&SCTN=007.&SUBSCTN=000",
+        "verified_date": "2026-12-25"
+      },
+      "value": 4
+    },
+    "pennie_aptc_eligible_non_citizen_groups_2027": {
+      "effective_date": "2027-01-01",
+      "source": {
+        "data_pond_source_id": "PS-012",
+        "publisher": "Pennie",
+        "url": "https://pennie.com/whatsnew",
+        "verified_date": "2026-12-25"
+      },
+      "value": [
+        "lawful_permanent_residents",
+        "cuban_haitian_entrants",
+        "cofa_migrants"
+      ]
+    },
+    "pennie_eligibility_appeal_days": {
+      "source": {
+        "data_pond_source_id": "PS-059",
+        "publisher": "eCFR",
+        "url": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520",
+        "verified_date": "2026-12-25"
+      },
+      "value": 90
+    },
+    "pennie_jan1_2027_start_cutoff_extended": {
+      "source": {
+        "data_pond_source_id": "PS-014",
+        "publisher": "PHIEA",
+        "url": "https://agency.pennie.com/pennies-open-enrollment-deadline-has-been-extended-for-2027-coverage-until-december-22",
+        "verified_date": "2026-12-25"
+      },
+      "value": "2026-12-22"
+    },
+    "pennie_oep_2027_end": {
+      "source": {
+        "data_pond_source_id": "PS-017",
+        "publisher": "Pennsylvania Health Law Project (secondary cross-check)",
+        "url": "https://www.phlp.org/en/news/pennie-open-enrollment-what-s-changing-for-2027-coverage",
+        "verified_date": "2026-12-25"
+      },
+      "value": "2027-01-15"
+    },
+    "pennie_oep_2027_start": {
+      "source": {
+        "data_pond_source_id": "PS-014",
+        "publisher": "PHIEA",
+        "url": "https://agency.pennie.com/pennies-open-enrollment-deadline-has-been-extended-for-2027-coverage-until-december-22",
+        "verified_date": "2026-12-25"
+      },
+      "value": "2026-11-01"
+    }
+  },
+  "title": "Real-World Pennsylvania Public Health Program Parameters (2026-2027)",
+  "verified_date": "2026-12-25"
+}

@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-016",
+  "category": "01-pa-medicaid-ma",
+  "title": "Medicaid and CHIP renewal glossary",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-glossary",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). Medicaid and CHIP renewal glossary. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-glossary.",
+  "laymans_terms": {
+    "what_it_is": "Plain-language glossary of renewal and COMPASS terms.",
+    "what_it_can_tell_you": "Definitions of renewal, COMPASS, verification, and related case-management terms.",
+    "what_you_can_do_with_it": "Use to align in-app terminology with DHS's own plain-language definitions.",
+    "best_for": "UX writers, consumer support"
+  },
+  "source_record": {
+    "id": "PS-016",
+    "category": "01-pa-medicaid-ma",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "Medicaid and CHIP renewal glossary",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-glossary",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). Medicaid and CHIP renewal glossary. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-glossary.",
+    "laymans_terms": {
+      "what_it_is": "Plain-language glossary of renewal and COMPASS terms.",
+      "what_it_can_tell_you": "Definitions of renewal, COMPASS, verification, and related case-management terms.",
+      "what_you_can_do_with_it": "Use to align in-app terminology with DHS's own plain-language definitions.",
+      "best_for": "UX writers, consumer support"
+    },
+    "tags": [
+      "medicaid",
+      "chip",
+      "glossary",
+      "plain-language"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

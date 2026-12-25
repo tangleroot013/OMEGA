@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.appregistry.miniapp",
+  "name": "App Registry",
+  "version": "1.0.0",
+  "description": "Your app list, kept straight: registry with search/filters, bulk import by package id, and Markdown/CSV/HTML/JSON export with Play & F-Droid links",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#5E35B1"
+}

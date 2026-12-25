@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.misterdownloadmanager.dashboard",
+  "name": "Mister Download Manager",
+  "version": "1.0.0",
+  "description": "Dashboard, install guide and offline download-queue planner for Mister Download Manager (anefzaoui/misterdownloadmanager) — it plans downloads, it does not download",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#0B6FA4"
+}

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AppFlowy Workspace</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">AppFlowy</h1>
+      <div class="ag-appbar-actions">
+        <a class="ag-btn ag-btn-icon" href="https://appflowy.com" aria-label="AppFlowy website in the browser" title="appflowy.com">↗</a>
+      </div>
+    </header>
+    <main class="ag-content">
+
+      <section id="tab-pages" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Your local workspace</div>
+          <p class="ag-body-s">Pages, docs and tasks — stored only on this phone. No account, no sync, no tracking.
+            Unofficial mini app inspired by AppFlowy; not affiliated with the AppFlowy project.</p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title">New page</div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="newPageTitle" placeholder=" " autocomplete="off">
+              <span class="ag-label">Page title</span>
+            </label>
+            <label class="ag-field emoji-field">
+              <input class="ag-input" id="newPageEmoji" placeholder=" " autocomplete="off">
+              <span class="ag-label">Emoji</span>
+            </label>
+          </div>
+          <label class="ag-field">
+            <span class="ag-label-static">Parent page (optional)</span>
+            <select class="ag-input sel" id="newPageParent"></select>
+          </label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Template</span>
+              <select class="ag-input sel" id="templateSel">
+                <option value="blank">Blank</option>
+                <option value="meeting">Meeting notes</option>
+                <option value="project">Project brief</option>
+                <option value="journal">Journal</option>
+              </select>
+            </label>
+            <button class="ag-btn" id="createPageBtn" type="button">＋ Create page</button>
+          </div>
+          <p class="form-msg ok" id="pageMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <h2 class="ag-section">Favorites</h2>
+        <div id="favList" class="ag-stack"></div>
+        <p class="ag-caption ag-muted" id="favEmpty">Star a page in the editor to pin it here.</p>
+
+        <h2 class="ag-section">All pages</h2>
+        <div id="pageList" class="ag-stack"></div>
+        <div class="ag-empty" id="pageEmpty" hidden>
+          <div class="ag-empty-icon">📄</div>
+          <div class="ag-empty-title">No pages yet</div>
+          <p class="ag-muted">Create your first page above.</p>
+        </div>
+
+        <div class="ag-card ag-card-outlined editor-card" id="editorWrap" hidden>
+          <div class="ag-row editor-head">
+            <span class="ag-title grow" id="editorHeading">Edit page</span>
+            <span class="ag-caption ag-muted" id="wordCount"></span>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="edTitle" placeholder=" " autocomplete="off">
+              <span class="ag-label">Title</span>
+            </label>
+            <label class="ag-field emoji-field">
+              <input class="ag-input" id="edEmoji" placeholder=" " autocomplete="off">
+              <span class="ag-label">Emoji</span>
+            </label>
+          </div>
+          <label class="ag-field">
+            <span class="ag-label-static">Parent page</span>
+            <select class="ag-input sel" id="edParent"></select>
+          </label>
+          <textarea class="ag-textarea editor-area" id="edBody" spellcheck="false" aria-label="Page body (Markdown)"></textarea>
+          <div class="ag-row actions-row">
+            <button class="ag-btn" id="savePageBtn" type="button">Save page</button>
+            <button class="ag-btn ag-btn-tonal" id="togglePreviewBtn" type="button">Preview</button>
+            <button class="ag-btn ag-btn-tonal" id="favBtn" type="button">☆ Favorite</button>
+          </div>
+          <div class="ag-row actions-row">
+            <button class="ag-btn ag-btn-tonal" id="dupPageBtn" type="button">Duplicate</button>
+            <span class="ag-grow"></span>
+            <button class="ag-btn ag-btn-danger" id="delPageBtn" type="button">Delete page</button>
+          </div>
+          <div class="md-preview" id="edPreview" hidden></div>
+          <p class="ag-caption ag-muted">Markdown supported: # headings, - lists, - [ ] checklists (clickable in Preview), triple-backtick code blocks, **bold**, inline code.</p>
+        </div>
+      </section>
+
+      <section id="tab-board" class="tab-panel" hidden>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title">New task</div>
+          <label class="ag-field">
+            <input class="ag-input" id="taskTitle" placeholder=" " autocomplete="off">
+            <span class="ag-label">Task title</span>
+          </label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Priority</span>
+              <select class="ag-input sel" id="taskPri">
+                <option value="low">Low</option><option value="normal" selected>Normal</option><option value="high">High</option>
+              </select>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="taskDue" type="date">
+              <span class="ag-label-static">Due date (optional)</span>
+            </label>
+          </div>
+          <label class="ag-field">
+            <span class="ag-label-static">Link to page (optional)</span>
+            <select class="ag-input sel" id="taskPage"></select>
+          </label>
+          <button class="ag-btn ag-btn-block" id="addTaskBtn" type="button">＋ Add task</button>
+          <p class="form-msg ok" id="taskMsg" role="status" aria-live="polite"></p>
+        </div>
+        <p class="ag-caption ag-muted" id="boardStats"></p>
+        <div class="board-cols">
+          <div class="board-col">
+            <div class="col-head"><span class="ag-badge st-todo">To do</span><span class="ag-caption ag-muted" id="count-todo"></span></div>
+            <div id="col-todo" class="ag-stack"></div>
+          </div>
+          <div class="board-col">
+            <div class="col-head"><span class="ag-badge st-doing">Doing</span><span class="ag-caption ag-muted" id="count-doing"></span></div>
+            <div id="col-doing" class="ag-stack"></div>
+          </div>
+          <div class="board-col">
+            <div class="col-head"><span class="ag-badge st-done">Done</span><span class="ag-caption ag-muted" id="count-done"></span></div>
+            <div id="col-done" class="ag-stack"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-search" class="tab-panel" hidden>
+        <label class="ag-field">
+          <input class="ag-input" id="searchInput" type="search" placeholder=" " autocomplete="off">
+          <span class="ag-label">Search pages and tasks</span>
+        </label>
+        <div id="searchResults" class="ag-stack"></div>
+        <div class="ag-empty" id="searchEmpty">
+          <div class="ag-empty-icon">🔎</div>
+          <div class="ag-empty-title">Search your workspace</div>
+          <p class="ag-muted">Titles, page bodies, task titles and notes are searched on-device.</p>
+        </div>
+      </section>
+
+      <section id="tab-settings" class="tab-panel" hidden>
+        <h2 class="ag-section">Workspace</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s" id="statsLine"></p>
+          <div class="ag-row actions-row">
+            <button class="ag-btn ag-btn-tonal" id="exportBtn" type="button">Copy export (Markdown)</button>
+            <button class="ag-btn ag-btn-tonal" id="shareBtn" type="button">Share export</button>
+          </div>
+          <p class="form-msg ok" id="settingsMsg" role="status" aria-live="polite"></p>
+          <button class="ag-btn ag-btn-danger" id="clearAllBtn" type="button">Clear entire workspace</button>
+          <p class="ag-caption ag-muted">Clearing deletes all pages and tasks on this phone and reseeds the welcome workspace. Export first if you need a copy.</p>
+        </div>
+        <h2 class="ag-section">About</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Inspired by <strong>AppFlowy</strong> (open-source, AGPL — appflowy.com): pages, databases and boards in one workspace.
+            This mini app is an independent local-only implementation for AntiGem. It includes the core loop — nested pages, a Markdown editor with preview, and a task board database —
+            but no accounts, sync, collaboration, AI summaries, or block database relations from the full product.</p>
+          <ul class="ag-list">
+            <li><a class="ag-item" href="https://appflowy.com"><span class="ag-item-body"><span class="ag-item-title">appflowy.com</span><span class="ag-item-sub">The original open-source workspace</span></span><span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="pages" aria-selected="true"><span class="ag-navbar-icon">📄</span><span class="ag-navbar-label">Pages</span></button>
+      <button class="ag-navbar-item" data-tab="board" aria-selected="false"><span class="ag-navbar-icon">▦</span><span class="ag-navbar-label">Board</span></button>
+      <button class="ag-navbar-item" data-tab="search" aria-selected="false"><span class="ag-navbar-icon">🔎</span><span class="ag-navbar-label">Search</span></button>
+      <button class="ag-navbar-item" data-tab="settings" aria-selected="false"><span class="ag-navbar-icon">⚙</span><span class="ag-navbar-label">Settings</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

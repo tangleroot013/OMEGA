@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.lichess.pocket",
+  "name": "Morning Chess",
+  "version": "2.0.0",
+  "description": "Offline chess puzzles: a seeded 2000-puzzle generator deals a new daily puzzle every morning, with a full legal-move solver and coordinate trainer — no network, no accounts",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#12924A"
+}

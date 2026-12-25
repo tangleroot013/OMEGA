@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.keystone.transcripts",
+  "name": "Keystone Transcripts",
+  "version": "1.0.0",
+  "description": "Index of the four Keystone Health conversation exports in Download/AntiGem/Exports: measured sizes/line counts, heading outlines, search and a reading guide for the 7.8 MB of transcripts — metadata only, bodies stay in your files",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#0E6B5C"
+}

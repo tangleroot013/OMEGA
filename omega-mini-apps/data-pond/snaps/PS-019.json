@@ -1,0 +1,44 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-019",
+  "category": "02-pa-chip",
+  "title": "Renew CHIP coverage",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits/renew-chip",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). Renew CHIP coverage. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits/renew-chip.",
+  "laymans_terms": {
+    "what_it_is": "Instructions for renewing CHIP coverage online through COMPASS.",
+    "what_it_can_tell_you": "What a family needs (record number, renewal month) and the renewal workflow.",
+    "what_you_can_do_with_it": "Use for renewal-checklist copy and to explain CHIP renewal separately from Medicaid's six-month cycle.",
+    "best_for": "Families, support staff"
+  },
+  "source_record": {
+    "id": "PS-019",
+    "category": "02-pa-chip",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "Renew CHIP coverage",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits/renew-chip",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). Renew CHIP coverage. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits/renew-chip.",
+    "laymans_terms": {
+      "what_it_is": "Instructions for renewing CHIP coverage online through COMPASS.",
+      "what_it_can_tell_you": "What a family needs (record number, renewal month) and the renewal workflow.",
+      "what_you_can_do_with_it": "Use for renewal-checklist copy and to explain CHIP renewal separately from Medicaid's six-month cycle.",
+      "best_for": "Families, support staff"
+    },
+    "tags": [
+      "chip",
+      "renewals",
+      "compass"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

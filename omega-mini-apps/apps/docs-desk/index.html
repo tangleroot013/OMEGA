@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Docs Desk</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Docs Desk</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== DOCS ===================== -->
+      <section id="tab-docs" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Your documents, on this phone</div>
+          <p class="ag-body-s">A local-first writing desk inspired by Google Docs — create, edit and export documents offline.
+            No account, no sync, no network permission. Copy or share any document as text to paste into Google Docs or anywhere else.</p>
+        </div>
+
+        <h2 class="ag-section">New document</h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="newTitle" placeholder=" " autocomplete="off">
+              <span class="ag-label">Title</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Start from</span>
+              <select class="ag-input sel" id="newTemplate">
+                <option value="blank">Blank document</option>
+                <option value="meeting">Meeting notes</option>
+                <option value="letter">Letter</option>
+                <option value="essay">Essay outline</option>
+                <option value="resume">Résumé outline</option>
+              </select>
+            </label>
+          </div>
+          <button class="ag-btn ag-btn-block" id="createBtn" type="button">＋ Create document</button>
+          <p class="form-msg" id="createMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <h2 class="ag-section">Library</h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="searchInput" placeholder=" " autocomplete="off">
+              <span class="ag-label">Search title and body</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Sort</span>
+              <select class="ag-input sel" id="sortSel">
+                <option value="recent">Recently edited</option>
+                <option value="title">Title A–Z</option>
+                <option value="longest">Longest first</option>
+                <option value="starred">Starred first</option>
+              </select>
+            </label>
+          </div>
+          <p class="ag-caption ag-muted" id="libStats"></p>
+          <div id="docList"></div>
+          <p class="ag-caption ag-muted" id="docEmpty">No documents yet — create your first one above.</p>
+        </div>
+      </section>
+
+      <!-- ===================== EDITOR ===================== -->
+      <section id="tab-editor" class="tab-panel" hidden>
+        <h2 class="ag-section">Editor</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field">
+            <input class="ag-input" id="editTitle" placeholder=" " autocomplete="off">
+            <span class="ag-label">Document title</span>
+          </label>
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Words</div><div class="ag-title stat-val" id="statWords">0</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Characters</div><div class="ag-title stat-val" id="statChars">0</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Reading time</div><div class="ag-title stat-val" id="statRead">0 min</div></div>
+          </div>
+          <label class="ag-field">
+            <span class="ag-label-static">Body — markdown supported (**bold**, *italic*, # headings, - lists)</span>
+            <textarea class="ag-input body-area" id="editBody" rows="14" placeholder="Start writing…" autocomplete="off" spellcheck="true"></textarea>
+          </label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Insert template at end</span>
+              <select class="ag-input sel" id="insertTemplate">
+                <option value="">Choose…</option>
+                <option value="meeting">Meeting notes</option>
+                <option value="letter">Letter</option>
+                <option value="essay">Essay outline</option>
+                <option value="resume">Résumé outline</option>
+              </select>
+            </label>
+            <label class="ag-field check-field grow">
+              <input type="checkbox" id="starCheck">
+              <span>★ Star this document</span>
+            </label>
+          </div>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn" id="saveBtn" type="button">💾 Save document</button>
+            <button class="ag-btn ag-btn-tonal" id="previewBtn" type="button">👁 Preview</button>
+            <button class="ag-btn ag-btn-tonal" id="copyDocBtn" type="button">Copy as text</button>
+            <button class="ag-btn ag-btn-tonal" id="shareDocBtn" type="button">Share</button>
+          </div>
+          <p class="form-msg" id="editMsg" role="status" aria-live="polite"></p>
+          <p class="ag-caption ag-muted" id="editMeta"></p>
+        </div>
+        <div class="ag-card ag-card-outlined" id="previewCard" hidden>
+          <div class="ag-card-title">Preview</div>
+          <div class="doc-preview" id="previewOut"></div>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">Local-first, by design</div>
+          <p class="ag-body-s">Documents live only in this app's storage on this phone. There is no Google account, no cloud sync and no network permission —
+            export with Copy/Share as plain text whenever you need it elsewhere.</p>
+        </div>
+        <h2 class="ag-section">Markdown cheat sheet</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><code class="ag-mono"># Heading</code> / <code class="ag-mono">## Subheading</code></li>
+            <li><code class="ag-mono">**bold**</code> · <code class="ag-mono">*italic*</code> · <code class="ag-mono">`code`</code></li>
+            <li>Lines starting with <code class="ag-mono">- </code> become a bullet list in Preview.</li>
+            <li>Blank lines separate paragraphs. Everything else stays literal text when copied.</li>
+          </ul>
+        </div>
+        <h2 class="ag-section">Tips</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li>Star documents to pin them to the top of the library (with “Starred first” sorting).</li>
+            <li>Search matches titles <em>and</em> body text.</li>
+            <li>Templates insert ready-made structure you can overwrite freely.</li>
+            <li>To continue in Google Docs: open a doc there, paste the copied text, and use its formatting tools.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="docs" aria-selected="true"><span class="ag-navbar-icon">📄</span><span class="ag-navbar-label">Docs</span></button>
+      <button class="ag-navbar-item" data-tab="editor" aria-selected="false"><span class="ag-navbar-icon">✏️</span><span class="ag-navbar-label">Editor</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

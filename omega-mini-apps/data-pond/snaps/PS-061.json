@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-061",
+  "category": "06-medicare-and-standards",
+  "title": "Third Level of Appeal: Decision by OMHA Administrative Law Judge",
+  "author": "Centers for Medicare & Medicaid Services",
+  "year": "2026",
+  "site": "CMS",
+  "url": "https://cms.gov/Medicare/Appeals-and-Grievances/OrgMedFFSAppeals/OMHA-ALJ-Hearing",
+  "apa_7th": "Centers for Medicare & Medicaid Services (2026). Third Level of Appeal: Decision by OMHA Administrative Law Judge. CMS. https://cms.gov/Medicare/Appeals-and-Grievances/OrgMedFFSAppeals/OMHA-ALJ-Hearing.",
+  "laymans_terms": {
+    "what_it_is": "Official CMS page stating the ALJ-level amount-in-controversy threshold.",
+    "what_it_can_tell_you": "$200 amount in controversy for 2026 and 2027 for Medicare Level 3 ALJ hearings.",
+    "what_you_can_do_with_it": "Use to verify Level 3 ALJ AIC thresholds in 2027 rule engines.",
+    "best_for": "Legal reviewers, appeals staff, auditors"
+  },
+  "source_record": {
+    "id": "PS-061",
+    "category": "06-medicare-and-standards",
+    "approved_primary_source": true,
+    "author": "Centers for Medicare & Medicaid Services",
+    "year": "2026",
+    "title": "Third Level of Appeal: Decision by OMHA Administrative Law Judge",
+    "site": "CMS",
+    "url": "https://cms.gov/Medicare/Appeals-and-Grievances/OrgMedFFSAppeals/OMHA-ALJ-Hearing",
+    "apa_7th": "Centers for Medicare & Medicaid Services (2026). Third Level of Appeal: Decision by OMHA Administrative Law Judge. CMS. https://cms.gov/Medicare/Appeals-and-Grievances/OrgMedFFSAppeals/OMHA-ALJ-Hearing.",
+    "laymans_terms": {
+      "what_it_is": "Official CMS page stating the ALJ-level amount-in-controversy threshold.",
+      "what_it_can_tell_you": "$200 amount in controversy for 2026 and 2027 for Medicare Level 3 ALJ hearings.",
+      "what_you_can_do_with_it": "Use to verify Level 3 ALJ AIC thresholds in 2027 rule engines.",
+      "best_for": "Legal reviewers, appeals staff, auditors"
+    },
+    "tags": [
+      "medicare",
+      "aic",
+      "alj",
+      "200-usd"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

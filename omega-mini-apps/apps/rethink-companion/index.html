@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rethink Companion</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Rethink Companion</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== FIREWALL ===================== -->
+      <section id="tab-firewall" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Firewall — per-app rules (simulated)</div>
+          <p class="ag-body-s">Rethink's firewall cares about <em>which app</em> connects (Little Snitch-style), not packets: deny whole apps by event (screen off, background, metered) or Play category.</p>
+          <p class="ag-caption ag-muted">Offline simulation with fictional/sample apps — no real traffic is filtered. Real Rethink maps flows via firestack + ConnectivityService (Android 10+) or /proc/net on Android 9−.</p>
+          <div class="ag-row form-row mode-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Primary mode</span>
+              <select class="ag-input sel" id="modeSel">
+                <option value="firewall">Firewall</option>
+                <option value="dns">DNS</option>
+                <option value="vpn">VPN / Proxifier</option>
+              </select>
+            </label>
+            <div class="stat grow"><div class="ag-caption ag-muted">Blocked apps</div><div class="ag-title stat-val" id="blockedStat">0</div></div>
+          </div>
+        </div>
+
+        <h2 class="ag-section">Event-based global rules</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field check-field"><input type="checkbox" id="glScreenOff"><span>Block when screen is off</span></label>
+          <label class="ag-field check-field"><input type="checkbox" id="glBackground"><span>Block when app is in background</span></label>
+          <label class="ag-field check-field"><input type="checkbox" id="glMetered"><span>Block / warn on metered connections</span></label>
+          <label class="ag-field check-field"><input type="checkbox" id="glUnmeteredOnly"><span>Allow only on unmetered (Wi-Fi-like) connections</span></label>
+        </div>
+
+        <h2 class="ag-section">Apps</h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="appSearch" placeholder=" " autocomplete="off">
+              <span class="ag-label">Search apps</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Category</span>
+              <select class="ag-input sel" id="appCat">
+                <option value="">All categories</option>
+                <option>Social</option><option>Games</option><option>Utility</option><option>Productivity</option><option>Media</option>
+              </select>
+            </label>
+          </div>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="blockCatBtn" type="button">Block shown category</button>
+            <button class="ag-btn ag-btn-tonal" id="allowAllBtn" type="button">Allow all</button>
+          </div>
+          <div id="appList"></div>
+          <p class="ag-caption ag-muted" id="appEmpty" hidden>No apps match.</p>
+        </div>
+      </section>
+
+      <!-- ===================== DNS ===================== -->
+      <section id="tab-dns" class="tab-panel" hidden>
+        <h2 class="ag-section">DNS resolver</h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Protocol</span>
+              <select class="ag-input sel" id="dnsProto">
+                <option value="doh">DNS-over-HTTPS (DoH)</option>
+                <option value="odoh">Oblivious DoH (ODoH)</option>
+                <option value="dot">DNS-over-TLS (DoT)</option>
+                <option value="dnscrypt">DNSCrypt</option>
+              </select>
+            </label>
+            <label class="ag-field grow wide">
+              <span class="ag-label-static">Endpoint preset</span>
+              <select class="ag-input sel" id="dnsPreset">
+                <option value="sky">Rethink (Cloudflare) — sky.rethinkdns.com/rs</option>
+                <option value="max">Rethink MAX (Fly.io) — max.rethinkdns.com</option>
+                <option value="deno">Rethink Deno — rdns.deno.dev</option>
+                <option value="custom">Custom endpoint…</option>
+              </select>
+            </label>
+          </div>
+          <label class="ag-field" id="customWrap" hidden>
+            <input class="ag-input" id="dnsCustom" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Custom endpoint (https://… for DoH/ODoH, host:853 for DoT)</span>
+          </label>
+          <pre class="check-out" id="dnsEndpointOut"></pre>
+          <p class="form-msg" id="dnsMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <h2 class="ag-section">Blocklists</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field check-field"><input type="checkbox" id="blAds" checked><span>Ads &amp; trackers denylist</span></label>
+          <label class="ag-field check-field"><input type="checkbox" id="blMalware" checked><span>Malware &amp; phishing denylist</span></label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="denyInput" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Your denylist domain (exact or parent suffix)</span>
+            </label>
+            <button class="ag-btn ag-btn-tonal" id="denyAddBtn" type="button">＋ Add</button>
+          </div>
+          <div id="denyList"></div>
+          <p class="ag-caption ag-muted" id="denyEmpty">No custom domains — built-in sample rules still apply in the tester below.</p>
+        </div>
+
+        <h2 class="ag-section">DNS query tester</h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="dnsQuery" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Domain to resolve (simulated)</span>
+            </label>
+            <button class="ag-btn" id="dnsTestBtn" type="button">Resolve</button>
+          </div>
+          <pre class="packet-pre ag-selectable" id="dnsTestOut">Try: doubleclick.net (built-in blocked) · example.com (allowed) · a domain you denylisted above.</pre>
+          <h3 class="ag-section">Query log</h3>
+          <div id="dnsLogList"></div>
+          <p class="ag-caption ag-muted" id="dnsLogEmpty">No queries yet.</p>
+          <button class="ag-btn ag-btn-danger" id="dnsClearBtn" type="button">Clear log</button>
+        </div>
+      </section>
+
+      <!-- ===================== PROXIFIER ===================== -->
+      <section id="tab-vpn" class="tab-panel" hidden>
+        <h2 class="ag-section">VPN / Proxifier (split tunnel)</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Forward TCP/UDP over SOCKS5, HTTP CONNECT or WireGuard — and route different apps over different tunnels at once (e.g. Firefox→SOCKS5/Tor, streaming app→WireGuard, messengers→HTTP CONNECT).</p>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="tunName" placeholder=" " autocomplete="off">
+              <span class="ag-label">Tunnel name</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Type</span>
+              <select class="ag-input sel" id="tunType">
+                <option value="WireGuard">WireGuard</option>
+                <option value="SOCKS5">SOCKS5</option>
+                <option value="HTTP CONNECT">HTTP CONNECT</option>
+              </select>
+            </label>
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="tunEndpoint" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Endpoint (host:port / wg config name)</span>
+            </label>
+          </div>
+          <button class="ag-btn ag-btn-tonal ag-btn-block" id="tunAddBtn" type="button">＋ Add tunnel</button>
+          <p class="form-msg" id="tunMsg" role="status" aria-live="polite"></p>
+          <div id="tunList"></div>
+          <p class="ag-caption ag-muted" id="tunEmpty">No tunnels yet — seeded examples load below.</p>
+        </div>
+
+        <h2 class="ag-section">App routing</h2>
+        <div class="ag-card ag-card-outlined">
+          <div id="routeList"></div>
+          <p class="ag-caption ag-muted">“Direct” = no tunnel for that app. Routing is stored locally (simulation).</p>
+        </div>
+      </section>
+
+      <!-- ===================== MONITOR ===================== -->
+      <section id="tab-monitor" class="tab-panel" hidden>
+        <h2 class="ag-section">Network monitor</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Per-app report cards: connections made, destinations, and your current rule. DNS tracking is straightforward on Android 12+; below that Rethink uses heuristics — this simulation shows seeded counts plus your logged DNS queries.</p>
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Total conns</div><div class="ag-title stat-val" id="monTotal">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">DNS queries logged</div><div class="ag-title stat-val" id="monDns">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Blocked queries</div><div class="ag-title stat-val" id="monBlocked">—</div></div>
+          </div>
+          <div id="monList"></div>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">Three modes, one app</div>
+          <p class="ag-body-s"><strong>VPN</strong> proxifies and split-tunnels traffic · <strong>DNS</strong> re-routes every app's lookups to your chosen encrypted resolver · <strong>Firewall</strong> denies whole apps by event/category/domain. Firestack (Go) does the network work; the UI reports per-app flows.</p>
+        </div>
+        <h2 class="ag-section">Release certificates (verify your download)</h2>
+        <div class="ag-card ag-card-outlined">
+          <pre class="packet-pre ag-selectable">Prod (Play Store &amp; website):
+1f32d432e81a1dc5c00aafeb0c6636cd7819965d174420e59db9675dff7a88e9
+Izzy flavour:
+80e15f1ed5a1ec512c51E14aa29b18c7befe13c1acb6cfec4b87bd31d171fe7f
+Alpha (GitHub):
+014da2d3c66439105d1238f3bcf5705d63a7ce2da2f54005f72066cf8717bbbf</pre>
+          <p class="ag-caption ag-muted">Compare SHA-256 digests of the downloaded build's signing cert (e.g. <code class="ag-mono">apksigner verify --print-certs</code>) before installing — mismatched flavour = wrong build.</p>
+        </div>
+        <h2 class="ag-section">What Rethink is not</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>Not anonymity:</strong> anti-censorship/anti-surveillance help, no identity protection claim.</li>
+            <li><strong>Not a traditional firewall:</strong> per-app, Little-Snitch-style — not iptables rules.</li>
+            <li><strong>Not an antivirus:</strong> DNS blocklists stop known-bad domains; nothing actively hunts malware.</li>
+            <li>RPN (Rethink Proxy Network): multi-party relay from $1.75/mo, 5 of 80+ locations in parallel, self-hostable serverless-proxy.</li>
+          </ul>
+        </div>
+        <h2 class="ag-section">About this companion</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li>Offline simulation: rules, resolver choice, tunnels and DNS log are local planning state — no traffic is filtered or tunneled by this app.</li>
+            <li>Community: t.me/rethinkdns · #rethinkdns:matrix.org · r/rethinkdns · hello@celzero.com (from the project page).</li>
+            <li>Tenet worth stealing: “Make it right, make it secure, make it resilient, make it fast — in that order.”</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="firewall" aria-selected="true"><span class="ag-navbar-icon">🧱</span><span class="ag-navbar-label">Firewall</span></button>
+      <button class="ag-navbar-item" data-tab="dns" aria-selected="false"><span class="ag-navbar-icon">🌐</span><span class="ag-navbar-label">DNS</span></button>
+      <button class="ag-navbar-item" data-tab="vpn" aria-selected="false"><span class="ag-navbar-icon">🔀</span><span class="ag-navbar-label">Proxifier</span></button>
+      <button class="ag-navbar-item" data-tab="monitor" aria-selected="false"><span class="ag-navbar-icon">📊</span><span class="ag-navbar-label">Monitor</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

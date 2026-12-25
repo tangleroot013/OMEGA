@@ -1,0 +1,65 @@
+:root {
+  --ag-accent: #0F766E;
+  --ag-on-accent: #fff;
+}
+.hero { margin-bottom: 12px; }
+.hero .ag-card-title { color: var(--ag-primary); }
+.ag-label-static {
+  display: block; font-size: 12px; color: var(--ag-on-surface-variant);
+  margin: 0 0 4px 2px;
+}
+.sel { min-height: 48px; width: 100%; }
+.form-row { align-items: flex-end; }
+.form-row .grow { flex: 1 1 140px; }
+.form-row .wide { flex: 1 1 200px; }
+.form-msg { min-height: 18px; font-size: 13px; color: var(--ag-error); margin: 6px 0; }
+.form-msg.ok { color: var(--ag-success); }
+.check-field { display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: 14px; }
+.check-field input { width: 22px; height: 22px; flex: none; }
+.rules ul { margin: 0; padding-left: 20px; line-height: 1.5; }
+.rules li { margin: 6px 0; }
+.packet-pre {
+  background: var(--ag-surface-container-highest);
+  color: var(--ag-on-surface);
+  border-radius: var(--ag-r-m, 12px);
+  padding: 12px; overflow: auto; max-height: 40vh;
+  font-family: var(--ag-mono, monospace); font-size: 12px; line-height: 1.5;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.check-out {
+  background: var(--ag-surface-container-high);
+  border-radius: var(--ag-r-m, 12px);
+  padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.stats-grid { gap: 8px; margin: 6px 0 10px; flex-wrap: wrap; }
+.stat { flex: 1 1 100px; background: var(--ag-surface-container-high); border-radius: var(--ag-r-m, 12px); padding: 10px; }
+.stat-val { overflow-wrap: anywhere; font-size: 15px; }
+.ag-field { margin-bottom: 10px; }
+.ag-mono { font-family: var(--ag-mono, monospace); }
+.ext-row, .commit-row, .proj-row, .step-row {
+  display: flex; align-items: flex-start; gap: 8px; padding: 8px 0;
+}
+.ext-row + .ext-row, .commit-row + .commit-row, .proj-row + .proj-row { border-top: 1px solid var(--ag-outline-variant); }
+.ext-row .bar-wrap { flex: 1; min-width: 0; }
+.ext-bar { height: 10px; border-radius: 999px; background: var(--ag-primary); opacity: .85; }
+.ext-label { font-family: var(--ag-mono, monospace); font-size: 12px; color: var(--ag-on-surface-variant); overflow-wrap: anywhere; }
+.commit-row .hash { font-family: var(--ag-mono, monospace); font-size: 12px; flex: none; color: var(--ag-primary); font-weight: 700; }
+.commit-row .txt, .proj-row .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.proj-row { cursor: pointer; }
+.proj-row .sub, .commit-row .sub {
+  display: block; font-size: 12px; color: var(--ag-on-surface-variant);
+  font-family: var(--ag-mono, monospace); overflow-wrap: anywhere;
+}
+.step-row { align-items: flex-start; }
+.step-row input { width: 22px; height: 22px; flex: none; margin-top: 2px; }
+.step-row .txt { flex: 1; min-width: 0; }
+.step-row .cmd {
+  display: block; font-family: var(--ag-mono, monospace); font-size: 12px; white-space: pre-wrap;
+  overflow-wrap: anywhere; background: var(--ag-surface-container-high);
+  border-radius: 10px; padding: 8px; margin-top: 6px;
+}
+.step-row .note { display: block; font-size: 12px; color: var(--ag-on-surface-variant); margin-top: 4px; line-height: 1.45; }
+.progress-track { height: 12px; border-radius: 999px; background: var(--ag-surface-container-highest); overflow: hidden; margin: 8px 0 12px; }
+.progress-fill { height: 100%; background: var(--ag-primary); border-radius: 999px; transition: width .3s ease; }
+.lib-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.lib-actions .ag-btn { min-height: 44px; }

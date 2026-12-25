@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.apkexplorer.miniapp",
+  "name": "APK Explorer",
+  "version": "1.0.0",
+  "description": "APK inspector inspired by APK Explorer & Editor: package/revision info, permission risk flags, sample APK file explorer, manifest editor with diff + XML/JSON export, signature fingerprint checker — offline",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#E65100"
+}

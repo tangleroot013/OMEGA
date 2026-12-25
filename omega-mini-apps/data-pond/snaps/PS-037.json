@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-037",
+  "category": "04-federal-statutes-regulations",
+  "title": "No Surprises Act: How to get help and file a complaint",
+  "author": "Centers for Medicare & Medicaid Services",
+  "year": "2026",
+  "site": "CMS",
+  "url": "https://cms.gov/files/document/nsa-helpdesk.pdf",
+  "apa_7th": "Centers for Medicare & Medicaid Services (2026). No Surprises Act: How to get help and file a complaint. CMS. https://cms.gov/files/document/nsa-helpdesk.pdf.",
+  "laymans_terms": {
+    "what_it_is": "Federal help-desk guidance for consumers disputing a possible No Surprises Act violation.",
+    "what_it_can_tell_you": "When and how to contact the federal help desk and what information is needed to start complaint resolution.",
+    "what_you_can_do_with_it": "Link from consumer dispute workflows to the official complaint channel.",
+    "best_for": "Consumers, support teams, advocates"
+  },
+  "source_record": {
+    "id": "PS-037",
+    "category": "04-federal-statutes-regulations",
+    "approved_primary_source": true,
+    "author": "Centers for Medicare & Medicaid Services",
+    "year": "2026",
+    "title": "No Surprises Act: How to get help and file a complaint",
+    "site": "CMS",
+    "url": "https://cms.gov/files/document/nsa-helpdesk.pdf",
+    "apa_7th": "Centers for Medicare & Medicaid Services (2026). No Surprises Act: How to get help and file a complaint. CMS. https://cms.gov/files/document/nsa-helpdesk.pdf.",
+    "laymans_terms": {
+      "what_it_is": "Federal help-desk guidance for consumers disputing a possible No Surprises Act violation.",
+      "what_it_can_tell_you": "When and how to contact the federal help desk and what information is needed to start complaint resolution.",
+      "what_you_can_do_with_it": "Link from consumer dispute workflows to the official complaint channel.",
+      "best_for": "Consumers, support teams, advocates"
+    },
+    "tags": [
+      "nsa",
+      "complaint",
+      "cms",
+      "consumer-help"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

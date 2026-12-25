@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd -P)"
+cd "$REPO_ROOT"
+
+GATE_SCRIPT="$REPO_ROOT/run_termux_gate.sh"
+if [ -L "$GATE_SCRIPT" ]; then
+  echo "ERROR: Refusing symlinked gate script: $GATE_SCRIPT" >&2
+  exit 1
+fi
+if [ ! -f "$GATE_SCRIPT" ]; then
+  echo "ERROR: Missing required gate script at $GATE_SCRIPT" >&2
+  exit 1
+fi
+
+chmod 0700 "$GATE_SCRIPT"
+"$GATE_SCRIPT" "$REPO_ROOT"
+
+if [ -f "$REPO_ROOT/MANIFEST.sha256" ]; then
+  chmod 0600 "$REPO_ROOT/MANIFEST.sha256"
+  git add -- "$REPO_ROOT/MANIFEST.sha256"
+fi

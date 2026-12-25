@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.rustanything.dashboard",
+  "name": "Rust Anything",
+  "version": "1.0.0",
+  "description": "Migration dashboard for erkamyaman/rust-anything: checklist, commands, languages and results — fully offline",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#CE4126"
+}

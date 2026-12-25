@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>SSH Host Vault</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">ConnectBot Host Vault</h1>
+      <div class="ag-appbar-actions">
+        <a class="ag-btn ag-btn-icon" href="https://github.com/connectbot/connectbot" aria-label="Open ConnectBot on GitHub in the browser" title="ConnectBot on GitHub">↗</a>
+      </div>
+    </header>
+    <main class="ag-content">
+
+      <div class="ag-card ag-card-filled hero">
+        <div class="ag-card-title">Your SSH hosts, minus the secrets</div>
+        <p class="ag-body-s">ConnectBot is the actual SSH client on Android. This vault only remembers <strong>where</strong> your hosts are —
+          nickname, host, port, username, auth method and notes. <strong>Never enter passwords or private keys here:</strong>
+          credentials stay inside ConnectBot. This app blocks anything that looks like a secret.</p>
+      </div>
+
+      <!-- ===================== HOSTS ===================== -->
+      <section id="tab-hosts" class="tab-panel">
+        <label class="ag-field">
+          <input class="ag-input" id="hostSearch" type="search" placeholder=" " autocomplete="off">
+          <span class="ag-label">Search hosts, users, tags…</span>
+        </label>
+        <div class="ag-chips" id="statusChips" role="group" aria-label="Filter by status">
+          <button type="button" class="ag-chip is-selected" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="ag-chip" data-filter="works" aria-pressed="false">Works</button>
+          <button type="button" class="ag-chip" data-filter="untested" aria-pressed="false">Untested</button>
+          <button type="button" class="ag-chip" data-filter="needs-setup" aria-pressed="false">Needs key/setup</button>
+          <button type="button" class="ag-chip" data-filter="problem" aria-pressed="false">Problem</button>
+        </div>
+        <p class="ag-caption ag-muted" id="hostStats"></p>
+        <div id="hostList" class="ag-stack"></div>
+        <div class="ag-empty" id="hostEmpty" hidden>
+          <div class="ag-empty-icon">🗂</div>
+          <div class="ag-empty-title">No hosts here</div>
+          <p class="ag-muted" id="hostEmptyText">Add your first host profile — metadata only, no passwords or keys.</p>
+        </div>
+        <div class="ag-row actions-row">
+          <button class="ag-btn ag-btn-tonal" id="copyVaultBtn" type="button">Copy vault</button>
+          <button class="ag-btn ag-btn-tonal" id="shareVaultBtn" type="button">Share vault</button>
+          <span class="ag-grow"></span>
+          <button class="ag-btn" id="gotoAddBtn" type="button">＋ Add host</button>
+        </div>
+        <p class="ag-caption ag-muted">Exports contain hostnames and usernames — share them only where you'd share that information. There are no passwords or keys in this vault to leak.</p>
+      </section>
+
+      <!-- ===================== ADD ===================== -->
+      <section id="tab-add" class="tab-panel" hidden>
+        <h2 class="ag-section" id="formTitle">Add a host profile</h2>
+        <form class="ag-card ag-card-outlined" id="hostForm">
+          <label class="ag-field">
+            <input class="ag-input" id="hNickname" placeholder=" " autocomplete="off">
+            <span class="ag-label">Nickname (e.g. “media server”)</span>
+          </label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="hHost" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Hostname or IP (no ssh://)</span>
+            </label>
+            <label class="ag-field">
+              <input class="ag-input port-field" id="hPort" inputmode="numeric" placeholder=" " autocomplete="off" value="22">
+              <span class="ag-label">Port</span>
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="hUser" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Username</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Auth method (in ConnectBot)</span>
+              <select class="ag-input sel" id="hAuth">
+                <option value="password">Password (typed in ConnectBot)</option>
+                <option value="publickey" selected>Public key</option>
+                <option value="certificate">Certificate</option>
+                <option value="ask">Ask ConnectBot every time</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+          </div>
+          <label class="ag-field">
+            <input class="ag-input" id="hIdentity" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Key label (e.g. id_ed25519 — the name, never the key)</span>
+          </label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="hJump" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Jump host, optional (user@bastion)</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Status</span>
+              <select class="ag-input sel" id="hStatus">
+                <option value="untested" selected>Untested</option>
+                <option value="works">Works</option>
+                <option value="needs-setup">Needs key/setup</option>
+                <option value="problem">Problem</option>
+              </select>
+            </label>
+          </div>
+          <label class="ag-field">
+            <input class="ag-input" id="hTags" placeholder=" " autocomplete="off">
+            <span class="ag-label">Tags, comma separated (optional)</span>
+          </label>
+          <label class="ag-field">
+            <textarea class="ag-textarea" id="hNotes" placeholder=" " rows="3"></textarea>
+            <span class="ag-label">Notes (no passwords, no key material)</span>
+          </label>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+          <button class="ag-btn ag-btn-block" type="submit" id="saveHostBtn">Save host profile</button>
+          <button class="ag-btn ag-btn-tonal ag-btn-block cancel-row" id="cancelEditBtn" type="button" hidden>Cancel editing</button>
+        </form>
+        <div class="warn-card ag-card">
+          <div class="ag-card-title">🔒 Secrets stay in ConnectBot</div>
+          <p class="ag-body-s">This form rejects private-key blocks and “password: …” text anywhere you type. Passwords, passphrases and
+            private keys belong only in ConnectBot's own secure storage — never in notes fields, nicknames or exports.</p>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <h2 class="ag-section">About ConnectBot</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s"><strong>ConnectBot is a Secure Shell client for Android</strong> — the first SSH client for Android —
+            letting you connect to remote servers over a cryptographically secure link. Apache-2.0, from connectbot.org / GitHub.</p>
+          <p class="ag-body-s">Under the hood: the ConnectBot Terminal emulator, a Kotlin SSH library (authentication, interactive shells,
+            SFTP, port forwarding) and a Kotlin Telnet client library — all from the same author.</p>
+        </div>
+
+        <h2 class="ag-section">Which APK build?</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="switch-row">
+            <input type="checkbox" class="ag-switch" id="playServicesSwitch">
+            <span>I rely on Google Play Services (notably for crypto-provider upgrades)</span>
+          </label>
+          <div class="build-out" id="buildOut"></div>
+          <p class="ag-caption ag-muted">From the README: <strong>google</strong> uses Google Play Services to handle upgrading the cryptography
+            provider; <strong>oss</strong> includes the cryptography provider in the APK, larger by a few megabytes. Easiest install overall is Google Play.</p>
+        </div>
+
+        <h2 class="ag-section">Post-quantum SSH</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">ConnectBot supports hybrid <strong>ML-KEM-768/X25519</strong> or <strong>SNTRUP761/X25519</strong> key exchange.
+            Version 1.12 adds <strong>ML-DSA-44/Ed25519</strong> host and client authentication keys on compatible devices and servers.</p>
+          <p class="ag-body-s">In ConnectBot, open <strong>Connection info</strong> to check the negotiated key exchange and server host key separately.
+            If either side doesn't support it, the connection falls back to classical algorithms — so check what you actually negotiated.</p>
+        </div>
+
+        <h2 class="ag-section">Official links</h2>
+        <ul class="ag-list">
+          <li><a class="ag-item" href="https://github.com/connectbot/connectbot"><span class="ag-item-body"><span class="ag-item-title">GitHub repository</span><span class="ag-item-sub">connectbot/connectbot · Apache-2.0</span></span><span aria-hidden="true">↗</span></a></li>
+          <li><a class="ag-item" href="https://github.com/connectbot/connectbot/releases"><span class="ag-item-body"><span class="ag-item-title">GitHub releases</span><span class="ag-item-sub">google and oss builds</span></span><span aria-hidden="true">↗</span></a></li>
+          <li><a class="ag-item" href="https://connectbot.org"><span class="ag-item-body"><span class="ag-item-title">connectbot.org</span><span class="ag-item-sub">Project site — easiest install is Google Play</span></span><span aria-hidden="true">↗</span></a></li>
+          <li><a class="ag-item" href="https://rookieenough.github.io/Orion-Data/app/?id=connectbot"><span class="ag-item-body"><span class="ag-item-title">Orion Store listing</span><span class="ag-item-sub">The share link this app was built from</span></span><span aria-hidden="true">↗</span></a></li>
+        </ul>
+        <p class="ag-caption ag-muted">Snapshot from the ConnectBot README, 15 Dec 2026. Before trusting an APK from anywhere other than Google Play or the project's own releases, follow the README's “Verify your ConnectBot installation” guidance on signing-key rotation and APK signatures.</p>
+      </section>
+
+      <!-- ===================== SECURITY ===================== -->
+      <section id="tab-security" class="tab-panel" hidden>
+        <h2 class="ag-section">Vault rules</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>No passwords, passphrases or private keys — ever.</strong> The form blocks key blocks and “password:” text; keep credentials in ConnectBot only.</li>
+            <li><strong>Key labels are names, not material.</strong> “id_ed25519” is fine; the contents of a key file are not.</li>
+            <li><strong>Hostnames and usernames are still information.</strong> Vault exports contain them — share exports only where you'd share that.</li>
+            <li><strong>Verify host keys in ConnectBot.</strong> Check Connection info for the negotiated key exchange and server host key type, especially post-quantum (ML-KEM-768/X25519, ML-DSA in 1.12).</li>
+            <li><strong>Everything here is offline.</strong> No network permission, no telemetry — profiles live in this app's private storage on this phone.</li>
+            <li><strong>Install only from trusted sources.</strong> Google Play, or the project's GitHub releases after verifying the APK signature (README guidance).</li>
+          </ul>
+        </div>
+        <div class="ag-card warn-card">
+          <div class="ag-card-title">ssh:// links</div>
+          <p class="ag-body-s">The vault builds an <code class="ag-mono">ssh://user@host:port</code> URI per host. If ConnectBot (or another SSH app)
+            is set to handle <code class="ag-mono">ssh://</code> links it may open directly; otherwise copy the <code class="ag-mono">ssh</code> command and paste it into ConnectBot or a desktop terminal.</p>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="hosts" aria-selected="true"><span class="ag-navbar-icon">🗂</span><span class="ag-navbar-label">Hosts</span></button>
+      <button class="ag-navbar-item" data-tab="add" aria-selected="false"><span class="ag-navbar-icon">＋</span><span class="ag-navbar-label">Add</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+      <button class="ag-navbar-item" data-tab="security" aria-selected="false"><span class="ag-navbar-icon">🔒</span><span class="ag-navbar-label">Security</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

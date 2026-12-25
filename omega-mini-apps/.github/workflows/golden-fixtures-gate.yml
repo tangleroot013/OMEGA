@@ -1,0 +1,98 @@
+name: Golden Fixtures Gate
+
+on:
+  pull_request:
+    paths:
+      - "tests/fixtures/**"
+      - "tests/test_fixture_manifest.py"
+      - "tests/test_bridge_golden.py"
+      - "app/src/main/python/pa_audit/bridge.py"
+      - "app/src/test/resources/fixtures/**"
+      - "app/build.gradle.kts"
+      - ".github/workflows/golden-fixtures-gate.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "tests/fixtures/**"
+      - "tests/test_fixture_manifest.py"
+      - "tests/test_bridge_golden.py"
+      - "app/src/main/python/pa_audit/bridge.py"
+      - "app/src/test/resources/fixtures/**"
+      - "app/build.gradle.kts"
+      - ".github/workflows/golden-fixtures-gate.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: golden-fixtures-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      LC_ALL: C
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2 (replace with verified SHA if needed)
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@42375524e23c412d9327f769330b69fe6519b853 # v5.4.0 (replace with verified SHA if needed)
+        with:
+          python-version: "3.13"
+
+      - name: Verify FIXTURES.sha256 and resource mirror parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixtures_dir="tests/fixtures"
+          resources_dir="app/src/test/resources/fixtures"
+          src_manifest="${fixtures_dir}/FIXTURES.sha256"
+          dst_manifest="${resources_dir}/FIXTURES.sha256"
+
+          test -f "$src_manifest"
+          test -f "$dst_manifest"
+
+          manifest_names="$(awk '{print $2}' "$src_manifest")"
+          sorted_names="$(printf '%s\n' "$manifest_names" | LC_ALL=C sort)"
+          test "$manifest_names" = "$sorted_names"
+
+          (cd "$fixtures_dir" && sha256sum -c --strict FIXTURES.sha256)
+          cmp -s "$src_manifest" "$dst_manifest"
+
+          while IFS= read -r name; do
+            [ -n "$name" ] || continue
+            src_file="${fixtures_dir}/${name}"
+            dst_file="${resources_dir}/${name}"
+            if [ -L "$src_file" ] || [ -L "$dst_file" ]; then
+              echo "ERROR: Refusing symlinked fixture: ${name}" >&2
+              exit 1
+            fi
+            test -f "$dst_file"
+            cmp -s "$src_file" "$dst_file"
+          done <<< "$manifest_names"
+
+          dst_files="$(LC_ALL=C find "$resources_dir" -maxdepth 1 -type f -printf '%f\n' | LC_ALL=C sort)"
+          expected_dst_files="$(printf '%s\nFIXTURES.sha256\n' "$manifest_names" | sed '/^$/d' | LC_ALL=C sort)"
+          test "$dst_files" = "$expected_dst_files"
+
+      - name: Run golden fixture pytest suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          pytest -q tests/test_fixture_manifest.py tests/test_bridge_golden.py
+
+      - name: Run Gradle golden fixtures manifest gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -x "./gradlew" ]; then
+            ./gradlew --no-daemon :app:verifyGoldenFixturesManifest --stacktrace
+          else
+            gradle --no-daemon :app:verifyGoldenFixturesManifest --stacktrace
+          fi

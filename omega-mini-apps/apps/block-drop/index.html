@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Block Drop</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Block Drop</h1>
+      <div class="ag-appbar-actions">
+        <button class="ag-btn ag-btn-icon" id="pauseBtn" type="button" aria-label="Pause or resume">❚❚</button>
+      </div>
+    </header>
+    <main class="ag-content">
+
+      <section id="tab-play" class="tab-panel">
+        <div class="ag-row stats-row">
+          <div class="stat"><div class="ag-caption ag-muted">Score</div><div class="ag-title stat-val" id="scoreVal">0</div></div>
+          <div class="stat"><div class="ag-caption ag-muted">High</div><div class="ag-title stat-val" id="highVal">0</div></div>
+          <div class="stat"><div class="ag-caption ag-muted">Level</div><div class="ag-title stat-val" id="levelVal">1</div></div>
+          <div class="stat"><div class="ag-caption ag-muted">Lines</div><div class="ag-title stat-val" id="linesVal">0</div></div>
+        </div>
+        <p class="combo-line" id="comboLine" aria-live="polite"></p>
+
+        <div class="game-row">
+          <div class="board-wrap">
+            <canvas id="board" aria-label="Game board"></canvas>
+            <div class="board-overlay" id="boardOverlay">
+              <div class="overlay-title" id="overlayTitle">Block Drop</div>
+              <p class="overlay-sub" id="overlaySub">Stack blocks, clear lines,<br>chase the combo.</p>
+              <button class="ag-btn overlay-btn" id="overlayBtn" type="button">▶ Play</button>
+              <p class="ag-caption overlay-keys">Swipe / tap / buttons<br>⌨ ←→↓ move · ↑ rotate · Space drop · C hold</p>
+            </div>
+          </div>
+          <div class="side-col">
+            <div class="side-label">Hold</div>
+            <canvas id="holdCanvas" class="mini-canvas" aria-label="Held piece"></canvas>
+            <div class="side-label">Next</div>
+            <canvas id="nextCanvas" class="mini-canvas tall" aria-label="Next pieces"></canvas>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="ag-row ctrl-row">
+            <button class="ag-btn ag-btn-tonal ctrl-btn" id="btnHold" type="button">⇪ Hold</button>
+            <button class="ag-btn ag-btn-tonal ctrl-btn" id="btnRotL" type="button" aria-label="Rotate left">⟲</button>
+            <button class="ag-btn ag-btn-tonal ctrl-btn" id="btnRotR" type="button" aria-label="Rotate right">⟳</button>
+          </div>
+          <div class="ag-row ctrl-row">
+            <button class="ag-btn ag-btn-tonal ctrl-btn big" id="btnLeft" type="button" aria-label="Move left">◀</button>
+            <button class="ag-btn ag-btn-tonal ctrl-btn big" id="btnDown" type="button" aria-label="Soft drop">▼</button>
+            <button class="ag-btn ag-btn-tonal ctrl-btn big" id="btnRight" type="button" aria-label="Move right">▶</button>
+            <button class="ag-btn ctrl-btn big" id="btnDrop" type="button" aria-label="Hard drop">⤓</button>
+          </div>
+        </div>
+        <p class="ag-caption ag-muted center-note">On the board: drag = move · flick down = hard drop · tap = rotate · swipe up = hold (Settings)</p>
+      </section>
+
+      <section id="tab-settings" class="tab-panel" hidden>
+        <h2 class="ag-section">Game settings</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="switch-row"><input type="checkbox" class="ag-switch" id="setGhost" checked><span>Show ghost piece</span></label>
+          <label class="switch-row"><input type="checkbox" class="ag-switch" id="setSound" checked><span>Sound effects (synth wood/sfx)</span></label>
+          <label class="switch-row"><input type="checkbox" class="ag-switch" id="setSwipeHold" checked><span>Swipe up on board = hold piece</span></label>
+          <label class="ag-field"><span class="ag-label-static">Theme</span>
+            <select class="ag-input sel" id="setTheme">
+              <option value="wood">Wood (warm)</option>
+              <option value="classic">Classic (bright)</option>
+              <option value="neon">Neon (dark)</option>
+            </select>
+          </label>
+          <label class="ag-field"><span class="ag-label-static">Drop speed at level 1</span>
+            <select class="ag-input sel" id="setBaseMs">
+              <option value="1000">Chill — 1000 ms</option>
+              <option value="800" selected>Normal — 800 ms</option>
+              <option value="600">Brisk — 600 ms</option>
+              <option value="450">Fast — 450 ms</option>
+            </select>
+          </label>
+          <label class="ag-field"><span class="ag-label-static">Faster each level by</span>
+            <select class="ag-input sel" id="setAccelMs">
+              <option value="25">25 ms</option>
+              <option value="50" selected>50 ms</option>
+              <option value="75">75 ms</option>
+              <option value="100">100 ms</option>
+            </select>
+          </label>
+          <p class="form-msg ok" id="settingsMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <h2 class="ag-section">High score</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s" id="highDetail">No scores yet — play a game.</p>
+          <button class="ag-btn ag-btn-danger" id="resetHighBtn" type="button">Reset high score</button>
+        </div>
+
+        <h2 class="ag-section">How to play</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li>Guide falling blocks to the bottom; complete rows to clear them.</li>
+            <li>Clear 4 lines at once (Tetris) for the big score — back-to-back Tetrises pay 1.5×.</li>
+            <li>Chain consecutive clearing drops to build a <strong>combo streak</strong> bonus.</li>
+            <li><strong>Hold</strong> swaps the falling piece with your held piece (once per drop). The ghost shows where it will land.</li>
+            <li>Level rises every 10 lines and the drop speeds up. Game over when a new piece cannot spawn.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="play" aria-selected="true"><span class="ag-navbar-icon">▦</span><span class="ag-navbar-label">Play</span></button>
+      <button class="ag-navbar-item" data-tab="settings" aria-selected="false"><span class="ag-navbar-icon">⚙</span><span class="ag-navbar-label">Settings</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

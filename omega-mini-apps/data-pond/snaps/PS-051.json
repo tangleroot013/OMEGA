@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-051",
+  "category": "06-medicare-and-standards",
+  "title": "ipv6(7): Linux IPv6 protocol implementation",
+  "author": "Linux man-pages project",
+  "year": "2026",
+  "site": "man7.org",
+  "url": "https://man7.org/linux/man-pages/man7/ipv6.7.html",
+  "apa_7th": "Linux man-pages project (2026). ipv6(7): Linux IPv6 protocol implementation. man7.org. https://man7.org/linux/man-pages/man7/ipv6.7.html.",
+  "laymans_terms": {
+    "what_it_is": "Manual page for Linux IPv6 sockets and the IPV6_V6ONLY option.",
+    "what_it_can_tell_you": "How a dual-stack [::]:PORT listener can also accept IPv4-mapped traffic unless IPV6_V6ONLY is set.",
+    "what_you_can_do_with_it": "Cite when assessing whether an IPv4-only port scan misses real exposure.",
+    "best_for": "Security responders, network engineers"
+  },
+  "source_record": {
+    "id": "PS-051",
+    "category": "06-medicare-and-standards",
+    "approved_primary_source": true,
+    "author": "Linux man-pages project",
+    "year": "2026",
+    "title": "ipv6(7): Linux IPv6 protocol implementation",
+    "site": "man7.org",
+    "url": "https://man7.org/linux/man-pages/man7/ipv6.7.html",
+    "apa_7th": "Linux man-pages project (2026). ipv6(7): Linux IPv6 protocol implementation. man7.org. https://man7.org/linux/man-pages/man7/ipv6.7.html.",
+    "laymans_terms": {
+      "what_it_is": "Manual page for Linux IPv6 sockets and the IPV6_V6ONLY option.",
+      "what_it_can_tell_you": "How a dual-stack [::]:PORT listener can also accept IPv4-mapped traffic unless IPV6_V6ONLY is set.",
+      "what_you_can_do_with_it": "Cite when assessing whether an IPv4-only port scan misses real exposure.",
+      "best_for": "Security responders, network engineers"
+    },
+    "tags": [
+      "ipv6",
+      "dual-stack",
+      "v6only",
+      "exposure"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

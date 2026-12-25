@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Zip &amp; RAR Manager</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Zip &amp; RAR Manager</h1>
+    </header>
+    <main class="ag-content">
+
+      <section id="tab-manager" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Open an archive</div>
+          <p class="ag-body-s">Pick a <code class="ag-mono">.zip</code> to list, verify and extract its entries right here.
+            <code class="ag-mono">.rar</code> files are detected and identified — RAR extraction needs the real RAR app (proprietary format).</p>
+          <div class="ag-row actions-row">
+            <label class="ag-btn pick-btn">
+              Open a .zip file
+              <input type="file" id="zipInput" accept=".zip,.rar,.7z,.gz,application/zip,application/x-rar-compressed" hidden>
+            </label>
+          </div>
+          <div class="ag-row actions-row">
+            <button class="ag-btn ag-btn-tonal" id="scanImportsBtn" type="button">⇥ Scan data/imports</button>
+            <button class="ag-btn ag-btn-tonal" id="pickBtn" type="button">Pick files (AntiGem)</button>
+          </div>
+          <div id="importList" class="ag-stack"></div>
+          <p class="form-msg" id="loadMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="ag-card warn-card" id="rarBanner" hidden>
+          <div class="ag-card-title">RAR archive detected</div>
+          <p class="ag-body-s" id="rarText">This app cannot unpack RAR files (proprietary format, native decoder in the original app).
+            Open it with the RAR app instead — ZIP creation/extraction above still works for .zip files.</p>
+        </div>
+
+        <div class="ag-card ag-card-outlined" id="archiveCard" hidden>
+          <div class="ag-row archive-head">
+            <div class="grow">
+              <div class="ag-title" id="archiveName"></div>
+              <div class="ag-caption ag-muted" id="archiveMeta"></div>
+            </div>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="verifyBtn" type="button">Verify CRCs</button>
+          </div>
+          <p class="form-msg ok" id="verifyMsg" role="status" aria-live="polite"></p>
+          <div id="entryList" class="ag-stack"></div>
+        </div>
+
+        <div class="ag-card ag-card-outlined" id="previewCard" hidden>
+          <div class="ag-row preview-head">
+            <span class="ag-title grow" id="previewTitle">Preview</span>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="saveExtractBtn" type="button">Save to data/extracted</button>
+          </div>
+          <pre class="preview-pre ag-selectable" id="previewText"></pre>
+          <img class="preview-img" id="previewImg" alt="Extracted image preview" hidden>
+          <p class="ag-caption ag-muted" id="previewMeta"></p>
+        </div>
+      </section>
+
+      <section id="tab-create" class="tab-panel" hidden>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title">Add files to a new ZIP</div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="newFileName" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Text file name (e.g. notes.txt)</span>
+            </label>
+          </div>
+          <textarea class="ag-textarea text-area" id="newFileText" spellcheck="false" placeholder="Type file contents here…"></textarea>
+          <div class="ag-row actions-row">
+            <button class="ag-btn ag-btn-tonal" id="addTextBtn" type="button">＋ Add text file</button>
+            <label class="ag-btn ag-btn-tonal import-label">
+              Import real files…
+              <input type="file" id="createFilesInput" multiple hidden>
+            </label>
+          </div>
+          <div id="builderList" class="ag-stack"></div>
+          <div class="ag-row form-row" style="margin-top:10px">
+            <label class="ag-field grow">
+              <input class="ag-input" id="zipName" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false" value="archive">
+              <span class="ag-label">Archive name (.zip)</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Compression</span>
+              <select class="ag-input sel" id="zipMethod">
+                <option value="deflate" selected>Deflate (smaller)</option>
+                <option value="store">Store (no compression)</option>
+              </select>
+            </label>
+          </div>
+          <p class="form-msg" id="createMsg" role="status" aria-live="polite"></p>
+          <button class="ag-btn ag-btn-block" id="buildZipBtn" type="button">Build ZIP → data/created</button>
+          <p class="ag-caption ag-muted" id="builtInfo"></p>
+          <a class="ag-btn ag-btn-tonal ag-btn-block" id="downloadZipBtn" href="#" download="archive.zip" hidden>Download created ZIP</a>
+        </div>
+      </section>
+
+      <section id="tab-guide" class="tab-panel" hidden>
+        <h2 class="ag-section">Formats &amp; limits</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>ZIP (.zip)</strong> — full support here: list, CRC-verify, extract stored/deflate entries, and create new archives. Encrypted entries are flagged and cannot be extracted.</li>
+            <li><strong>RAR (.rar)</strong> — detected by magic bytes and identified, but not unpackable in a WebView (proprietary codec + native library in the original). Use RAR for Android for those.</li>
+            <li><strong>7z (.7z)</strong> — detected and identified; extraction needs a native 7-Zip tool.</li>
+            <li><strong>Gzip (.gz)</strong> — single-file gzip streams are decompressed and treated as one file.</li>
+            <li>ZIP64 archives (>4 GB entries / >65535 entries) are reported as unsupported rather than misread.</li>
+          </ul>
+        </div>
+        <h2 class="ag-section">Where files go</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Picked files are copied into this app's <code class="ag-mono">data/imports/</code> folder.
+            Extracted files save under <code class="ag-mono">data/extracted/</code> (keeping their archive paths, sanitized),
+            and created ZIPs under <code class="ag-mono">data/created/</code>. Archives you open are processed in memory — nothing is uploaded anywhere.</p>
+        </div>
+        <div class="ag-card warn-card">
+          <div class="ag-card-title">⚠ Archive safety</div>
+          <p class="ag-body-s">Archives can contain paths designed to overwrite files (“zip slip”) or misleading names.
+            Extracted paths here are sanitized (no absolute paths, no <code class="ag-mono">..</code> segments), but treat unknown archives with care,
+            and never run executables/scripts obtained from untrusted archives.</p>
+        </div>
+        <h2 class="ag-section">About the original</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Inspired by <strong>RAR for Android</strong> (<code class="ag-mono">com.rarlab.rar</code> v7.23) — create, extract, test and repair
+            RAR/ZIP archives with passwords, recovery volumes and benchmarks. This mini app covers the ZIP subset in pure JavaScript;
+            RAR creation/extraction/repair stays with the native app. Unofficial; not affiliated with RARLab.</p>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="manager" aria-selected="true"><span class="ag-navbar-icon">🗜</span><span class="ag-navbar-label">Manager</span></button>
+      <button class="ag-navbar-item" data-tab="create" aria-selected="false"><span class="ag-navbar-icon">＋</span><span class="ag-navbar-label">Create ZIP</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

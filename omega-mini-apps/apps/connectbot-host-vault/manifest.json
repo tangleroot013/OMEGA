@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.connectbot.hostvault",
+  "name": "SSH Host Vault",
+  "version": "1.0.0",
+  "description": "Offline SSH host-profile vault for ConnectBot users: nicknames, hosts, ports, usernames and auth-method notes — never passwords or private keys",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#0E6B5C"
+}

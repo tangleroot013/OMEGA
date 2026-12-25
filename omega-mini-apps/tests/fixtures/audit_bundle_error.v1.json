@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "claim_id": "CLM-2026-0001",
+  "generated_at_utc": "2026-12-25T16:28:00Z",
+  "status": "error",
+  "sol": null,
+  "findings": [],
+  "error": {"code": "SCHEMA_MISMATCH", "message": "Unsupported request schema_version"}
+}

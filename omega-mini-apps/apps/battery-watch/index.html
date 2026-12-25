@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Battery Watch</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Battery Watch</h1>
+      <div class="ag-appbar-actions">
+        <button class="ag-btn ag-btn-icon" id="resampleBtn" type="button" aria-label="Sample battery now" title="Sample now">↻</button>
+      </div>
+    </header>
+    <main class="ag-content">
+
+      <section id="tab-now" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-row hero-row">
+            <div class="grow">
+              <div class="ag-display level-big" id="levelBig">—</div>
+              <div class="ag-body-s" id="stateLine">Checking battery…</div>
+              <div class="ag-caption ag-muted" id="sampleMeta">No samples yet.</div>
+            </div>
+            <div class="battery-visual" aria-hidden="true">
+              <div class="battery-shell"><div class="battery-fill" id="batteryFill"></div></div>
+              <div class="battery-cap"></div>
+              <div class="bolt" id="boltIcon" hidden>⚡</div>
+            </div>
+          </div>
+          <div class="ag-progress level-bar"><span class="ag-progress-bar" id="levelBarFill" style="--value: 0%"></span></div>
+          <div class="warn-banner" id="lowBanner" hidden>
+            ⚠ Low battery — plug in soon. <span class="ag-muted">(In-app warning only; this app has no background monitoring.)</span>
+          </div>
+          <div class="ag-row actions-row">
+            <button class="ag-btn" id="checkNowBtn" type="button">↻ Check now</button>
+            <button class="ag-btn ag-btn-tonal" id="refreshBtn" type="button">Refresh</button>
+          </div>
+          <p class="form-msg" id="checkMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="ag-row stats-row">
+          <div class="ag-card ag-card-outlined stat"><div class="ag-caption ag-muted">Rate now</div><div class="ag-title stat-val" id="rateVal">—</div><div class="ag-caption ag-muted" id="rateSub"></div></div>
+          <div class="ag-card ag-card-outlined stat"><div class="ag-caption ag-muted" id="etaLabel">Estimate</div><div class="ag-title stat-val" id="etaVal">—</div><div class="ag-caption ag-muted" id="etaSub"></div></div>
+          <div class="ag-card ag-card-outlined stat"><div class="ag-caption ag-muted">Battery saver</div><div class="ag-title stat-val" id="saverVal">—</div><div class="ag-caption ag-muted" id="saverSub"></div></div>
+        </div>
+
+        <h2 class="ag-section">Level history</h2>
+        <div class="ag-card ag-card-outlined">
+          <canvas id="chart" class="chart-canvas" aria-label="Battery level over time chart"></canvas>
+          <p class="ag-caption ag-muted" id="chartNote">Samples are recorded while the app is open (Check now, battery-change events, and each open).</p>
+        </div>
+
+        <h2 class="ag-section">Charge sessions</h2>
+        <div id="sessionList" class="ag-stack"></div>
+        <div class="ag-empty" id="sessionEmpty">
+          <div class="ag-empty-icon">🔋</div>
+          <div class="ag-empty-title">No sessions yet</div>
+          <p class="ag-muted">Plug/unplug between checks — sessions and %/hour rates appear here.</p>
+        </div>
+      </section>
+
+      <section id="tab-history" class="tab-panel" hidden>
+        <p class="ag-caption ag-muted" id="historyStats"></p>
+        <div id="sampleList" class="ag-stack"></div>
+        <div class="ag-empty" id="sampleEmpty" hidden>
+          <div class="ag-empty-icon">🕘</div>
+          <div class="ag-empty-title">No samples yet</div>
+          <p class="ag-muted">Tap “Check now” on the Now tab.</p>
+        </div>
+        <div class="ag-row actions-row">
+          <button class="ag-btn ag-btn-tonal" id="copyHistoryBtn" type="button">Copy history</button>
+          <span class="ag-grow"></span>
+          <button class="ag-btn ag-btn-danger" id="clearHistoryBtn" type="button">Clear history</button>
+        </div>
+      </section>
+
+      <section id="tab-settings" class="tab-panel" hidden>
+        <h2 class="ag-section">Low-battery warning (in page)</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="switch-row"><input type="checkbox" class="ag-switch" id="setWarn" checked><span>Warn in this app when at or below threshold</span></label>
+          <label class="ag-field"><span class="ag-label-static">Threshold</span>
+            <select class="ag-input sel" id="setThreshold">
+              <option value="5">5%</option><option value="10">10%</option><option value="15">15%</option>
+              <option value="20" selected>20%</option><option value="30">30%</option>
+            </select>
+          </label>
+          <p class="form-msg ok" id="settingsMsg" role="status" aria-live="polite"></p>
+          <p class="ag-caption ag-muted">Warnings appear only while Battery Watch is open. This app declares no notification/background permission and does not monitor in the background.</p>
+        </div>
+        <h2 class="ag-section">About &amp; limits</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Inspired by <strong>Battery Watch</strong> (pl.foxsoftware.batterywatch), which reads deep stats via Shizuku:
+            charge counter (µAh), discharged bounds split by screen on/off, light/deep-doze discharge, temperature, voltage and state-of-health %.
+            A WebView mini app only gets the standard level / charging / saver state, so this app shows honest estimates derived from its own samples
+            between checks — not mAh counters. Sample history is stored only on this phone.</p>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="now" aria-selected="true"><span class="ag-navbar-icon">🔋</span><span class="ag-navbar-label">Now</span></button>
+      <button class="ag-navbar-item" data-tab="history" aria-selected="false"><span class="ag-navbar-icon">🕘</span><span class="ag-navbar-label">History</span></button>
+      <button class="ag-navbar-item" data-tab="settings" aria-selected="false"><span class="ag-navbar-icon">⚙</span><span class="ag-navbar-label">Settings</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

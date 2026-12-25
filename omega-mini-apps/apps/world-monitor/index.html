@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>World Monitor</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">World Monitor</h1>
+      <div class="ag-appbar-actions">
+        <a class="ag-btn ag-btn-icon" href="https://www.worldmonitor.app" aria-label="World Monitor website in the browser" title="worldmonitor.app">↗</a>
+      </div>
+    </header>
+    <main class="ag-content">
+
+      <section id="tab-live" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Situation at a glance</div>
+          <p class="ag-body-s">Live panels from free public feeds — USGS earthquakes, the ISS, Bitcoin mempool fees —
+            plus a release watch on World Monitor itself. Unofficial companion; the full dashboard lives at worldmonitor.app.</p>
+          <div class="ag-row actions-row">
+            <button class="ag-btn" id="refreshAllBtn" type="button">↻ Refresh all</button>
+            <span class="ag-caption ag-muted" id="lastUpdated">Not fetched yet</span>
+          </div>
+          <label class="switch-row compact"><input type="checkbox" class="ag-switch" id="autoRefresh" checked><span>Auto-refresh every 2 min while open</span></label>
+          <p class="form-msg" id="pageMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row panel-head">
+            <span class="ag-title grow">🌍 Earthquakes (USGS)</span>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="refreshQuakesBtn" type="button">↻</button>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Feed</span>
+              <select class="ag-input sel" id="quakeFeed">
+                <option value="2.5_day" selected>M2.5+ · past day</option>
+                <option value="4.5_week">M4.5+ · past week</option>
+                <option value="4.5_month">M4.5+ · past 30 days</option>
+                <option value="1.0_day">M1.0+ · past day</option>
+              </select>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Minimum magnitude</span>
+              <select class="ag-input sel" id="quakeMin">
+                <option value="0" selected>All in feed</option>
+                <option value="4">4.0+</option>
+                <option value="5">5.0+</option>
+                <option value="6">6.0+</option>
+              </select>
+            </label>
+          </div>
+          <label class="switch-row compact"><input type="checkbox" class="ag-switch" id="favOnlyQuakes"><span>Favorites only ★</span></label>
+          <p class="ag-caption ag-muted" id="quakeMeta">Loading…</p>
+          <div id="quakeList" class="ag-stack"></div>
+          <p class="form-msg" id="quakeMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row panel-head">
+            <span class="ag-title grow">🛰 ISS · Zarya</span>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="refreshIssBtn" type="button">↻</button>
+          </div>
+          <canvas id="issMap" class="iss-canvas" aria-label="ISS position on a world map"></canvas>
+          <div id="issStats" class="ag-stack"></div>
+          <p class="form-msg" id="issMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row panel-head">
+            <span class="ag-title grow">₿ Bitcoin mempool fees</span>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="refreshFeesBtn" type="button">↻</button>
+          </div>
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Fastest</div><div class="ag-title stat-val" id="feeFastest">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">~30 min</div><div class="ag-title stat-val" id="feeHalf">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">~1 hour</div><div class="ag-title stat-val" id="feeHour">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Minimum</div><div class="ag-title stat-val" id="feeMin">—</div></div>
+          </div>
+          <p class="ag-caption ag-muted">Recommended fees in sat/vB. Economy tier: <span id="feeEconomy">—</span></p>
+          <p class="form-msg" id="feeMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row panel-head">
+            <span class="ag-title grow">⬇ World Monitor releases</span>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="refreshRelBtn" type="button">↻</button>
+          </div>
+          <div class="ag-row release-head">
+            <div class="grow">
+              <div class="ag-title" id="relTag">—</div>
+              <div class="ag-caption ag-muted" id="relMeta"></div>
+            </div>
+            <span class="ag-badge ag-badge-success" id="relBadge" hidden></span>
+          </div>
+          <p class="ag-body-s" id="relName"></p>
+          <div id="relAssets" class="ag-stack"></div>
+          <div class="ag-row form-row" style="margin-top:10px">
+            <label class="ag-field grow">
+              <input class="ag-input" id="installedVer" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Your installed version (e.g. 2.11.11)</span>
+            </label>
+            <button class="ag-btn ag-btn-tonal" id="saveVerBtn" type="button">Save</button>
+          </div>
+          <p class="form-msg" id="relMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title">Situation note</div>
+          <textarea class="ag-textarea" id="sitNote" placeholder=" " rows="3"></textarea>
+          <span class="ag-label-static">Saved on-device only — your running summary for this watch session.</span>
+          <button class="ag-btn ag-btn-tonal ag-btn-block" id="saveNoteBtn" type="button">Save note</button>
+          <p class="form-msg ok" id="noteMsg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="tab-guide" class="tab-panel" hidden>
+        <h2 class="ag-section">About the original</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s"><strong>World Monitor</strong> (koala73/worldmonitor, AGPL-3.0) is a real-time global intelligence dashboard:
+            AI-synthesized news/OSINT feeds, geopolitics, conflicts, shipping chokepoints, markets, cyber and climate layers on dual map engines,
+            plus REST API, MCP server, CLI and SDKs. The hosted dashboard is free without signup; live-data tools and higher limits sit behind accounts/keys.</p>
+          <p class="ag-body-s">This unofficial mini app is a pocket slice built from free public feeds — it is not affiliated with World Monitor
+            and does not reproduce its curated feeds, CII scoring, or map layers. The full experience remains at <span class="ag-selectable">worldmonitor.app</span>.</p>
+        </div>
+        <h2 class="ag-section">Feeds used here</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>USGS Earthquake Catalog</strong> — earthquake.usgs.gov GeoJSON summaries (magnitude/time-window feeds). Public domain feed.</li>
+            <li><strong>WhereTheISS.at</strong> — ISS (Zarya, NORAD 25544) position/velocity/footprint, refreshed per fetch.</li>
+            <li><strong>mempool.space</strong> — recommended Bitcoin fees (sat/vB) snapshot.</li>
+            <li><strong>GitHub API</strong> — latest koala73/worldmonitor release + assets (for the release watch only).</li>
+          </ul>
+          <p class="ag-caption ag-muted">Those four hosts are the only network destinations this app may contact (see manifest). Each request reveals only this device's IP to that provider, as any HTTPS fetch does. No accounts, keys, or tracking.</p>
+        </div>
+        <h2 class="ag-section">Reading the panels</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Quake magnitudes are USGS-reported and revise over time; the ISS marker is a snapshot at fetch time (it moves ~7.7 km/s);
+            mempool fees are recommendations, not guarantees. For verification-grade work use the official dashboard and primary sources.</p>
+          <ul class="ag-list">
+            <li><a class="ag-item" href="https://www.worldmonitor.app"><span class="ag-item-body"><span class="ag-item-title">worldmonitor.app</span><span class="ag-item-sub">Free hosted dashboard (no signup)</span></span><span aria-hidden="true">↗</span></a></li>
+            <li><a class="ag-item" href="https://github.com/koala73/worldmonitor"><span class="ag-item-body"><span class="ag-item-title">koala73/worldmonitor on GitHub</span><span class="ag-item-sub">Source, releases, API/MCP docs</span></span><span aria-hidden="true">↗</span></a></li>
+            <li><a class="ag-item" href="https://github.com/koala73/worldmonitor/releases/download/v2.11.11/World.Monitor_2.11.11_aarch64.dmg"><span class="ag-item-body"><span class="ag-item-title">World Monitor 2.11.11 (macOS ARM DMG)</span><span class="ag-item-sub">The release asset attached to this request</span></span><span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="live" aria-selected="true"><span class="ag-navbar-icon">🌍</span><span class="ag-navbar-label">Live</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

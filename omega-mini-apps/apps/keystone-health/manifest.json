@@ -1,0 +1,11 @@
+{
+  "manifest_version": 1,
+  "id": "com.keystonehealth.dashboard",
+  "name": "Keystone Health",
+  "version": "1.0.0",
+  "description": "PA health plans by rating area & county, plus offline forensic claim audit intake — no network, on-device only",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#0E5941",
+  "permissions": {}
+}

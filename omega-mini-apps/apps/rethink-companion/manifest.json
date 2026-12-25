@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.rethink.companion",
+  "name": "Rethink Companion",
+  "version": "1.0.0",
+  "description": "Companion deck for Rethink DNS + Firewall + VPN: three-mode switcher (VPN/DNS/Firewall), per-app firewall rules with categories and event conditions, DoH/ODoH/DoT/DNSCrypt resolver picker with blocklist-tested DNS simulator, WireGuard/SOCKS5/HTTP split-tunnel routing — offline simulation",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#16A34A"
+}

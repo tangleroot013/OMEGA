@@ -1,0 +1,70 @@
+/* Utility Trio Deck — same quiet language: hairlines, soft panels, one accent. */
+:root {
+  --ag-accent: #2563EB;
+  --ag-on-accent: #fff;
+  --pd-line: var(--ag-outline-variant);
+  --pd-soft: var(--ag-surface-container-high);
+}
+.hero { margin: 6px 2px 18px; }
+.hero .ag-display { font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.15; }
+.muted { color: var(--ag-on-surface-variant); }
+.ag-section { margin: 26px 2px 10px; font-size: 15px; font-weight: 600; letter-spacing: .01em; }
+.panel {
+  background: var(--ag-surface); border: 1px solid var(--pd-line);
+  border-radius: 18px; padding: 16px 18px; margin-bottom: 14px;
+}
+.micro { font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--ag-on-surface-variant); }
+.stat-row-3 { display: flex; gap: 20px; flex-wrap: wrap; }
+.stat-big { font-size: 19px; font-weight: 700; letter-spacing: -.01em; margin-top: 2px; overflow-wrap: anywhere; }
+.ag-label-static {
+  display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--ag-on-surface-variant); margin: 0 0 5px 2px;
+}
+.sel { min-height: 48px; width: 100%; }
+.form-row { align-items: flex-end; gap: 10px; }
+.form-row .grow { flex: 1 1 150px; }
+.form-msg { min-height: 18px; font-size: 13px; color: var(--ag-error); margin: 6px 0; }
+.form-msg.ok { color: var(--ag-success); }
+.check-field { display: flex; align-items: center; gap: 10px; min-height: 46px; font-size: 14px; }
+.check-field input { width: 20px; height: 20px; flex: none; accent-color: var(--ag-primary); }
+.rules ul { margin: 0; padding-left: 20px; line-height: 1.65; }
+.rules li { margin: 7px 0; }
+.rules li::marker { color: var(--ag-primary); }
+.packet-pre {
+  background: var(--pd-soft); border: 1px solid var(--pd-line); border-radius: 14px;
+  padding: 14px 16px; overflow: auto; max-height: 42vh;
+  font-family: var(--ag-mono, monospace); font-size: 12px; line-height: 1.6;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.progress-track { height: 6px; border-radius: 999px; background: var(--pd-soft); border: 1px solid var(--pd-line); overflow: hidden; margin: 12px 0; }
+.progress-fill { height: 100%; background: var(--ag-primary); border-radius: 999px; transition: width .3s ease; }
+.btn-row { flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.btn-row .ag-btn { min-height: 46px; }
+.ag-field { margin-bottom: 12px; }
+.mono { font-family: var(--ag-mono, monospace); font-size: 13px; }
+.usage-row, .a11y-row, .tvdev-row, .press-row, .lib-row {
+  display: flex; align-items: flex-start; gap: 12px; padding: 11px 2px;
+}
+.usage-row + .usage-row, .a11y-row + .a11y-row, .press-row + .press-row { border-top: 1px solid var(--pd-line); }
+.usage-row .txt, .a11y-row .txt, .tvdev-row .txt, .press-row .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.usage-row .sub, .a11y-row .sub, .tvdev-row .sub {
+  display: block; font-size: 12px; color: var(--ag-on-surface-variant); overflow-wrap: anywhere;
+}
+.usage-bar { height: 8px; border-radius: 999px; background: var(--ag-primary); opacity: .85; margin-top: 5px; }
+.usage-bar-wrap { flex: 1; min-width: 70px; }
+.now-playing { font-size: 18px; font-weight: 600; letter-spacing: -.01em; margin: 6px 0 2px; overflow-wrap: anywhere; }
+.remote-panel { display: flex; flex-direction: column; align-items: center; }
+.dpad {
+  display: grid; grid-template-columns: 72px 72px 72px; gap: 10px;
+  justify-content: center; margin: 6px 0 4px;
+}
+.dpad-btn { min-width: 72px; min-height: 56px; border-radius: 16px; font-size: 18px; }
+.dpad-ok {
+  min-width: 72px; min-height: 56px; border-radius: 50%; font-size: 16px; font-weight: 700;
+  background: var(--ag-primary); color: var(--ag-on-primary); border: none;
+}
+.ver-row .ag-btn { min-height: 40px; font-family: var(--ag-mono, monospace); font-size: 12px; }
+.badge-soft { background: transparent; border: 1px solid var(--pd-line); color: var(--ag-on-surface-variant); font-weight: 500; }
+.badge-on { background: var(--ag-primary); color: var(--ag-on-primary); }
+.lib-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.lib-actions .ag-btn { min-height: 42px; }

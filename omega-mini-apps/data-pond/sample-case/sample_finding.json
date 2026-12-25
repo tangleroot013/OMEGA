@@ -1,0 +1,45 @@
+{
+  "verdict": "Question this",
+  "headline": "Bill amount is higher than the EOB patient responsibility shown.",
+  "why_this_flag": {
+    "inputs": {
+      "bill_total_usd": "400.00",
+      "eob_patient_responsibility_usd": "50.00",
+      "eob_denial_reason_text": "Not medically necessary."
+    },
+    "arithmetic": "400.00 (bill total) - 50.00 (EOB patient responsibility) = 350.00 difference",
+    "rule": "Check this: the amount billed to you is higher than the amount your Explanation of Benefits (EOB) says you owe. Ask the provider/plan for a written explanation and itemized bill before paying the difference.",
+    "confidence": "medium (synthetic sample; real cases require document confirmation)",
+    "citations": [
+      {
+        "id": "PS-037",
+        "title": "No Surprises Act: How to get help and file a complaint",
+        "url": "https://cms.gov/files/document/nsa-helpdesk.pdf",
+        "apa_7th": "Centers for Medicare & Medicaid Services (2026). No Surprises Act: How to get help and file a complaint. CMS. https://cms.gov/files/document/nsa-helpdesk.pdf."
+      },
+      {
+        "id": "PS-055",
+        "title": "Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings (§ 275.3)",
+        "url": "https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html",
+        "apa_7th": "Pennsylvania Code and Bulletin (2026). Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings (§ 275.3). Commonwealth of Pennsylvania. https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html."
+      },
+      {
+        "id": "PS-042",
+        "title": "Act 146 of 2022: Independent external review process (40 P.S. § 991.2164e)",
+        "url": "https://www.palegis.us/statutes/consolidated/view-statute?SESSYR=2022&SESSIND=0&ACTNUM=0146.&SMTHLWIND=&CHPT=000.&SCTN=007.&SUBSCTN=000",
+        "apa_7th": "Pennsylvania General Assembly (2022). Act 146 of 2022: Independent external review process (40 P.S. § 991.2164e). Pennsylvania General Assembly. https://www.palegis.us/statutes/consolidated/view-statute?SESSYR=2022&SESSIND=0&ACTNUM=0146.&SMTHLWIND=&CHPT=000.&SCTN=007.&SUBSCTN=000."
+      }
+    ],
+    "limitations": [
+      "Informational only, not legal or medical advice.",
+      "Uses synthetic sample data; confirm all values against your actual bill/EOB/denial letter.",
+      "Plan type and deadlines affect rights; do not miss appeal windows."
+    ]
+  },
+  "next_steps": [
+    "Save the bill, EOB, and denial notice.",
+    "Ask the provider for an itemized bill and written explanation of the difference.",
+    "Ask the plan for the appeal/grievance deadline and submit a written appeal if you disagree.",
+    "If you need help, contact Pennsylvania Insurance Department / Pennsylvania DHS or CMS No Surprises Help Desk as applicable."
+  ]
+}

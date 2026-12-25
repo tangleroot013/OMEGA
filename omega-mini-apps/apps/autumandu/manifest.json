@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.autumandu.fuellog",
+  "name": "AutuMandu",
+  "version": "1.0.0",
+  "description": "Vehicle fuel log: cars, refuelings with full-tank consumption, recurring costs, reminders, reports and CSV export — all local",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#558B2F"
+}

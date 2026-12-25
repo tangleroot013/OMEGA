@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Settings Directory</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Settings Directory</h1>
+    </header>
+    <main class="ag-content">
+
+      <section id="tab-directory" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Every Settings screen, one tap to copy</div>
+          <p class="ag-body-s">Search Android Settings screens by name, intent action or keyword — then copy the
+            <code class="ag-mono">am start</code> command to run from adb/terminal. Companion to
+            <strong>Automatic Advanced Settings Expander</strong>, the Xposed module that auto-expands hidden preference groups inside Settings itself.</p>
+        </div>
+
+        <label class="ag-field">
+          <input class="ag-input" id="searchInput" type="search" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+          <span class="ag-label">Search settings (e.g. wifi, battery, caption)</span>
+        </label>
+        <div class="ag-chips" id="catChips" role="group" aria-label="Category filter"></div>
+        <label class="switch-row compact"><input type="checkbox" class="ag-switch" id="favOnly"><span>Favorites only</span></label>
+        <p class="ag-caption ag-muted" id="dirStats"></p>
+        <div id="entryList" class="ag-stack"></div>
+        <div class="ag-empty" id="entryEmpty" hidden>
+          <div class="ag-empty-icon">🔎</div>
+          <div class="ag-empty-title">No settings match</div>
+          <p class="ag-muted">Try “battery”, “wifi” or clear the category filter.</p>
+        </div>
+      </section>
+
+      <section id="tab-favorites" class="tab-panel" hidden>
+        <p class="ag-caption ag-muted" id="favStats"></p>
+        <div id="favList" class="ag-stack"></div>
+        <div class="ag-empty" id="favEmpty">
+          <div class="ag-empty-icon">★</div>
+          <div class="ag-empty-title">No favorites yet</div>
+          <p class="ag-muted">Tap ☆ on any directory entry to pin it here.</p>
+        </div>
+      </section>
+
+      <section id="tab-guide" class="tab-panel" hidden>
+        <h2 class="ag-section">About the original module</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s"><strong>Automatic Advanced Settings Expander</strong> (v75) is an Xposed/LSPosed module
+            (<code class="ag-mono">de.binarynoise.AutomaticAdvancedSettingsExpander</code>) that hooks
+            <code class="ag-mono">com.android.settingslib.widget.ExpandablePreference</code> and automatically expands
+            collapsed preference groups inside Android Settings — so hidden sub-screens stop hiding behind “tap to expand”.</p>
+          <p class="ag-body-s">This directory is the portable companion: the same screens, reachable by intent from anywhere.
+            The module itself needs root + LSPosed and can't be replicated by a WebView mini app.</p>
+        </div>
+        <h2 class="ag-section">Using the commands</h2>
+        <div class="ag-card ag-card-outlined">
+          <pre class="cmd-pre ag-selectable">adb shell am start -a android.settings.WIFI_SETTINGS
+adb shell am start -n com.android.settings/.DevelopmentSettingsActivity</pre>
+          <p class="ag-body-s">Action commands resolve whatever screen your Android/OEM build maps them to — names were standardized
+            across Android versions, but layouts and availability vary by manufacturer. Component commands (Developer options)
+            are the usual AOSP path and may differ on some ROMs. Developer options must first be enabled in
+            About phone (tap Build number 7 times) if the screen is hidden.</p>
+        </div>
+        <div class="ag-card warn-card">
+          <div class="ag-card-title">⚠ Careful</div>
+          <p class="ag-body-s">Commands here only <em>open</em> screens — nothing changes until you act inside Settings itself.
+            The Factory reset entry leads to a destructive confirm screen; know what you're doing before proceeding there.</p>
+        </div>
+        <h2 class="ag-section">If a command does nothing</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li>Your ROM renamed/moved that screen — search Settings with its own search box for the title.</li>
+            <li><code class="ag-mono">Permission Denial</code> from am: some screens require system privileges; try from a root shell if your device is rooted.</li>
+            <li>Activity not found for components: use the action form instead (first button on each card).</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="directory" aria-selected="true"><span class="ag-navbar-icon">🧭</span><span class="ag-navbar-label">Directory</span></button>
+      <button class="ag-navbar-item" data-tab="favorites" aria-selected="false"><span class="ag-navbar-icon">★</span><span class="ag-navbar-label">Favorites</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-support-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

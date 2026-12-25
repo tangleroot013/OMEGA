@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-013",
+  "category": "01-pa-medicaid-ma",
+  "title": "Medicaid expansion report updates",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "n.d.",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/Medicaid%20Expansion%20Report%20Updates.pdf",
+  "apa_7th": "Pennsylvania Department of Human Services (n.d.). Medicaid expansion report updates. Commonwealth of Pennsylvania. https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/Medicaid%20Expansion%20Report%20Updates.pdf, retrieved December 25, 2026.",
+  "laymans_terms": {
+    "what_it_is": "State report explaining how the ACA expansion and the 138% FPL MAGI threshold work in Pennsylvania.",
+    "what_it_can_tell_you": "The 5-percentage-point MAGI disregard that yields the 138% FPL effective threshold and historical expansion context.",
+    "what_you_can_do_with_it": "Use for background and for explaining why 138% (not 133%) appears in eligibility rules.",
+    "best_for": "Analysts, researchers, auditors"
+  },
+  "source_record": {
+    "id": "PS-013",
+    "category": "01-pa-medicaid-ma",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "n.d.",
+    "title": "Medicaid expansion report updates",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/Medicaid%20Expansion%20Report%20Updates.pdf",
+    "apa_7th": "Pennsylvania Department of Human Services (n.d.). Medicaid expansion report updates. Commonwealth of Pennsylvania. https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/Medicaid%20Expansion%20Report%20Updates.pdf, retrieved December 25, 2026.",
+    "laymans_terms": {
+      "what_it_is": "State report explaining how the ACA expansion and the 138% FPL MAGI threshold work in Pennsylvania.",
+      "what_it_can_tell_you": "The 5-percentage-point MAGI disregard that yields the 138% FPL effective threshold and historical expansion context.",
+      "what_you_can_do_with_it": "Use for background and for explaining why 138% (not 133%) appears in eligibility rules.",
+      "best_for": "Analysts, researchers, auditors"
+    },
+    "tags": [
+      "medicaid",
+      "expansion",
+      "138-fpl",
+      "magi"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

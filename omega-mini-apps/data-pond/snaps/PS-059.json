@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-059",
+  "category": "04-federal-statutes-regulations",
+  "title": "45 CFR § 155.520: Appeal requests (Exchange eligibility appeals)",
+  "author": "Electronic Code of Federal Regulations",
+  "year": "2026",
+  "site": "eCFR (GovInfo / National Archives)",
+  "url": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520",
+  "apa_7th": "Electronic Code of Federal Regulations (2026). 45 CFR § 155.520: Appeal requests (Exchange eligibility appeals). eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520.",
+  "laymans_terms": {
+    "what_it_is": "The federal ACA rule governing Exchange eligibility appeal filing windows.",
+    "what_it_can_tell_you": "90 days from the notice of eligibility determination to request an appeal with the Exchange or appeals entity.",
+    "what_you_can_do_with_it": "Use as the final-determination-date clock authority for Pennie eligibility appeals.",
+    "best_for": "Legal reviewers, navigators, auditors"
+  },
+  "source_record": {
+    "id": "PS-059",
+    "category": "04-federal-statutes-regulations",
+    "approved_primary_source": true,
+    "author": "Electronic Code of Federal Regulations",
+    "year": "2026",
+    "title": "45 CFR § 155.520: Appeal requests (Exchange eligibility appeals)",
+    "site": "eCFR (GovInfo / National Archives)",
+    "url": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520",
+    "apa_7th": "Electronic Code of Federal Regulations (2026). 45 CFR § 155.520: Appeal requests (Exchange eligibility appeals). eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520.",
+    "laymans_terms": {
+      "what_it_is": "The federal ACA rule governing Exchange eligibility appeal filing windows.",
+      "what_it_can_tell_you": "90 days from the notice of eligibility determination to request an appeal with the Exchange or appeals entity.",
+      "what_you_can_do_with_it": "Use as the final-determination-date clock authority for Pennie eligibility appeals.",
+      "best_for": "Legal reviewers, navigators, auditors"
+    },
+    "tags": [
+      "pennie",
+      "45-cfr-155-520",
+      "90-days",
+      "final-determination-date"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "appeal_deadlines": {
+    "aid_paid_pending": {
+      "authority_citation": "55 Pa. Code \u00a7 275.4; 42 CFR \u00a7 431.230",
+      "clock_basis": "NOTICE_DATE",
+      "window_unit": "DAYS",
+      "window_value": 15
+    },
+    "clock_notes": "NOTICE_DATE for PA DHS/CAO appeals; excludes PID commercial external review.",
+    "dispute_scope": "ELIGIBILITY_OR_ENROLLMENT",
+    "eligibility_appeal": {
+      "authority_citation": "55 Pa. Code \u00a7 275.3(b)",
+      "clock_basis": "NOTICE_DATE",
+      "window_unit": "DAYS",
+      "window_value": 30
+    },
+    "external_review": {
+      "authority_citation": "External Grievance Review Process (MCO/DHS); not PID",
+      "clock_basis": "NOTICE_DATE",
+      "window_unit": "NONE",
+      "window_value": null
+    },
+    "internal_plan_appeal": {
+      "authority_citation": "MCO denial notice & DHS grievance rules",
+      "clock_basis": "NOTICE_DATE",
+      "window_unit": "DAYS",
+      "window_value": 60
+    },
+    "missed_renewal_reopening_days": 90
+  },
+  "audit_notes": "PA DHS/CAO clocks run from written notice date; 15-day aid-paid-pending window is a simplified proxy that must be checked against the specific notice.",
+  "authority_citation": "55 Pa. Code \u00a7\u00a7 275.3(b), 275.4; 42 CFR \u00a7\u00a7 431.221, 431.230, 435.916(a)(3)(iii)",
+  "effective_date": "2027-01-01",
+  "escalation_venue": {
+    "excludes_pid_external_review": true,
+    "primary_venue": "PA DHS Bureau of Hearings and Appeals (BHA)",
+    "stages": [
+      {
+        "deadline": {
+          "authority_citation": "55 Pa. Code \u00a7 275.3(b)",
+          "clock_basis": "NOTICE_DATE",
+          "window_unit": "DAYS",
+          "window_value": 30
+        },
+        "level": "STATE_FAIR_HEARING",
+        "venue_name": "PA DHS Bureau of Hearings and Appeals",
+        "venue_type": "STATE_AGENCY"
+      },
+      {
+        "deadline": {
+          "authority_citation": "PA Judicial Review from BHA Adjudication and Order",
+          "clock_basis": "EFFECTIVE_DATE",
+          "window_unit": "DAYS",
+          "window_value": 30
+        },
+        "level": "JUDICIAL_REVIEW",
+        "venue_name": "PA Commonwealth Court",
+        "venue_type": "STATE_APPELLATE_COURT"
+      }
+    ]
+  },
+  "jurisdiction": "JOINT_FED_PA",
+  "parameters": {
+    "affidavit_exception_months": 6,
+    "notice_basis": "NOTICE_DATE"
+  },
+  "program": "MEDICAID_MA",
+  "rule_layer": "STATUTORY_AUTHORITY",
+  "schema_version": "1.0.0",
+  "snapshot_id": "ma-2027-appeal-clocks",
+  "source_urls": [
+    {
+      "publisher": "Pennsylvania Code and Bulletin",
+      "retrieved_at": "2026-12-25",
+      "source_type": "STATE_AGENCY",
+      "url": "https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html"
+    },
+    {
+      "publisher": "eCFR / National Archives",
+      "retrieved_at": "2026-12-25",
+      "source_type": "FEDERAL_REGULATION",
+      "url": "https://ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFR0717d3fdf4a090c/section-435.916"
+    },
+    {
+      "publisher": "Pennsylvania Department of Human Services (PA DHS)",
+      "retrieved_at": "2026-12-25",
+      "source_type": "STATE_AGENCY",
+      "url": "https://pa.gov/agencies/dhs/resources/hearings-and-appeals"
+    }
+  ],
+  "status": "ACTIVE",
+  "title": "PA MA Eligibility Appeal, Aid-Paid-Pending, and Fair Hearing Clocks",
+  "verified_date": "2026-12-25"
+}

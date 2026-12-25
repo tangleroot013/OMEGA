@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-046",
+  "category": "06-medicare-and-standards",
+  "title": "FIPS Publication 180-4: Secure Hash Standard (SHS)",
+  "author": "National Institute of Standards and Technology",
+  "year": "2015",
+  "site": "NIST",
+  "url": "https://csrc.nist.gov/files/pubs/fips/180-4/final/docs/fips180-4.pdf",
+  "apa_7th": "National Institute of Standards and Technology (2015). FIPS Publication 180-4: Secure Hash Standard (SHS). NIST. https://csrc.nist.gov/files/pubs/fips/180-4/final/docs/fips180-4.pdf.",
+  "laymans_terms": {
+    "what_it_is": "The federal standard defining SHA-2 family cryptographic hash functions including SHA-256.",
+    "what_it_can_tell_you": "Exact SHA-256 algorithm specification used for manifest digests and forensic file hashing.",
+    "what_you_can_do_with_it": "Cite as the cryptographic basis for MANIFEST.sha256, FIXTURES.sha256, and exhibit digests.",
+    "best_for": "Security engineers, auditors, developers"
+  },
+  "source_record": {
+    "id": "PS-046",
+    "category": "06-medicare-and-standards",
+    "approved_primary_source": true,
+    "author": "National Institute of Standards and Technology",
+    "year": "2015",
+    "title": "FIPS Publication 180-4: Secure Hash Standard (SHS)",
+    "site": "NIST",
+    "url": "https://csrc.nist.gov/files/pubs/fips/180-4/final/docs/fips180-4.pdf",
+    "apa_7th": "National Institute of Standards and Technology (2015). FIPS Publication 180-4: Secure Hash Standard (SHS). NIST. https://csrc.nist.gov/files/pubs/fips/180-4/final/docs/fips180-4.pdf.",
+    "laymans_terms": {
+      "what_it_is": "The federal standard defining SHA-2 family cryptographic hash functions including SHA-256.",
+      "what_it_can_tell_you": "Exact SHA-256 algorithm specification used for manifest digests and forensic file hashing.",
+      "what_you_can_do_with_it": "Cite as the cryptographic basis for MANIFEST.sha256, FIXTURES.sha256, and exhibit digests.",
+      "best_for": "Security engineers, auditors, developers"
+    },
+    "tags": [
+      "nist",
+      "fips-180-4",
+      "sha-256",
+      "hashing"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

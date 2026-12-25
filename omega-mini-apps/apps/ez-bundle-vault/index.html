@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EZ Bundle Vault</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">EZ Bundle Vault</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== OVERVIEW ===================== -->
+      <section id="tab-overview" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">ez_mini_app_v2 bundle</div>
+          <p class="ag-body-s">Inventory companion for <code class="ag-mono">ez_mini_app_v2-20261214T171453Z.bundle</code> — a self-contained offline Git copy:
+            the MD Notes mini app at the root plus the imported <code class="ag-mono">blazify/</code> project collection (media excluded).</p>
+          <p class="ag-caption ag-muted">Facts below were measured from the bundle itself (heads, history, file listing). Nothing is fetched; this app is a local index + restore guide.</p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Files</div><div class="ag-title stat-val" id="statFiles">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Commits</div><div class="ag-title stat-val" id="statCommits">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Projects</div><div class="ag-title stat-val" id="statProjects">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Bundle size</div><div class="ag-title stat-val" id="statSize">—</div></div>
+          </div>
+          <pre class="check-out" id="bundleFacts"></pre>
+        </div>
+
+        <h2 class="ag-section">File types</h2>
+        <div class="ag-card ag-card-outlined">
+          <div id="extList"></div>
+          <p class="ag-caption ag-muted">Build artifacts dominate: <code class="ag-mono">.wasm</code> + <code class="ag-mono">.gz</code> + <code class="ag-mono">.dll</code> ≈ 1,185 files — mostly committed <code class="ag-mono">bin/</code>/<code class="ag-mono">obj/</code> output (see Guide).</p>
+        </div>
+
+        <h2 class="ag-section">Commit history</h2>
+        <div class="ag-card ag-card-outlined">
+          <div id="commitList"></div>
+        </div>
+
+        <h2 class="ag-section">Bundle root</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Root holds the <strong>MD Notes</strong> AntiGem mini app (v1.1.0): <code class="ag-mono">manifest.json</code>, <code class="ag-mono">index.html</code>, <code class="ag-mono">app.js</code>, <code class="ag-mono">style.css</code>, notes stored as portable <code class="ag-mono">.md</code> files. After restoring, copy the root files (not <code class="ag-mono">blazify/</code>) into <code class="ag-mono">~/mini-apps/md-notes/</code> to run it.</p>
+        </div>
+      </section>
+
+      <!-- ===================== PROJECTS ===================== -->
+      <section id="tab-projects" class="tab-panel" hidden>
+        <h2 class="ag-section">blazify Active_Projects index</h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="projSearch" placeholder=" " autocomplete="off">
+              <span class="ag-label">Search project names</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Kind</span>
+              <select class="ag-input sel" id="projKind">
+                <option value="">All kinds</option>
+                <option>Python</option><option>C#</option><option>Mixed</option><option>Docs</option><option>Other</option>
+              </select>
+            </label>
+          </div>
+          <label class="ag-field check-field">
+            <input type="checkbox" id="hideBinHeavy">
+            <span>Hide artifact-heavy projects (mostly bin/obj)</span>
+          </label>
+          <p class="ag-caption ag-muted" id="projStats"></p>
+          <div id="projList"></div>
+          <p class="ag-caption ag-muted" id="projEmpty" hidden>No projects match.</p>
+        </div>
+        <div class="ag-card ag-card-outlined" id="projDetailCard" hidden>
+          <div class="ag-card-title">Project detail</div>
+          <pre class="check-out" id="projDetail"></pre>
+        </div>
+      </section>
+
+      <!-- ===================== RESTORE ===================== -->
+      <section id="tab-restore" class="tab-panel" hidden>
+        <h2 class="ag-section">Guided restore</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field">
+            <input class="ag-input" id="bundlePath" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Bundle path on this machine</span>
+          </label>
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Checklist</div><div class="ag-title stat-val" id="restoreStat">0/7</div></div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="restoreBar" style="width:0%"></div></div>
+          <div id="stepList"></div>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="resetStepsBtn" type="button">↺ Reset checklist</button>
+          </div>
+          <p class="form-msg ok" id="restoreMsg" role="status" aria-live="polite"></p>
+          <p class="ag-caption ag-muted">Checklist ticks are saved on this phone. Commands are built from your bundle path (shell-quoted when needed) — run them in a terminal, verify-first as in the Plain-Language release guide.</p>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">Git bundles, briefly</div>
+          <p class="ag-body-s">A <code class="ag-mono">.bundle</code> file is a complete offline copy of a repo's refs and history — clone it like a remote:
+            <code class="ag-mono">git clone repo.bundle new-folder</code>. No network, no zip tool needed.</p>
+        </div>
+        <h2 class="ag-section">Useful bundle commands</h2>
+        <div class="ag-card ag-card-outlined">
+          <pre class="packet-pre">git bundle list-heads FILE.bundle   # refs inside (main/HEAD here)
+git bundle verify FILE.bundle       # run inside a repo; clones verify implicitly
+git clone FILE.bundle DEST          # recreate the working tree
+git -C DEST log --oneline -8        # confirm history arrived</pre>
+        </div>
+        <h2 class="ag-section">Bundle hygiene (this bundle)</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>Artifacts committed:</strong> File_Organizer alone carries 1,190 binary files (.wasm/.gz/.dll under bin/obj). They bloat every clone/bundle — add <code class="ag-mono">**/bin/</code>, <code class="ag-mono">**/obj/</code>, <code class="ag-mono">__pycache__/</code> to .gitignore and <code class="ag-mono">git rm -r --cached</code> them before the next bundle.</li>
+            <li><strong>Media excluded</strong> (per merge commits) — the bundle is ~27 MB, of which artifacts are most; source-only would be far smaller.</li>
+            <li><strong>Verify first:</strong> if a <code class="ag-mono">MANIFEST.sha256</code> ships alongside, run <code class="ag-mono">sha256sum -c</code> before cloning/installing anything from it.</li>
+            <li>Duplicate project families exist (EZ_Pic / EzPicApp / EzFileApp; ContactBookApp / PhoneBook) — worth a consolidation pass someday.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="overview" aria-selected="true"><span class="ag-navbar-icon">🧰</span><span class="ag-navbar-label">Overview</span></button>
+      <button class="ag-navbar-item" data-tab="projects" aria-selected="false"><span class="ag-navbar-icon">🗂</span><span class="ag-navbar-label">Projects</span></button>
+      <button class="ag-navbar-item" data-tab="restore" aria-selected="false"><span class="ag-navbar-icon">↺</span><span class="ag-navbar-label">Restore</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

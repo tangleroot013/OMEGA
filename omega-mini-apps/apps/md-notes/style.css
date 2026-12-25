@@ -1,0 +1,135 @@
+/* MD Notes - uses the AntiGem UI kit and theme variables (light + dark). */
+
+[hidden] { display: none !important; }
+
+.ag-appbar-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#listContent { padding-bottom: 96px; } /* keep the last note above the FAB */
+
+.meta {
+  font-size: 12px;
+  color: var(--ag-on-surface-variant);
+  white-space: nowrap;
+}
+
+/* Status banner (textContent only, never innerHTML) */
+.status-banner {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--ag-surface-container-high);
+  color: var(--ag-on-surface);
+  border-left: 3px solid var(--ag-outline);
+}
+.status-banner.is-error { border-left-color: var(--ag-error); }
+.status-banner.is-success { border-left-color: var(--ag-success); }
+
+/* Search + tag filter */
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.search-row .ag-field {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 4px;
+}
+#tagBar {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 14px;
+}
+
+/* Workspace mode toolbar */
+.workspace-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.mode-btn.is-active {
+  font-weight: 600;
+  outline: 2px solid var(--ag-primary);
+  outline-offset: 1px;
+}
+.sync-scroll-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ag-on-surface-variant);
+}
+
+/* Editor */
+#bodyInput {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.55;
+  min-height: 240px;
+  resize: vertical;
+}
+
+.editor-actions { margin-top: 16px; }
+
+/* Split view: editor and live preview side by side.
+   minmax(0, 1fr) keeps long code lines from widening the grid. */
+.editor-panes.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.editor-panes.split .ag-field { margin: 0; }
+.editor-panes.split .md-preview {
+  max-height: 60vh;
+  overflow: auto;
+}
+
+/* Rendered Markdown */
+.md-preview {
+  min-height: 120px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.md-preview > :first-child { margin-top: 0; }
+.md-preview > :last-child { margin-bottom: 0; }
+.md-preview h1 { font-size: 1.5em; margin: 0.6em 0 0.4em; }
+.md-preview h2 { font-size: 1.3em; margin: 0.7em 0 0.4em; }
+.md-preview h3 { font-size: 1.15em; margin: 0.7em 0 0.3em; }
+.md-preview pre {
+  background: var(--ag-surface-container-low);
+  border-radius: 8px;
+  padding: 12px;
+  overflow-x: auto;
+}
+.md-preview code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--ag-surface-container-low);
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+.md-preview pre code { background: none; padding: 0; }
+.md-preview blockquote {
+  border-left: 3px solid var(--ag-primary);
+  color: var(--ag-on-surface-variant);
+  margin: 8px 0;
+  padding: 2px 12px;
+}
+.md-preview hr {
+  border: 0;
+  border-top: 1px solid var(--ag-outline-variant);
+  margin: 16px 0;
+}
+.md-preview a { color: var(--ag-primary); }
+.md-preview ul, .md-preview ol { padding-left: 22px; }

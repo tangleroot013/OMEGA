@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.batterywatch.miniapp",
+  "name": "Battery Watch",
+  "version": "1.0.0",
+  "description": "Battery level, charging state and drain/charge history sampled on this phone — sessions, %/hour estimates and level chart, all local",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#43A047"
+}

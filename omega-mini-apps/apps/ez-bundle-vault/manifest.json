@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.ezbundle.vault",
+  "name": "EZ Bundle Vault",
+  "version": "1.0.0",
+  "description": "Inventory and restore companion for the ez_mini_app_v2 git bundle: bundle facts, commit history, file-type breakdown, searchable index of the 52 blazify Active_Projects, and a guided restore checklist with copyable git commands — offline",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#0F766E"
+}

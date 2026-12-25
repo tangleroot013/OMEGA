@@ -1,0 +1,44 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-022",
+  "category": "03-pennie-marketplace",
+  "title": "Pennie's 2027 open enrollment period deadline is approaching: December 15th is the final day to enroll in a high-quality health plan starting New Year's Day",
+  "author": "Pennsylvania Health Insurance Exchange Authority",
+  "year": "2026",
+  "site": "PHIEA",
+  "url": "https://agency.pennie.com/pennies-2027-open-enrollment-period-deadline-is-approaching-december-15th-is-the-final-day-to-enroll-in-a-high-quality-health-plan-starting-new-years-day",
+  "apa_7th": "Pennsylvania Health Insurance Exchange Authority (2026). Pennie's 2027 open enrollment period deadline is approaching: December 15th is the final day to enroll in a high-quality health plan starting New Year's Day. PHIEA. https://agency.pennie.com/pennies-2027-open-enrollment-period-deadline-is-approaching-december-15th-is-the-final-day-to-enroll-in-a-high-quality-health-plan-starting-new-years-day.",
+  "laymans_terms": {
+    "what_it_is": "Official press release setting the original January 1, 2027 coverage start cutoff.",
+    "what_it_can_tell_you": "The original December 15, 2026 enrollment deadline for coverage beginning January 1, 2027.",
+    "what_you_can_do_with_it": "Use as the historical baseline; pair with PS-023 for the later extension.",
+    "best_for": "Policy analysts, consumers"
+  },
+  "source_record": {
+    "id": "PS-022",
+    "category": "03-pennie-marketplace",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Health Insurance Exchange Authority",
+    "year": "2026",
+    "title": "Pennie's 2027 open enrollment period deadline is approaching: December 15th is the final day to enroll in a high-quality health plan starting New Year's Day",
+    "site": "PHIEA",
+    "url": "https://agency.pennie.com/pennies-2027-open-enrollment-period-deadline-is-approaching-december-15th-is-the-final-day-to-enroll-in-a-high-quality-health-plan-starting-new-years-day",
+    "apa_7th": "Pennsylvania Health Insurance Exchange Authority (2026). Pennie's 2027 open enrollment period deadline is approaching: December 15th is the final day to enroll in a high-quality health plan starting New Year's Day. PHIEA. https://agency.pennie.com/pennies-2027-open-enrollment-period-deadline-is-approaching-december-15th-is-the-final-day-to-enroll-in-a-high-quality-health-plan-starting-new-years-day.",
+    "laymans_terms": {
+      "what_it_is": "Official press release setting the original January 1, 2027 coverage start cutoff.",
+      "what_it_can_tell_you": "The original December 15, 2026 enrollment deadline for coverage beginning January 1, 2027.",
+      "what_you_can_do_with_it": "Use as the historical baseline; pair with PS-023 for the later extension.",
+      "best_for": "Policy analysts, consumers"
+    },
+    "tags": [
+      "pennie",
+      "open-enrollment",
+      "deadline"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

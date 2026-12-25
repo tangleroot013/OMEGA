@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-050",
+  "category": "06-medicare-and-standards",
+  "title": "The proc/net/tcp and proc/net/tcp6 variables",
+  "author": "The Linux Kernel Organization",
+  "year": "2026",
+  "site": "kernel.org",
+  "url": "https://docs.kernel.org/networking/proc_net_tcp.html",
+  "apa_7th": "The Linux Kernel Organization (2026). The proc/net/tcp and proc/net/tcp6 variables. kernel.org. https://docs.kernel.org/networking/proc_net_tcp.html.",
+  "laymans_terms": {
+    "what_it_is": "Kernel documentation for the /proc/net TCP socket tables.",
+    "what_it_can_tell_you": "What columns /proc/net/tcp and /proc/net/tcp6 expose, including local/remote address:port and socket inode.",
+    "what_you_can_do_with_it": "Use as the fallback reference when Netlink or process permissions hide PIDs.",
+    "best_for": "System administrators, forensic responders"
+  },
+  "source_record": {
+    "id": "PS-050",
+    "category": "06-medicare-and-standards",
+    "approved_primary_source": true,
+    "author": "The Linux Kernel Organization",
+    "year": "2026",
+    "title": "The proc/net/tcp and proc/net/tcp6 variables",
+    "site": "kernel.org",
+    "url": "https://docs.kernel.org/networking/proc_net_tcp.html",
+    "apa_7th": "The Linux Kernel Organization (2026). The proc/net/tcp and proc/net/tcp6 variables. kernel.org. https://docs.kernel.org/networking/proc_net_tcp.html.",
+    "laymans_terms": {
+      "what_it_is": "Kernel documentation for the /proc/net TCP socket tables.",
+      "what_it_can_tell_you": "What columns /proc/net/tcp and /proc/net/tcp6 expose, including local/remote address:port and socket inode.",
+      "what_you_can_do_with_it": "Use as the fallback reference when Netlink or process permissions hide PIDs.",
+      "best_for": "System administrators, forensic responders"
+    },
+    "tags": [
+      "proc-net",
+      "kernel",
+      "inode",
+      "forensics"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-032",
+  "category": "04-federal-statutes-regulations",
+  "title": "Working Families Tax Cut legislation: Summary of Medicaid and CHIP provisions",
+  "author": "Centers for Medicare & Medicaid Services",
+  "year": "2026",
+  "site": "Medicaid.gov",
+  "url": "https://medicaid.gov/federal-policy-guidance/downloads/cib111826.pdf",
+  "apa_7th": "Centers for Medicare & Medicaid Services (2026). Working Families Tax Cut legislation: Summary of Medicaid and CHIP provisions. Medicaid.gov. https://medicaid.gov/federal-policy-guidance/downloads/cib111826.pdf.",
+  "laymans_terms": {
+    "what_it_is": "CMCS Informational Bulletin summarizing the Medicaid and CHIP provisions of P.L. 119-21.",
+    "what_it_can_tell_you": "A single-document federal summary of enrollment, eligibility, and financing provisions across Medicaid and CHIP.",
+    "what_you_can_do_with_it": "Use as the starting map for federal-to-state policy crosswalks.",
+    "best_for": "Policy analysts, auditors"
+  },
+  "source_record": {
+    "id": "PS-032",
+    "category": "04-federal-statutes-regulations",
+    "approved_primary_source": true,
+    "author": "Centers for Medicare & Medicaid Services",
+    "year": "2026",
+    "title": "Working Families Tax Cut legislation: Summary of Medicaid and CHIP provisions",
+    "site": "Medicaid.gov",
+    "url": "https://medicaid.gov/federal-policy-guidance/downloads/cib111826.pdf",
+    "apa_7th": "Centers for Medicare & Medicaid Services (2026). Working Families Tax Cut legislation: Summary of Medicaid and CHIP provisions. Medicaid.gov. https://medicaid.gov/federal-policy-guidance/downloads/cib111826.pdf.",
+    "laymans_terms": {
+      "what_it_is": "CMCS Informational Bulletin summarizing the Medicaid and CHIP provisions of P.L. 119-21.",
+      "what_it_can_tell_you": "A single-document federal summary of enrollment, eligibility, and financing provisions across Medicaid and CHIP.",
+      "what_you_can_do_with_it": "Use as the starting map for federal-to-state policy crosswalks.",
+      "best_for": "Policy analysts, auditors"
+    },
+    "tags": [
+      "cms",
+      "cib",
+      "medicaid",
+      "chip",
+      "hr1"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

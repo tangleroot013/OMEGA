@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.keystone.packetbuilder",
+  "name": "Keystone Packet Builder",
+  "version": "1.0.0",
+  "description": "Build Keystone dispute packets (gfe_check / ingestion_check) as on-device check summaries compatible with PacketViewerActivity — offline, no raw PII",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#0E6B5C"
+}

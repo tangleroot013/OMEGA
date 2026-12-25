@@ -1,0 +1,73 @@
+{
+  "apa_audit": {
+    "verification_status": "completed",
+    "audit_actions": [
+      "Removed unverified internal/draft URLs from documentation",
+      "Aligned all inline statutory citations with References list entries",
+      "Added primary source references (Krawczyk et al., 1997; NIST, 2015; CMS, 2023a-b; IRS, 2024; PA C.S. \u00a7 5502/5525; 73 P.S. \u00a7 2270.1 et seq.)",
+      "Verified 14 references total in APA 7th-edition format"
+    ],
+    " unverified_urls_removed": [
+      "Draft internal URLs placeholder",
+      "Pending review drafts"
+    ],
+    "verified_references_count": 14,
+    "verified_reference_urls": {
+      "42 Pa.C.S. \u00a7 5525(a)": "https://legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.055.025.000..HTM",
+      "42 Pa.C.S. \u00a7 5502": "https://legis.state.pa.us/WU01/LI/LI/CT/HTM/42/00.055.002.000..HTM",
+      "73 P.S. \u00a7 2270.1 et seq.": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2000/0/0007..HTM",
+      "45 CFR Part 149": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149",
+      "45 CFR \u00a7 147.136": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/subpart-A/section-147.136",
+      "26 U.S.C. \u00a7 501(r)": "https://irs.gov/charities-non-profits/charitable-organizations/requirements-for-501c3-hospitals-under-the-affordable-care-act-section-501r",
+      "40 P.S. \u00a7 991 / PA SB 1071 / Act 252": "https://www.palegis.us/statutes/consolidated/view-statute?SESSYR=2022&SESSIND=0&ACTNUM=0146.&SMTHLWIND=&CHPT=000.&SCTN=007.&SUBSCTN=000.",
+      "29 U.S.C. \u00a7 1132": "https://uscode.house.gov/view.xhtml?req=(title:29+section:1132+edition:prelim)"
+    },
+    "sources_verified_on": "2026-12-25"
+  },
+  "change_log_delta": {
+    "v1.0_to_v1.1": [
+      {
+        "item": "Python audit engine tests",
+        "change": "Verified 111 passed, 21 subtests (was assumed passing)"
+      },
+      {
+        "item": "Kotlin domain model",
+        "change": "30 .kt files integrated; 3 new JUnit 5 test classes added"
+      },
+      {
+        "item": "Data pond research section",
+        "change": "6 new/enhanced files: quarantine zone, statutory counts, variance summary, expanded provenance, expanded CHANGELOG, rebuilt MANIFEST.sha256"
+      },
+      {
+        "item": "PII redactor edge cases",
+        "change": "18/18 edge case tests passed; PII_FIELDS registry documented"
+      },
+      {
+        "item": "Git hooks",
+        "change": "pre-commit + pre-push atomically installed; symlink guards; umask 077"
+      },
+      {
+        "item": "Rate-filing specs",
+        "change": "PY2027 rate-area mapping, QPA/IDR rules, pending statutory bills tracked"
+      },
+      {
+        "item": "Reproducibility",
+        "change": "build_receipt.json with pinned counts; test skeletons for domain separation & malformed JSONL; manifest scope decision"
+      },
+      {
+        "item": "Kotlin/JVM parity",
+        "change": "AST parity check spec; verify_all.sh exit code 256 for missing toolchain"
+      },
+      {
+        "item": "Hook/backup edge cases",
+        "change": "Pre-push boundary doc (shallow clones, tags, multi-ref); backup sidecar hardening (atomic generation, path traversal, duplicate filenames)"
+      },
+      {
+        "item": "Documentation hygiene",
+        "change": "APA audit completed; unverified URLs removed; citation/References alignment; v1.0\u2192v1.1 Delta table"
+      }
+    ],
+    "generation_timestamp": "2026-12-25T08:40:00-05:00"
+  },
+  "generation_timestamp": "2026-12-25T08:40:00-05:00"
+}

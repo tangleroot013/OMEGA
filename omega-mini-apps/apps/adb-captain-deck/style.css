@@ -1,0 +1,51 @@
+:root {
+  --ag-accent: #283593;
+  --ag-on-accent: #fff;
+}
+.hero { margin-bottom: 12px; }
+.hero .ag-card-title { color: var(--ag-primary); }
+.ag-label-static {
+  display: block; font-size: 12px; color: var(--ag-on-surface-variant);
+  margin: 0 0 4px 2px;
+}
+.sel { min-height: 48px; width: 100%; }
+.form-row { align-items: flex-end; }
+.form-row .grow { flex: 1 1 140px; }
+.form-row .wide { flex: 1 1 200px; }
+.form-msg { min-height: 18px; font-size: 13px; color: var(--ag-error); margin: 6px 0; }
+.form-msg.ok { color: var(--ag-success); }
+.steps { margin: 0; padding-left: 22px; line-height: 1.5; }
+.steps li { margin: 8px 0; }
+.steps li::marker { color: var(--ag-primary); font-weight: 700; }
+.rules ul { margin: 0; padding-left: 20px; line-height: 1.5; }
+.rules li { margin: 6px 0; }
+.packet-pre {
+  background: var(--ag-surface-container-highest);
+  color: var(--ag-on-surface);
+  border-radius: var(--ag-r-m, 12px);
+  padding: 12px; overflow: auto; max-height: 45vh;
+  font-family: var(--ag-mono, monospace); font-size: 12px; line-height: 1.5;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.actions-row { align-items: center; margin-top: 10px; }
+.actions-row .ag-btn { min-height: 48px; }
+.btn-row { flex-wrap: wrap; gap: 8px; }
+.ag-field { margin-bottom: 10px; }
+.ag-mono { font-family: var(--ag-mono, monospace); }
+.pkg-chips { flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.pkg-chips .ag-btn { min-height: 40px; }
+.cmd-row, .pkg-row, .macro-card, .step-row {
+  display: flex; align-items: flex-start; gap: 8px; padding: 10px 0;
+}
+.cmd-row + .cmd-row, .pkg-row + .pkg-row { border-top: 1px solid var(--ag-outline-variant); }
+.cmd-row .txt, .pkg-row .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.cmd-row .sub, .pkg-row .sub, .step-row .sub {
+  font-size: 12px; color: var(--ag-on-surface-variant);
+  font-family: var(--ag-mono, monospace); overflow-wrap: anywhere;
+}
+.danger-badge { background: var(--ag-error); color: var(--ag-on-error); }
+.macro-card { flex-direction: column; }
+.macro-steps { font-family: var(--ag-mono, monospace); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.icon-btn { width: 44px; min-height: 44px; flex: none; padding: 0; }
+.lib-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.lib-actions .ag-btn { min-height: 44px; }

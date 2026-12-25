@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.ironfox.companion",
+  "name": "IronFox Companion",
+  "version": "1.0.0",
+  "description": "Companion deck for the IronFox browser (org.ironfoxoss.ironfox, Firefox/GeckoView fork): privacy-settings checklist with a live score, bundled-extension catalog and quick links, region search engines — offline, links open in your system browser",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#E66000"
+}

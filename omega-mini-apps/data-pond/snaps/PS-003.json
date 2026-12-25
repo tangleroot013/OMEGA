@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-003",
+  "category": "01-pa-medicaid-ma",
+  "title": "Shapiro administration opts in to six-month hold harmless period to help Medicaid recipients maintain health care coverage as new federal work requirements take effect",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://www.pa.gov/agencies/dhs/newsroom/shapiro-admin-opt-in-to-six-month-hold-harmless-to-help-medicaid",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). Shapiro administration opts in to six-month hold harmless period to help Medicaid recipients maintain health care coverage as new federal work requirements take effect. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/newsroom/shapiro-admin-opt-in-to-six-month-hold-harmless-to-help-medicaid.",
+  "laymans_terms": {
+    "what_it_is": "Official press release announcing Pennsylvania's opt-in to the federal hold-harmless option.",
+    "what_it_can_tell_you": "Why screening still begins January 1, 2027 even though denials and disenrollments for work-rule noncompliance are suspended through June 30, 2027.",
+    "what_you_can_do_with_it": "Cite as the authoritative source for the hold-harmless boundary date and for distinguishing screening from enforcement.",
+    "best_for": "Policy analysts, auditors, journalists"
+  },
+  "source_record": {
+    "id": "PS-003",
+    "category": "01-pa-medicaid-ma",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "Shapiro administration opts in to six-month hold harmless period to help Medicaid recipients maintain health care coverage as new federal work requirements take effect",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://www.pa.gov/agencies/dhs/newsroom/shapiro-admin-opt-in-to-six-month-hold-harmless-to-help-medicaid",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). Shapiro administration opts in to six-month hold harmless period to help Medicaid recipients maintain health care coverage as new federal work requirements take effect. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/newsroom/shapiro-admin-opt-in-to-six-month-hold-harmless-to-help-medicaid.",
+    "laymans_terms": {
+      "what_it_is": "Official press release announcing Pennsylvania's opt-in to the federal hold-harmless option.",
+      "what_it_can_tell_you": "Why screening still begins January 1, 2027 even though denials and disenrollments for work-rule noncompliance are suspended through June 30, 2027.",
+      "what_you_can_do_with_it": "Cite as the authoritative source for the hold-harmless boundary date and for distinguishing screening from enforcement.",
+      "best_for": "Policy analysts, auditors, journalists"
+    },
+    "tags": [
+      "medicaid",
+      "hold-harmless",
+      "work-requirements",
+      "enforcement-date"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

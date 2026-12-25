@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.mobilepolicy.deck",
+  "name": "Mobile Policy Deck",
+  "version": "1.0.0",
+  "description": "Two-config mobile deck: certificate PinningPolicy builder (SPKI SHA-256 pins, Kotlin + JSON export) from the enterprise secure skeleton, and a Haven Launcher backup inspector (settings explorer, usage-count decoder, workspace grid, import/export) — offline",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#7C3AED"
+}

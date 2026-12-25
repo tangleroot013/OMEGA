@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Utility Trio Deck</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Utility Trio Deck</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== MONITOR ===================== -->
+      <section id="tab-monitor" class="tab-panel">
+        <div class="hero">
+          <div class="ag-display">Device, at a glance</div>
+          <p class="ag-body-s muted">Companion for Android Monitor 0.1.0 (Kotlin/Compose: camera, data-usage and screen-share surfaces, accessibility-service awareness). Sample data only — this deck reads no real device stats.</p>
+        </div>
+
+        <div class="panel">
+          <div class="stat-row-3">
+            <div><div class="micro">Battery (sample)</div><div class="stat-big" id="monBattery">—</div></div>
+            <div><div class="micro">Data today (sample)</div><div class="stat-big" id="monData">—</div></div>
+            <div><div class="micro">Screen share</div><div class="stat-big" id="monShare">—</div></div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="monBattBar" style="width:0%"></div></div>
+          <div class="ag-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="monRefreshBtn" type="button">↻ Refresh sample data</button>
+            <button class="ag-btn ag-btn-tonal" id="monShareBtn" type="button">Toggle screen share (sim)</button>
+          </div>
+          <p class="form-msg ok" id="monMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <h2 class="ag-section">Data usage by app (sample)</h2>
+        <div class="panel"><div id="monApps"></div></div>
+
+        <h2 class="ag-section">Accessibility services (sample)</h2>
+        <div class="panel">
+          <div id="monA11y"></div>
+          <p class="ag-caption ag-muted">Fictional entries to show the shape — the real app reads enabled accessibility services on-device.</p>
+        </div>
+      </section>
+
+      <!-- ===================== FIRE TV ===================== -->
+      <section id="tab-tv" class="tab-panel" hidden>
+        <div class="hero">
+          <div class="ag-display">Fire TV remote, simulated</div>
+          <p class="ag-body-s muted">From Fire TV 4.10.0 (React Native/Expo, SSDP/DIAL SecondScreen discovery, WebRTC): a D-pad that logs presses locally. No TV is contacted.</p>
+        </div>
+
+        <div class="panel">
+          <div class="micro">Now playing (sample)</div>
+          <div class="now-playing" id="tvNow">Nothing playing — press OK or pick an app.</div>
+          <div class="ag-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="tvScanBtn" type="button">📡 Discover devices (sim)</button>
+          </div>
+          <div id="tvDevices"></div>
+          <p class="ag-caption ag-muted" id="tvDevNote">SSDP-style scan is simulated; the real app finds Fire TVs on your LAN and pairs over SecondScreen.</p>
+        </div>
+
+        <div class="panel remote-panel">
+          <div class="dpad">
+            <button class="ag-btn ag-btn-tonal dpad-btn" data-btn="power" type="button">⏻</button>
+            <button class="ag-btn ag-btn-tonal dpad-btn" data-btn="menu" type="button">☰</button>
+            <button class="ag-btn ag-btn-tonal dpad-btn" data-btn="mic" type="button">🎙</button>
+            <span></span><button class="ag-btn dpad-btn" data-btn="up" type="button">▲</button><span></span>
+            <button class="ag-btn dpad-btn" data-btn="left" type="button">◀</button>
+            <button class="ag-btn dpad-ok" data-btn="ok" type="button">OK</button>
+            <button class="ag-btn dpad-btn" data-btn="right" type="button">▶</button>
+            <span></span><button class="ag-btn dpad-btn" data-btn="down" type="button">▼</button><span></span>
+            <button class="ag-btn ag-btn-tonal dpad-btn" data-btn="back" type="button">↩</button>
+            <button class="ag-btn ag-btn-tonal dpad-btn" data-btn="home" type="button">⌂</button>
+            <button class="ag-btn ag-btn-tonal dpad-btn" data-btn="volup" type="button">🔊+</button>
+            <button class="ag-btn ag-btn-tonal dpad-btn" data-btn="voldown" type="button">🔉−</button>
+            <span></span>
+            <button class="ag-btn ag-btn-tonal dpad-btn" data-btn="mute" type="button">🔇</button>
+            <span></span>
+          </div>
+          <p class="form-msg" id="tvMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <h2 class="ag-section">Apps (sample grid)</h2>
+        <div class="panel"><div class="ag-row btn-row" id="tvApps"></div></div>
+
+        <h2 class="ag-section">Press log</h2>
+        <div class="panel"><div id="tvLog"></div><p class="ag-caption ag-muted" id="tvLogEmpty">No presses yet.</p></div>
+      </section>
+
+      <!-- ===================== SIDELOADING ===================== -->
+      <section id="tab-sideload" class="tab-panel" hidden>
+        <div class="hero">
+          <div class="ag-display">Which sideload fits?</div>
+          <p class="ag-body-s muted">The AiO guide matrix as code: TrollStore where eligible → Enterprise/NexStore for convenience → SideStore routes for JIT/push/reliability → Sideloadly for PC/very-old iOS → paid PPQless last. Exact iOS version required — “latest” is not enough.</p>
+        </div>
+
+        <div class="panel">
+          <label class="ag-field">
+            <input class="ag-input mono" id="iosVersion" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Exact iOS version (e.g. 18.7.2)</span>
+          </label>
+          <div class="ag-row btn-row ver-row" id="verChips"></div>
+          <label class="ag-field check-field"><input type="checkbox" id="slPC"><span>I have a PC for sideloading/refreshing</span></label>
+          <label class="ag-field check-field"><input type="checkbox" id="slJIT"><span>I need JIT (emulators / game ports)</span></label>
+          <label class="ag-field check-field"><input type="checkbox" id="slPush"><span>I need push notifications</span></label>
+          <label class="ag-field check-field"><input type="checkbox" id="slWeekly"><span>I can refresh on Wi-Fi every week</span></label>
+          <label class="ag-field check-field"><input type="checkbox" id="slRisk"><span>Small enterprise blacklist risk is acceptable</span></label>
+          <label class="ag-field check-field"><input type="checkbox" id="slM5"><span>Device is M5 / A19 Pro (lara exclusion)</span></label>
+          <div class="ag-row btn-row">
+            <button class="ag-btn" id="slRecommendBtn" type="button">Recommend method</button>
+          </div>
+          <pre class="packet-pre ag-selectable" id="slOut">Enter your exact iOS version and needs, then tap Recommend.</pre>
+          <p class="form-msg" id="slMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <h2 class="ag-section">Hard rules (never soften)</h2>
+        <div class="panel">
+          <ul class="rules">
+            <li><strong>Burner Apple ID</strong> for SideStore/Sideloadly — free-account sideloading can softban the main account.</li>
+            <li><strong>7-day certs:</strong> SideStore/SideInstaller/Sideloadly expire weekly (Wi-Fi refresh, not cellular); 3 apps / 10 App IDs (LiveContainer bypasses count; lara only on listed versions, no M5/A19 Pro).</li>
+            <li><strong>Enterprise DNS is load-bearing:</strong> never switch to Automatic/other profile/VPN. NexStore never changes DNS; Feather/Ksign use the airplane-mode before/after-install cycle.</li>
+            <li><strong>Blacklist:</strong> below iOS 27 Omega removes it; on iOS 27+ it does not — wait for a fresh cert (1–2/month), reset, or switch method. Prefer paid PPQless over PPQ (banwaves).</li>
+            <li><strong>Stay low:</strong> if TrollStore later is wanted, don't update — eligibility is permanently lost.</li>
+            <li><strong>IPA safety:</strong> sandboxed ≠ safe. Use fmhy-listed sources; avoid eSign (telemetry, closed) and khoidvn's DNS (outdated).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="hero">
+          <div class="ag-display">Three tools, honestly scoped</div>
+          <p class="ag-body-s muted">Android Monitor (device/screen-share companion), Fire TV (Amazon's RN remote/discovery app), and the AiO Sideloading guide (encoded from your skill doc — when the guide doesn't cover something, it says so and points at SideStore/TrollStore/Sideloadly/Nex/FMHy instead of inventing URLs).</p>
+        </div>
+        <h2 class="ag-section">Simulation boundaries</h2>
+        <div class="panel">
+          <ul class="rules">
+            <li>Monitor numbers are labeled samples — no real battery, data or accessibility reads.</li>
+            <li>Remote presses log locally; no Fire TV is paired, discovered or controlled (real discovery is SSDP/DIAL + SecondScreen pairing).</li>
+            <li>Sideload recommendations encode the guide's matrix only — no download links, DNS profiles or cert sources are invented or fetched.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="monitor" aria-selected="true"><span class="ag-navbar-icon">📟</span><span class="ag-navbar-label">Monitor</span></button>
+      <button class="ag-navbar-item" data-tab="tv" aria-selected="false"><span class="ag-navbar-icon">📺</span><span class="ag-navbar-label">Fire TV</span></button>
+      <button class="ag-navbar-item" data-tab="sideload" aria-selected="false"><span class="ag-navbar-icon">🍎</span><span class="ag-navbar-label">Sideloading</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Keystone Transcripts</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Keystone Transcripts</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== LIBRARY ===================== -->
+      <section id="tab-library" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Four exports, indexed</div>
+          <p class="ag-body-s">Metadata index for the Keystone Health conversation exports in <code class="ag-mono">Download/AntiGem/Exports</code> — sizes, line counts and heading outlines measured from the files themselves.</p>
+          <p class="ag-caption ag-muted">Transcript bodies (7.8 MB total) stay in your files — this app embeds only titles, facts and outlines, and opens nothing automatically.</p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Exports</div><div class="ag-title stat-val" id="statDocs">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Total size</div><div class="ag-title stat-val" id="statBytes">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Total lines</div><div class="ag-title stat-val" id="statLines">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Span</div><div class="ag-title stat-val" id="statSpan">—</div></div>
+          </div>
+          <label class="ag-field">
+            <input class="ag-input" id="searchInput" placeholder=" " autocomplete="off">
+            <span class="ag-label">Search titles and outlines</span>
+          </label>
+          <label class="ag-field">
+            <span class="ag-label-static">Order</span>
+            <select class="ag-input sel" id="sortSel">
+              <option value="date">Export date (old→new)</option>
+              <option value="dateDesc">Export date (new→old)</option>
+              <option value="sizeDesc">Largest first</option>
+              <option value="title">Title A–Z</option>
+            </select>
+          </label>
+          <div id="docList"></div>
+          <p class="ag-caption ag-muted" id="docEmpty" hidden>No exports match that search.</p>
+        </div>
+
+        <div class="ag-card ag-card-outlined" id="detailCard" hidden>
+          <div class="ag-card-title">Export detail</div>
+          <pre class="check-out" id="detailOut"></pre>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="copyPathBtn" type="button">Copy file path</button>
+            <button class="ag-btn ag-btn-tonal" id="copyOutlineBtn" type="button">Copy outline</button>
+          </div>
+          <p class="form-msg ok" id="detailMsg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">Reading 114k-line transcripts</div>
+          <p class="ag-body-s">Don't open the big exports in a phone editor. Skim the outline here, then jump straight to the section in a terminal.</p>
+        </div>
+        <h2 class="ag-section">Find a section fast</h2>
+        <div class="ag-card ag-card-outlined">
+          <pre class="packet-pre">grep -n "^#\{1,2\} " FILE.md | head -50        # heading outline with line numbers
+grep -n "MANIFEST.sha256" FILE.md | head       # every mention of a topic
+sed -n '12000,12080p' FILE.md                  # read one slice
+less FILE.md                                   # paged reading (q to quit)</pre>
+          <p class="ag-caption ag-muted">The giant export (114,481 lines) is mostly manifest-guard test iterations — the outline search above is how you find the one run you need.</p>
+        </div>
+        <h2 class="ag-section">What each export is</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>Engine setup (Dec 14)</strong> — repo tour, first forensic summaries (CLM-SOL-0001), audit-report CLI, F-Droid branch work.</li>
+            <li><strong>Automate the process (Dec 15)</strong> — PA-FDCPA-001 framework, Duck-server 503 fixes, ReDoS lint tests.</li>
+            <li><strong>Medical debt audit engine (Dec 15, 5.5 MB)</strong> — the long manifest-guard hardening saga: stale entries, tampered files, unmerged index stages.</li>
+            <li><strong>F-Droid Beta (Dec 15)</strong> — prompt template, monthly-audit workflow, quality checklist, a real-world finding example.</li>
+          </ul>
+        </div>
+        <h2 class="ag-section">Care &amp; feeding</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li>Transcripts are history, not source of truth — the repo (and any release bundle) outranks them; verify checksums before trusting copied code.</li>
+            <li>Exports may contain agent/instruction boilerplate at the top — skip to the first <code class="ag-mono">#</code> title heading when quoting.</li>
+            <li>Keep the folder tidy: these four files alone are ~7.4 MiB of mostly test-loop output.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="library" aria-selected="true"><span class="ag-navbar-icon">📚</span><span class="ag-navbar-label">Library</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

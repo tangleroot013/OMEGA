@@ -1,0 +1,35 @@
+{
+  "audit_notes": "Keep the 2026 FPIG income chart separate from the 2027 participating insurer rate table under distinct effective_date values.",
+  "authority_citation": "Social Security Act Title XXI; PA DHS CHIP Eligibility and Benefits",
+  "effective_date": "2027-01-01",
+  "jurisdiction": "JOINT_FED_PA",
+  "parameters": {
+    "carrier_rate_effective_date": "2027-01-01",
+    "fpig_effective_date": "2026-03-01",
+    "max_age_years": 18,
+    "pa_residency_required": true,
+    "referral_to_ma_below_chip_floor": true,
+    "uninsured_and_non_ma_required": true
+  },
+  "program": "CHIP",
+  "rule_layer": "MUTABLE_THRESHOLD",
+  "schema_version": "1.0.0",
+  "snapshot_id": "chip-2027-eligibility-and-rates",
+  "source_urls": [
+    {
+      "publisher": "Pennsylvania Department of Human Services (PA DHS)",
+      "retrieved_at": "2026-12-25",
+      "source_type": "STATE_AGENCY",
+      "url": "https://www.pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits"
+    },
+    {
+      "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+      "retrieved_at": "2026-12-25",
+      "source_type": "FEDERAL_REGULATION",
+      "url": "https://medicaid.gov/chip/chip-eligibility-enrollment"
+    }
+  ],
+  "status": "FINALIZED",
+  "title": "PA CHIP Eligibility Boundary and 2027 Insurer Rate Table Segregation",
+  "verified_date": "2026-12-25"
+}

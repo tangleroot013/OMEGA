@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.blockdrop.miniapp",
+  "name": "Block Drop",
+  "version": "1.0.0",
+  "description": "A falling-block game for the phone: ghost piece, hold, next queue, levels and combos, swipe + button + keyboard controls, high score on-device",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#3B2314"
+}

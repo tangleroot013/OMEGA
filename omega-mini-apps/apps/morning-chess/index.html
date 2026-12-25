@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Morning Chess</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Morning Chess</h1>
+    </header>
+    <main class="ag-content">
+
+      <section id="tab-puzzle" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Today's puzzle</div>
+          <p class="ag-body-s">Fully offline. A seeded generator deals one puzzle per morning from a pool of 2000 —
+            same date, same puzzle, on any device. Tap a piece, tap a highlighted square.</p>
+          <div class="ag-row actions-row">
+            <button class="ag-btn" id="todayBtn" type="button">☀ Today's puzzle</button>
+            <button class="ag-btn ag-btn-tonal" id="randomBtn" type="button">🎲 Random puzzle</button>
+            <button class="ag-btn ag-btn-tonal" id="flipBtn" type="button">⇅ Flip</button>
+          </div>
+          <p class="ag-caption ag-muted" id="puzzleMeta">Generating…</p>
+          <p class="form-msg" id="puzzleMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="board-wrap">
+          <div id="puzzleBoard" class="chess-board" aria-label="Puzzle board"></div>
+          <div class="promo-row" id="promoRow" hidden>
+            <span class="ag-caption ag-muted">Promote to:</span>
+            <button class="ag-btn ag-btn-tonal promo-btn" data-promo="q" type="button">♛ Queen</button>
+            <button class="ag-btn ag-btn-tonal promo-btn" data-promo="n" type="button">♞ Knight</button>
+            <button class="ag-btn ag-btn-tonal promo-btn" data-promo="b" type="button">♝ Bishop</button>
+            <button class="ag-btn ag-btn-tonal promo-btn" data-promo="r" type="button">♜ Rook</button>
+          </div>
+        </div>
+
+        <div class="ag-row actions-row">
+          <button class="ag-btn ag-btn-tonal" id="hintBtn" type="button">Hint</button>
+          <button class="ag-btn ag-btn-tonal" id="playSolutionBtn" type="button">Play solution</button>
+          <button class="ag-btn ag-btn-tonal" id="resetPuzzleBtn" type="button">Reset position</button>
+        </div>
+        <p class="ag-body-s feedback-line" id="puzzleFeedback" aria-live="polite">Generating today's puzzle…</p>
+        <div class="solution-chips" id="solutionChips"></div>
+        <p class="ag-caption ag-muted" id="solvedLine"></p>
+      </section>
+
+      <section id="tab-trainer" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Coordinate training</div>
+          <p class="ag-body-s">Tap the named square as fast as you can — 30 seconds per round.</p>
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Score</div><div class="ag-title stat-val" id="trScore">0</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Streak</div><div class="ag-title stat-val" id="trStreak">0</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Time</div><div class="ag-title stat-val" id="trTime">30s</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Best</div><div class="ag-title stat-val" id="trBest">—</div></div>
+          </div>
+          <div class="ag-display prompt-square" id="trPrompt">—</div>
+          <p class="ag-body-s center-msg" id="trMsg" aria-live="polite">Tap Start, then tap the square.</p>
+          <div class="ag-row actions-row">
+            <button class="ag-btn" id="trStartBtn" type="button">▶ Start round</button>
+            <button class="ag-btn ag-btn-tonal" id="trFlipBtn" type="button">⇅ Flip board</button>
+          </div>
+        </div>
+        <div id="trainerBoard" class="chess-board" aria-label="Coordinate training board"></div>
+        <p class="ag-caption ag-muted center-note">Board flips with your playing colour — coordinates stay true to the squares.</p>
+      </section>
+
+      <section id="tab-guide" class="tab-panel" hidden>
+        <h2 class="ag-section">How the puzzles are made</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">No downloads, no accounts. A seeded generator plays weighted-random legal games,
+            then searches each position for a forcing tactic (a winning capture/check sequence verified by
+            minimax with material evaluation). The day's puzzle is derived from the date, so it is identical
+            on every device that morning; the pool spans 2000 seeded puzzles — 🎲 deals any of them.</p>
+          <p class="ag-body-s">Solutions are the generator's verified forcing line, not engine-perfect play:
+            opponent replies are the search's best defence at shallow depth, so a different good move may also win material
+            but only the generator's line counts as “the solution” here.</p>
+        </div>
+        <h2 class="ag-section">Offline by design</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>Zero network permission.</strong> Nothing leaves this phone; there is no Lichess access of any kind in this version.</li>
+            <li><strong>Local records only.</strong> Trainer best and solved marks live in this app's storage.</li>
+            <li>For rated play, engine analysis or the full puzzle/theory libraries, use the official Lichess app or lichess.org.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="puzzle" aria-selected="true"><span class="ag-navbar-icon">🧩</span><span class="ag-navbar-label">Puzzle</span></button>
+      <button class="ag-navbar-item" data-tab="trainer" aria-selected="false"><span class="ag-navbar-icon">🎯</span><span class="ag-navbar-label">Trainer</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

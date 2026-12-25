@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AutuMandu</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">AutuMandu</h1>
+    </header>
+    <main class="ag-content">
+
+      <section id="tab-garage" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Your cars, their true cost</div>
+          <p class="ag-body-s">Log fill-ups and costs; consumption is worked out tank-to-tank by fuel category,
+            exactly like carefully keeping a fuel book. Everything stays on this phone.</p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title" id="carFormTitle">Add a car</div>
+          <label class="ag-field">
+            <input class="ag-input" id="cName" placeholder=" " autocomplete="off">
+            <span class="ag-label">Car name (e.g. “Golf”)</span>
+          </label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Colour</span>
+              <select class="ag-input sel" id="cColor">
+                <option value="#558B2F">Green</option><option value="#455A64">Graphite</option>
+                <option value="#1565C0">Blue</option><option value="#C62828">Red</option>
+                <option value="#EF6C00">Orange</option><option value="#6A1B9A">Purple</option>
+                <option value="#90A4AE">Silver</option><option value="#212121">Black</option>
+              </select>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="cInitial" inputmode="numeric" placeholder=" " autocomplete="off">
+              <span class="ag-label">Initial odometer</span>
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="cPrice" inputmode="decimal" placeholder=" " autocomplete="off">
+              <span class="ag-label">Buying price (optional)</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="cTires" inputmode="numeric" placeholder=" " autocomplete="off" value="4">
+              <span class="ag-label">Number of tires</span>
+            </label>
+          </div>
+          <p class="form-msg" id="carMsg" role="status" aria-live="polite"></p>
+          <button class="ag-btn ag-btn-block" id="saveCarBtn" type="button">Save car</button>
+          <button class="ag-btn ag-btn-tonal ag-btn-block cancel-row" id="cancelCarBtn" type="button" hidden>Cancel editing</button>
+        </div>
+
+        <h2 class="ag-section">Garage</h2>
+        <div id="carList" class="ag-stack"></div>
+        <div class="ag-empty" id="carEmpty">
+          <div class="ag-empty-icon">🚗</div>
+          <div class="ag-empty-title">No cars yet</div>
+          <p class="ag-muted">Add your first car above — or load example data to explore.</p>
+          <button class="ag-btn ag-btn-tonal" id="loadExampleBtn" type="button">Load example car + fill-ups</button>
+        </div>
+
+        <div class="ag-card ag-card-outlined units-card">
+          <label class="switch-row"><input type="checkbox" class="ag-switch" id="unitSwitch"><span>Use miles instead of kilometres</span></label>
+          <p class="ag-caption ag-muted">Units only relabel future entries and reports — values are stored as entered.</p>
+        </div>
+      </section>
+
+      <section id="tab-fillups" class="tab-panel" hidden>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title" id="fillFormTitle">Log a refueling</div>
+          <label class="ag-field">
+            <span class="ag-label-static">Car</span>
+            <select class="ag-input sel" id="fCar"></select>
+          </label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="fDate" type="date">
+              <span class="ag-label-static">Date</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="fMileage" inputmode="numeric" placeholder=" " autocomplete="off">
+              <span class="ag-label">Odometer</span>
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="fVolume" inputmode="decimal" placeholder=" " autocomplete="off">
+              <span class="ag-label">Volume (L)</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="fPrice" inputmode="decimal" placeholder=" " autocomplete="off">
+              <span class="ag-label">Total price paid</span>
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Fuel category</span>
+              <select class="ag-input sel" id="fCategory">
+                <option>Petrol</option><option>Diesel</option><option>Gas / LPG</option><option>Electric</option><option>Other</option>
+              </select>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="fType" placeholder=" " autocomplete="off" list="fuelTypes">
+              <span class="ag-label">Fuel type (e.g. E10 Leone)</span>
+              <datalist id="fuelTypes">
+                <option value="Petrol 95"></option><option value="Petrol 98"></option><option value="E10"></option>
+                <option value="Diesel"></option><option value="LPG"></option><option value="Electric"></option>
+              </datalist>
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="fStation" placeholder=" " autocomplete="off">
+              <span class="ag-label">Station (optional)</span>
+            </label>
+            <label class="switch-row compact grow"><input type="checkbox" class="ag-switch" id="fPartial"><span>Partial fill</span></label>
+          </div>
+          <label class="ag-field">
+            <textarea class="ag-textarea" id="fNote" placeholder=" " rows="2"></textarea>
+            <span class="ag-label">Note (optional)</span>
+          </label>
+          <p class="form-msg" id="fillMsg" role="status" aria-live="polite"></p>
+          <button class="ag-btn ag-btn-block" id="saveFillBtn" type="button">Save fill-up</button>
+          <button class="ag-btn ag-btn-tonal ag-btn-block cancel-row" id="cancelFillBtn" type="button" hidden>Cancel editing</button>
+          <p class="ag-caption ag-muted">Mark a fill “Partial” when you did not fill the tank to the brim — partial fills count toward the next full-tank consumption calculation, like the real app.</p>
+        </div>
+
+        <h2 class="ag-section">Fill-ups</h2>
+        <div id="fillList" class="ag-stack"></div>
+        <div class="ag-empty" id="fillEmpty" hidden>
+          <div class="ag-empty-icon">⛽</div>
+          <div class="ag-empty-title">No fill-ups yet</div>
+          <p class="ag-muted">Log two full fills to see the first consumption segment.</p>
+        </div>
+
+        <h2 class="ag-section">Consumption (full-tank segments)</h2>
+        <div id="segmentList" class="ag-stack"></div>
+        <p class="ag-caption ag-muted" id="segmentEmpty">Segments appear here once a car has two full fills in the same fuel category.</p>
+      </section>
+
+      <section id="tab-costs" class="tab-panel" hidden>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title">Due now</div>
+          <div id="dueList" class="ag-stack"></div>
+          <p class="ag-caption ag-muted" id="dueEmpty">Nothing due. Reminders appear here when their time or distance arrives.</p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title">Other costs (taxes, insurance, service…)</div>
+          <label class="ag-field">
+            <input class="ag-input" id="ocTitle" placeholder=" " autocomplete="off">
+            <span class="ag-label">Title</span>
+          </label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="ocAmount" inputmode="decimal" placeholder=" " autocomplete="off">
+              <span class="ag-label">Amount</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="ocDate" type="date">
+              <span class="ag-label-static">First date</span>
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Repeat</span>
+              <select class="ag-input sel" id="ocInterval">
+                <option value="once">Once</option><option value="daily">Daily</option><option value="monthly">Monthly</option>
+                <option value="quarterly">Every quarter</option><option value="yearly">Yearly</option>
+              </select>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="ocMultiplier" inputmode="numeric" placeholder=" " value="1" autocomplete="off">
+              <span class="ag-label">Every × (e.g. 5 months)</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="ocEnd" type="date">
+              <span class="ag-label-static">End date (optional)</span>
+            </label>
+          </div>
+          <label class="ag-field">
+            <span class="ag-label-static">Car</span>
+            <select class="ag-input sel" id="ocCar"></select>
+          </label>
+          <p class="form-msg" id="costMsg" role="status" aria-live="polite"></p>
+          <button class="ag-btn ag-btn-block" id="addCostBtn" type="button">＋ Add cost</button>
+        </div>
+        <div id="costList" class="ag-stack"></div>
+
+        <div class="ag-card ag-card-outlined" style="margin-top:14px">
+          <div class="ag-card-title">Reminders</div>
+          <label class="ag-field">
+            <input class="ag-input" id="remTitle" placeholder=" " autocomplete="off">
+            <span class="ag-label">Reminder title (e.g. “Oil change”)</span>
+          </label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Trigger</span>
+              <select class="ag-input sel" id="remUnit">
+                <option value="days">After N days</option><option value="months">After N months</option>
+                <option value="years">After N years</option><option value="distance">After distance</option>
+              </select>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="remCount" inputmode="numeric" placeholder=" " value="6" autocomplete="off">
+              <span class="ag-label">Count / distance</span>
+            </label>
+          </div>
+          <label class="ag-field">
+            <span class="ag-label-static">Car</span>
+            <select class="ag-input sel" id="remCar"></select>
+          </label>
+          <p class="form-msg" id="remMsg" role="status" aria-live="polite"></p>
+          <button class="ag-btn ag-btn-block" id="addRemBtn" type="button">＋ Add reminder</button>
+        </div>
+        <div id="remList" class="ag-stack"></div>
+      </section>
+
+      <section id="tab-reports" class="tab-panel" hidden>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field">
+            <span class="ag-label-static">Report car</span>
+            <select class="ag-input sel" id="repCar"></select>
+          </label>
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Fuel spend</div><div class="ag-title stat-val" id="repFuelSpend">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Other costs</div><div class="ag-title stat-val" id="repOtherSpend">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Cost / 100</div><div class="ag-title stat-val" id="repPer100">—</div></div>
+          </div>
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Avg price / L</div><div class="ag-title stat-val" id="repAvgPrice">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Avg consumption</div><div class="ag-title stat-val" id="repAvgCons">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Distance tracked</div><div class="ag-title stat-val" id="repDist">—</div></div>
+          </div>
+          <p class="ag-caption ag-muted" id="repNote"></p>
+        </div>
+
+        <h2 class="ag-section">Consumption chart</h2>
+        <div class="ag-card ag-card-outlined">
+          <canvas id="chart" class="chart-canvas" aria-label="Consumption per segment chart"></canvas>
+          <p class="ag-caption ag-muted" id="chartNote">Bars = full-tank segments (volume per 100 distance). Dashed line = average.</p>
+        </div>
+
+        <h2 class="ag-section">Possible missing fill-ups</h2>
+        <div id="balanceList" class="ag-stack"></div>
+        <p class="ag-caption ag-muted" id="balanceEmpty">Segments far below the car average (< 80%) would be flagged here as probable missing fill-ups, like the original balancing heuristic. Balanced values are used in these reports; your raw entries are never altered.</p>
+
+        <h2 class="ag-section">Export (CSV, per table)</h2>
+        <pre class="export-pre ag-selectable" id="exportOut"></pre>
+        <div class="ag-row actions-row">
+          <button class="ag-btn" id="copyExportBtn" type="button">Copy CSV export</button>
+          <button class="ag-btn ag-btn-tonal" id="shareExportBtn" type="button">Share export</button>
+        </div>
+        <p class="ag-caption ag-muted">One section per table (cars, fuel_types derived, refuelings, other_costs, reminders) — structured like the original's CSV export so the two can be compared side by side.</p>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="garage" aria-selected="true"><span class="ag-navbar-icon">🚗</span><span class="ag-navbar-label">Garage</span></button>
+      <button class="ag-navbar-item" data-tab="fillups" aria-selected="false"><span class="ag-navbar-icon">⛽</span><span class="ag-navbar-label">Fill-ups</span></button>
+      <button class="ag-navbar-item" data-tab="costs" aria-selected="false"><span class="ag-navbar-icon">🧾</span><span class="ag-navbar-label">Costs</span></button>
+      <button class="ag-navbar-item" data-tab="reports" aria-selected="false"><span class="ag-navbar-icon">📊</span><span class="ag-navbar-label">Reports</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

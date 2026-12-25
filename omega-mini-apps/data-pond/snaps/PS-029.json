@@ -1,0 +1,44 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-029",
+  "category": "03-pennie-marketplace",
+  "title": "Summary of Benefits and Coverage",
+  "author": "HealthCare.gov",
+  "year": "2026",
+  "site": "Centers for Medicare & Medicaid Services",
+  "url": "https://healthcare.gov/health-care-law-protections/summary-of-benefits-and-coverage",
+  "apa_7th": "HealthCare.gov (2026). Summary of Benefits and Coverage. Centers for Medicare & Medicaid Services. https://healthcare.gov/health-care-law-protections/summary-of-benefits-and-coverage.",
+  "laymans_terms": {
+    "what_it_is": "Consumer-facing explanation of the ACA's Summary of Benefits and Coverage requirement.",
+    "what_it_can_tell_you": "Which plans must provide an SBC and what plain-language information it contains.",
+    "what_you_can_do_with_it": "Use for consumer help text about comparing Marketplace and job-based plans.",
+    "best_for": "Consumers, navigators"
+  },
+  "source_record": {
+    "id": "PS-029",
+    "category": "03-pennie-marketplace",
+    "approved_primary_source": true,
+    "author": "HealthCare.gov",
+    "year": "2026",
+    "title": "Summary of Benefits and Coverage",
+    "site": "Centers for Medicare & Medicaid Services",
+    "url": "https://healthcare.gov/health-care-law-protections/summary-of-benefits-and-coverage",
+    "apa_7th": "HealthCare.gov (2026). Summary of Benefits and Coverage. Centers for Medicare & Medicaid Services. https://healthcare.gov/health-care-law-protections/summary-of-benefits-and-coverage.",
+    "laymans_terms": {
+      "what_it_is": "Consumer-facing explanation of the ACA's Summary of Benefits and Coverage requirement.",
+      "what_it_can_tell_you": "Which plans must provide an SBC and what plain-language information it contains.",
+      "what_you_can_do_with_it": "Use for consumer help text about comparing Marketplace and job-based plans.",
+      "best_for": "Consumers, navigators"
+    },
+    "tags": [
+      "sbc",
+      "aca",
+      "consumer-disclosure"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

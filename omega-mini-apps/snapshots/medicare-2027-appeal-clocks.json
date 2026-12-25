@@ -1,0 +1,92 @@
+{
+  "appeal_deadlines": {
+    "aid_paid_pending": {
+      "authority_citation": "Not applicable to Original Medicare claims",
+      "clock_basis": "NOT_APPLICABLE",
+      "window_unit": "NONE",
+      "window_value": null
+    },
+    "clock_notes": "RECEIPT_DATE_PRESUMED_5D under 42 CFR \u00a7 405.942(a) unless evidence rebuts presumption.",
+    "dispute_scope": "CLAIM_OR_SERVICE_DENIAL",
+    "eligibility_appeal": {
+      "authority_citation": "SSA/CMS enrollment rules; not state CAO appeals",
+      "clock_basis": "NOT_APPLICABLE",
+      "window_unit": "NONE",
+      "window_value": null
+    },
+    "external_review": {
+      "authority_citation": "42 CFR \u00a7 405.962 (QIC reconsideration)",
+      "clock_basis": "RECEIPT_DATE_PRESUMED_5D",
+      "presumed_receipt_offset_days": 5,
+      "window_unit": "DAYS",
+      "window_value": 180
+    },
+    "internal_plan_appeal": {
+      "authority_citation": "42 CFR \u00a7 405.942",
+      "clock_basis": "RECEIPT_DATE_PRESUMED_5D",
+      "presumed_receipt_offset_days": 5,
+      "window_unit": "DAYS",
+      "window_value": 120
+    }
+  },
+  "audit_notes": "Receipt is presumed 5 calendar days after notice date unless rebutted; record rebuttal_evidence_ref for actual case records.",
+  "authority_citation": "42 CFR \u00a7\u00a7 405.942, 405.962; CMS CY 2027 Amount-in-Controversy Notice",
+  "effective_date": "2027-01-01",
+  "escalation_venue": {
+    "excludes_pid_external_review": false,
+    "primary_venue": "Medicare Administrative Contractor (MAC) / QIC / OMHA ALJ",
+    "stages": [
+      {
+        "amount_in_controversy_usd": 200,
+        "deadline": {
+          "authority_citation": "42 CFR Part 405 Subpart I",
+          "clock_basis": "RECEIPT_DATE_PRESUMED_5D",
+          "presumed_receipt_offset_days": 5,
+          "window_unit": "DAYS",
+          "window_value": 60
+        },
+        "level": "LEVEL_3_ALJ",
+        "venue_name": "Office of Medicare Hearings and Appeals (OMHA ALJ)",
+        "venue_type": "OMHA_ALJ"
+      },
+      {
+        "amount_in_controversy_usd": 2000,
+        "deadline": {
+          "authority_citation": "CMS CY 2027 Amount-in-Controversy Notice",
+          "clock_basis": "RECEIPT_DATE_PRESUMED_5D",
+          "presumed_receipt_offset_days": 5,
+          "window_unit": "DAYS",
+          "window_value": 60
+        },
+        "level": "LEVEL_5_FEDERAL_COURT",
+        "venue_name": "U.S. District Court",
+        "venue_type": "FEDERAL_DISTRICT_COURT"
+      }
+    ]
+  },
+  "jurisdiction": "FEDERAL",
+  "parameters": {
+    "presumed_receipt_offset_days": 5
+  },
+  "program": "MEDICARE",
+  "rule_layer": "STATUTORY_AUTHORITY",
+  "schema_version": "1.0.0",
+  "snapshot_id": "medicare-2027-appeal-clocks",
+  "source_urls": [
+    {
+      "publisher": "eCFR / National Archives",
+      "retrieved_at": "2026-12-25",
+      "source_type": "FEDERAL_REGULATION",
+      "url": "https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/subject-group-ECFRb9598276d36c135/section-405.942"
+    },
+    {
+      "publisher": "eCFR / National Archives",
+      "retrieved_at": "2026-12-25",
+      "source_type": "FEDERAL_REGULATION",
+      "url": "https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962"
+    }
+  ],
+  "status": "ACTIVE",
+  "title": "Original Medicare Levels 1-5 Receipt-Presumed Appeal Clocks",
+  "verified_date": "2026-12-25"
+}

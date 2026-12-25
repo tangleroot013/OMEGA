@@ -1,0 +1,50 @@
+{
+  "py2027_rate_filing_specs": {
+    "rationale": "45 CFR \u00a7 147.102 requires rating areas to be linked to policyholder geography",
+    "individual_filing": "Map RA1-RA9 to policyholder ZIP/address on individual market applications",
+    "small_group_filing": "Map RA1-RA9 to principal business address on small-group market applications",
+    "carrier_cross_check": "Carrier-published PY2027 rate-change summaries must be verified against PA Insurance Department filings (released September 2026)",
+    "rating_areas": {
+      "RA1": "Philadelphia city",
+      "RA2": "Philadelphia suburbs",
+      "RA3": "Allegheny County (Pittsburgh)",
+      "RA4": "Western PA rural",
+      "RA5": "Central PA",
+      "RA6": "Southern PA",
+      "RA7": "Northern PA",
+      "RA8": "Delaware Valley",
+      "RA9": "Eastern PA suburbs"
+    }
+  },
+  "qpa_idr_rule_specs": {
+    "qpa_cost_sharing": "Qualifying Payment Amount caps under 45 CFR \u00a7 149.140",
+    "initial_payment_disclosure": "Must disclose initial payment amount and QPA basis to enrollees",
+    "pa_filing_windows": "Pennsylvania external-review filing windows: 4 months from final adverse benefit determination for regulated plans (40 P.S. \u00a7 991.2164e; Act 146 of 2022)",
+    "erisa_exclusion": "Self-funded plans are ERISA-external; Pennsylvania state external-review rules do not apply",
+    "statute_references": [
+      "45 CFR \u00a7 149.140 (QPA determination)",
+      "45 CFR \u00a7 147.136 (internal claims and appeals and external review processes)",
+      "40 P.S. \u00a7 991.2164e / Act 146 of 2022 (4-month external review filing window)",
+      "29 U.S.C. \u00a7 1132 (ERISA civil enforcement)"
+    ],
+    "statutory_source_urls": {
+      "45 CFR \u00a7 147.102": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102",
+      "45 CFR \u00a7 147.136": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/subpart-A/section-147.136",
+      "45 CFR \u00a7 149.140": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149/subpart-B/section-149.140",
+      "45 CFR Part 149": "https://govinfo.gov/link/cfr/45/149?link-type=pdf&sectionnum=110&year=mostrecent",
+      "40 P.S. \u00a7 991.2164e / Act 146 of 2022": "https://www.palegis.us/statutes/consolidated/view-statute?SESSYR=2022&SESSIND=0&ACTNUM=0146.&SMTHLWIND=&CHPT=000.&SCTN=007.&SUBSCTN=000.",
+      "29 U.S.C. \u00a7 1132": "https://uscode.house.gov/view.xhtml?req=(title:29+section:1132+edition:prelim)"
+    },
+    "sources_verified_on": "2026-12-25"
+  },
+  "pending_statutory_bills": [
+    {
+      "bill": "HB 2562",
+      "session": "2023-2024",
+      "status": "pending",
+      "description": "Proposed amendment to Pennsylvania title insurance rating regulations",
+      "notes": "Keep in proposed_rules tier; do not cite in active CONTEST/HOLD verdicts unless enacted"
+    }
+  ],
+  "generation_timestamp": "2026-12-25T08:15:00-05:00"
+}

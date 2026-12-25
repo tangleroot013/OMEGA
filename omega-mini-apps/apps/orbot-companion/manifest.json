@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.orbot.companion",
+  "name": "Orbot Companion",
+  "version": "1.0.0",
+  "description": "Companion deck for Orbot 17.9.9 (Tor 0.4.9.18.1): simulated Tor start/bootstrap control, pluggable-transport bridge-line parser (obfs4/snowflake/meek), per-app VPN routing, torrc builder and guide — offline simulation",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#7D4698"
+}

@@ -1,0 +1,46 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-001",
+  "category": "01-pa-medicaid-ma",
+  "title": "Changes coming to Medicaid in Pennsylvania",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-changes",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). Changes coming to Medicaid in Pennsylvania. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-changes.",
+  "laymans_terms": {
+    "what_it_is": "The state's main consumer page listing the January 2027 Medicaid rule changes.",
+    "what_it_can_tell_you": "Six-month renewals for expansion adults, 80-hour work rules, the hold-harmless window through June 30, 2027, and shorter retroactive coverage (1 month expansion / 2 months other).",
+    "what_you_can_do_with_it": "Use it as the primary checklist for consumer notices and to verify effective dates before updating an audit rule set.",
+    "best_for": "Consumers, caseworkers, compliance reviewers"
+  },
+  "source_record": {
+    "id": "PS-001",
+    "category": "01-pa-medicaid-ma",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "Changes coming to Medicaid in Pennsylvania",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-changes",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). Changes coming to Medicaid in Pennsylvania. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-changes.",
+    "laymans_terms": {
+      "what_it_is": "The state's main consumer page listing the January 2027 Medicaid rule changes.",
+      "what_it_can_tell_you": "Six-month renewals for expansion adults, 80-hour work rules, the hold-harmless window through June 30, 2027, and shorter retroactive coverage (1 month expansion / 2 months other).",
+      "what_you_can_do_with_it": "Use it as the primary checklist for consumer notices and to verify effective dates before updating an audit rule set.",
+      "best_for": "Consumers, caseworkers, compliance reviewers"
+    },
+    "tags": [
+      "medicaid",
+      "work-requirements",
+      "renewals",
+      "retroactive",
+      "hold-harmless"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

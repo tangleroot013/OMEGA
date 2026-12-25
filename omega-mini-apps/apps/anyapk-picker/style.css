@@ -1,0 +1,28 @@
+:root {
+  --ag-accent: #2E7D32;
+  --ag-on-accent: #fff;
+}
+.hero .ag-card-title { color: var(--ag-primary); }
+.slug-row { align-items: center; }
+.slug-row .ag-btn { min-height: 48px; flex: 1; }
+.form-msg { min-height: 18px; font-size: 13px; color: var(--ag-error); margin: 6px 0 0; overflow-wrap: anywhere; }
+.form-msg.ok { color: var(--ag-success); }
+.release-head { align-items: flex-start; }
+.rel-notes {
+  background: var(--ag-surface-container-high); color: var(--ag-on-surface);
+  border-radius: var(--ag-r-m, 12px); padding: 12px; margin: 10px 0;
+  white-space: pre-wrap; overflow-wrap: anywhere; max-height: 300px; overflow: auto;
+  font-family: var(--ag-mono, monospace); font-size: 12.5px; line-height: 1.55;
+}
+.actions-row { align-items: center; }
+.actions-row .ag-btn { min-height: 48px; flex: 1; }
+.abi-chips { margin: 12px 0 4px; }
+.abi-chips .ag-chip { min-height: 44px; }
+.asset-card { padding: 12px; }
+.asset-name { font-family: var(--ag-mono, monospace); font-weight: 700; overflow-wrap: anywhere; }
+.asset-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.asset-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.asset-actions .ag-btn, .asset-actions a.ag-btn { min-height: 48px; flex: 1; text-align: center; }
+.warn-card { border: 1px solid var(--ag-error); margin-top: 14px; }
+.warn-card .ag-card-title { color: var(--ag-error); }
+.ag-field { margin-bottom: 10px; }

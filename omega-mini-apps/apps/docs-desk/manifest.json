@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.docsdesk.miniapp",
+  "name": "Docs Desk",
+  "version": "1.0.0",
+  "description": "Local-first document workspace inspired by Google Docs: create and edit documents offline with templates, search, star/pin, word counts and markdown preview — copy, share or export as text. No account, no network",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#1A73E8"
+}

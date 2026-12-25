@@ -1,0 +1,44 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-026",
+  "category": "03-pennie-marketplace",
+  "title": "Pennie open enrollment: What's changing for 2027 coverage",
+  "author": "Pennsylvania Health Law Project",
+  "year": "2026",
+  "site": "Pennsylvania Health Law Project",
+  "url": "https://www.phlp.org/en/news/pennie-open-enrollment-what-s-changing-for-2027-coverage",
+  "apa_7th": "Pennsylvania Health Law Project (2026). Pennie open enrollment: What's changing for 2027 coverage. Pennsylvania Health Law Project. https://www.phlp.org/en/news/pennie-open-enrollment-what-s-changing-for-2027-coverage.",
+  "laymans_terms": {
+    "what_it_is": "Consumer-oriented legal aid explainer of the 2027 open enrollment window.",
+    "what_it_can_tell_you": "Nov 1, 2026–Jan 15, 2027 open enrollment period and the Dec 15 cutoff for a Jan 1 start (secondary confirmation of PHIEA dates).",
+    "what_you_can_do_with_it": "Use as a cross-check and for plain-language framing; prefer PHIEA releases for authoritative dates.",
+    "best_for": "Advocates, consumers"
+  },
+  "source_record": {
+    "id": "PS-026",
+    "category": "03-pennie-marketplace",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Health Law Project",
+    "year": "2026",
+    "title": "Pennie open enrollment: What's changing for 2027 coverage",
+    "site": "Pennsylvania Health Law Project",
+    "url": "https://www.phlp.org/en/news/pennie-open-enrollment-what-s-changing-for-2027-coverage",
+    "apa_7th": "Pennsylvania Health Law Project (2026). Pennie open enrollment: What's changing for 2027 coverage. Pennsylvania Health Law Project. https://www.phlp.org/en/news/pennie-open-enrollment-what-s-changing-for-2027-coverage.",
+    "laymans_terms": {
+      "what_it_is": "Consumer-oriented legal aid explainer of the 2027 open enrollment window.",
+      "what_it_can_tell_you": "Nov 1, 2026–Jan 15, 2027 open enrollment period and the Dec 15 cutoff for a Jan 1 start (secondary confirmation of PHIEA dates).",
+      "what_you_can_do_with_it": "Use as a cross-check and for plain-language framing; prefer PHIEA releases for authoritative dates.",
+      "best_for": "Advocates, consumers"
+    },
+    "tags": [
+      "pennie",
+      "open-enrollment",
+      "secondary-confirmation"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

@@ -1,0 +1,493 @@
+{
+  "count": 61,
+  "sources": [
+    {
+      "id": "PS-001",
+      "title": "Changes coming to Medicaid in Pennsylvania",
+      "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-changes",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). Changes coming to Medicaid in Pennsylvania. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-changes.",
+      "pdf": "data-pond/pdf/sources/PS-001.pdf",
+      "snap": "data-pond/snaps/PS-001.json"
+    },
+    {
+      "id": "PS-002",
+      "title": "Medicaid toolkit: Work requirements and six-month renewals",
+      "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-toolkit",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). Medicaid toolkit: Work requirements and six-month renewals. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-toolkit.",
+      "pdf": "data-pond/pdf/sources/PS-002.pdf",
+      "snap": "data-pond/snaps/PS-002.json"
+    },
+    {
+      "id": "PS-003",
+      "title": "Shapiro administration opts in to six-month hold harmless period to help Medicaid recipients maintain health care coverage as new federal work requirements take effect",
+      "url": "https://www.pa.gov/agencies/dhs/newsroom/shapiro-admin-opt-in-to-six-month-hold-harmless-to-help-medicaid",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). Shapiro administration opts in to six-month hold harmless period to help Medicaid recipients maintain health care coverage as new federal work requirements take effect. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/newsroom/shapiro-admin-opt-in-to-six-month-hold-harmless-to-help-medicaid.",
+      "pdf": "data-pond/pdf/sources/PS-003.pdf",
+      "snap": "data-pond/snaps/PS-003.json"
+    },
+    {
+      "id": "PS-004",
+      "title": "Be ready, stay covered: Shapiro administration helps Medicaid recipients maintain coverage",
+      "url": "https://www.pa.gov/agencies/dhs/newsroom/be-ready--stay-covered--shapiro-admin-medicaid-recipients-mainta",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). Be ready, stay covered: Shapiro administration helps Medicaid recipients maintain coverage. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/newsroom/be-ready--stay-covered--shapiro-admin-medicaid-recipients-mainta.",
+      "pdf": "data-pond/pdf/sources/PS-004.pdf",
+      "snap": "data-pond/snaps/PS-004.json"
+    },
+    {
+      "id": "PS-005",
+      "title": "Helping Pennsylvanians prepare for major federal changes coming to Medicaid, ensuring eligible residents continue to be covered",
+      "url": "https://www.pa.gov/agencies/dhs/newsroom/helping-pennsylvanians-prepare-for-major-federal-changes-to-medi",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). Helping Pennsylvanians prepare for major federal changes coming to Medicaid, ensuring eligible residents continue to be covered. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/newsroom/helping-pennsylvanians-prepare-for-major-federal-changes-to-medi.",
+      "pdf": "data-pond/pdf/sources/PS-005.pdf",
+      "snap": "data-pond/snaps/PS-005.json"
+    },
+    {
+      "id": "PS-006",
+      "title": "FAQ: Medicaid changes",
+      "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/faq-medicaid-changes",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). FAQ: Medicaid changes. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/medicaid/faq-medicaid-changes.",
+      "pdf": "data-pond/pdf/sources/PS-006.pdf",
+      "snap": "data-pond/snaps/PS-006.json"
+    },
+    {
+      "id": "PS-007",
+      "title": "Federal cuts: Federal changes to benefits programs",
+      "url": "https://www.pa.gov/agencies/dhs/resources/federal-cuts",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). Federal cuts: Federal changes to benefits programs. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/federal-cuts.",
+      "pdf": "data-pond/pdf/sources/PS-007.pdf",
+      "snap": "data-pond/snaps/PS-007.json"
+    },
+    {
+      "id": "PS-008",
+      "title": "Noncitizen eligibility: Changes to Medicaid and CHIP eligibility rules for noncitizens",
+      "url": "https://www.pa.gov/agencies/dhs/resources/snap/noncitizen-eligibility",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). Noncitizen eligibility: Changes to Medicaid and CHIP eligibility rules for noncitizens. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/snap/noncitizen-eligibility.",
+      "pdf": "data-pond/pdf/sources/PS-008.pdf",
+      "snap": "data-pond/snaps/PS-008.json"
+    },
+    {
+      "id": "PS-009",
+      "title": "Operations memorandum #26-09-01: Changes for noncitizen federally funded Medical Assistance eligibility under H.R. 1",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). Operations memorandum #26-09-01: Changes for noncitizen federally funded Medical Assistance eligibility under H.R. 1. Commonwealth of Pennsylvania. https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf.",
+      "pdf": "data-pond/pdf/sources/PS-009.pdf",
+      "snap": "data-pond/snaps/PS-009.json"
+    },
+    {
+      "id": "PS-010",
+      "title": "Medical assistance bulletin 99-26-08: Retroactive eligibility periods",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-omap/mab2026100101.pdf",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). Medical assistance bulletin 99-26-08: Retroactive eligibility periods. Commonwealth of Pennsylvania. https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-omap/mab2026100101.pdf.",
+      "pdf": "data-pond/pdf/sources/PS-010.pdf",
+      "snap": "data-pond/snaps/PS-010.json"
+    },
+    {
+      "id": "PS-011",
+      "title": "H.R. 1 implementation overview and update slides (MAAC, March 5, 2026)",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/about/dhs-information/documents/informationforadvocatesandstakeholders/maac/3-5-dhs-hr1-update-slides.pdf",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). H.R. 1 implementation overview and update slides (MAAC, March 5, 2026). Commonwealth of Pennsylvania. https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/about/dhs-information/documents/informationforadvocatesandstakeholders/maac/3-5-dhs-hr1-update-slides.pdf.",
+      "pdf": "data-pond/pdf/sources/PS-011.pdf",
+      "snap": "data-pond/snaps/PS-011.json"
+    },
+    {
+      "id": "PS-012",
+      "title": "HealthChoices: Medicaid income requirements and managed care information",
+      "url": "https://www.healthchoices.pa.gov",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). HealthChoices: Medicaid income requirements and managed care information. Commonwealth of Pennsylvania. https://www.healthchoices.pa.gov.",
+      "pdf": "data-pond/pdf/sources/PS-012.pdf",
+      "snap": "data-pond/snaps/PS-012.json"
+    },
+    {
+      "id": "PS-013",
+      "title": "Medicaid expansion report updates",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/Medicaid%20Expansion%20Report%20Updates.pdf",
+      "apa_7th": "Pennsylvania Department of Human Services (n.d.). Medicaid expansion report updates. Commonwealth of Pennsylvania. https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/Medicaid%20Expansion%20Report%20Updates.pdf, retrieved December 25, 2026.",
+      "pdf": "data-pond/pdf/sources/PS-013.pdf",
+      "snap": "data-pond/snaps/PS-013.json"
+    },
+    {
+      "id": "PS-014",
+      "title": "Medicaid and CHIP recipient communications",
+      "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-recipient-communications",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). Medicaid and CHIP recipient communications. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-recipient-communications.",
+      "pdf": "data-pond/pdf/sources/PS-014.pdf",
+      "snap": "data-pond/snaps/PS-014.json"
+    },
+    {
+      "id": "PS-015",
+      "title": "Hearings and appeals",
+      "url": "https://pa.gov/agencies/dhs/resources/hearings-and-appeals",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). Hearings and appeals. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/hearings-and-appeals.",
+      "pdf": "data-pond/pdf/sources/PS-015.pdf",
+      "snap": "data-pond/snaps/PS-015.json"
+    },
+    {
+      "id": "PS-016",
+      "title": "Medicaid and CHIP renewal glossary",
+      "url": "https://pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-glossary",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). Medicaid and CHIP renewal glossary. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/medicaid/medicaid-chip-renewals/medicaid-chip-glossary.",
+      "pdf": "data-pond/pdf/sources/PS-016.pdf",
+      "snap": "data-pond/snaps/PS-016.json"
+    },
+    {
+      "id": "PS-017",
+      "title": "CHIP eligibility and benefits",
+      "url": "https://www.pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). CHIP eligibility and benefits. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits.",
+      "pdf": "data-pond/pdf/sources/PS-017.pdf",
+      "snap": "data-pond/snaps/PS-017.json"
+    },
+    {
+      "id": "PS-018",
+      "title": "Apply for children's health care",
+      "url": "https://pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits/apply-for-childrens-health-care",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). Apply for children's health care. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits/apply-for-childrens-health-care.",
+      "pdf": "data-pond/pdf/sources/PS-018.pdf",
+      "snap": "data-pond/snaps/PS-018.json"
+    },
+    {
+      "id": "PS-019",
+      "title": "Renew CHIP coverage",
+      "url": "https://pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits/renew-chip",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). Renew CHIP coverage. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits/renew-chip.",
+      "pdf": "data-pond/pdf/sources/PS-019.pdf",
+      "snap": "data-pond/snaps/PS-019.json"
+    },
+    {
+      "id": "PS-020",
+      "title": "CHIP eligibility and enrollment",
+      "url": "https://medicaid.gov/chip/chip-eligibility-enrollment",
+      "apa_7th": "Centers for Medicare & Medicaid Services (2026). CHIP eligibility and enrollment. Medicaid.gov. https://medicaid.gov/chip/chip-eligibility-enrollment.",
+      "pdf": "data-pond/pdf/sources/PS-020.pdf",
+      "snap": "data-pond/snaps/PS-020.json"
+    },
+    {
+      "id": "PS-021",
+      "title": "What's new: Changes for Pennie enrollees",
+      "url": "https://pennie.com/whatsnew",
+      "apa_7th": "Pennie (2026). What's new: Changes for Pennie enrollees. Pennie (Pennsylvania Health Insurance Exchange). https://pennie.com/whatsnew.",
+      "pdf": "data-pond/pdf/sources/PS-021.pdf",
+      "snap": "data-pond/snaps/PS-021.json"
+    },
+    {
+      "id": "PS-022",
+      "title": "Pennie's 2027 open enrollment period deadline is approaching: December 15th is the final day to enroll in a high-quality health plan starting New Year's Day",
+      "url": "https://agency.pennie.com/pennies-2027-open-enrollment-period-deadline-is-approaching-december-15th-is-the-final-day-to-enroll-in-a-high-quality-health-plan-starting-new-years-day",
+      "apa_7th": "Pennsylvania Health Insurance Exchange Authority (2026). Pennie's 2027 open enrollment period deadline is approaching: December 15th is the final day to enroll in a high-quality health plan starting New Year's Day. PHIEA. https://agency.pennie.com/pennies-2027-open-enrollment-period-deadline-is-approaching-december-15th-is-the-final-day-to-enroll-in-a-high-quality-health-plan-starting-new-years-day.",
+      "pdf": "data-pond/pdf/sources/PS-022.pdf",
+      "snap": "data-pond/snaps/PS-022.json"
+    },
+    {
+      "id": "PS-023",
+      "title": "Pennie's open enrollment deadline has been extended for 2027 coverage until December 22",
+      "url": "https://agency.pennie.com/pennies-open-enrollment-deadline-has-been-extended-for-2027-coverage-until-december-22",
+      "apa_7th": "Pennsylvania Health Insurance Exchange Authority (2026). Pennie's open enrollment deadline has been extended for 2027 coverage until December 22. PHIEA. https://agency.pennie.com/pennies-open-enrollment-deadline-has-been-extended-for-2027-coverage-until-december-22.",
+      "pdf": "data-pond/pdf/sources/PS-023.pdf",
+      "snap": "data-pond/snaps/PS-023.json"
+    },
+    {
+      "id": "PS-024",
+      "title": "April 2026 Pennie Advisory Council meeting final deck",
+      "url": "https://agency.pennie.com/wp-content/uploads/2026/04/April-2026-Pennie-Advisory-Council-Meeting-Final-Deck.pdf",
+      "apa_7th": "Pennsylvania Health Insurance Exchange Authority (2026). April 2026 Pennie Advisory Council meeting final deck. PHIEA. https://agency.pennie.com/wp-content/uploads/2026/04/April-2026-Pennie-Advisory-Council-Meeting-Final-Deck.pdf.",
+      "pdf": "data-pond/pdf/sources/PS-024.pdf",
+      "snap": "data-pond/snaps/PS-024.json"
+    },
+    {
+      "id": "PS-025",
+      "title": "August 2025 Pennie Board of Directors meeting deck",
+      "url": "https://agency.pennie.com/wp-content/uploads/2025/08/August-2025-Pennie-Board-of-Directors-Meeting-Deck.pdf",
+      "apa_7th": "Pennsylvania Health Insurance Exchange Authority (2025). August 2025 Pennie Board of Directors meeting deck. PHIEA. https://agency.pennie.com/wp-content/uploads/2025/08/August-2025-Pennie-Board-of-Directors-Meeting-Deck.pdf.",
+      "pdf": "data-pond/pdf/sources/PS-025.pdf",
+      "snap": "data-pond/snaps/PS-025.json"
+    },
+    {
+      "id": "PS-026",
+      "title": "Pennie open enrollment: What's changing for 2027 coverage",
+      "url": "https://www.phlp.org/en/news/pennie-open-enrollment-what-s-changing-for-2027-coverage",
+      "apa_7th": "Pennsylvania Health Law Project (2026). Pennie open enrollment: What's changing for 2027 coverage. Pennsylvania Health Law Project. https://www.phlp.org/en/news/pennie-open-enrollment-what-s-changing-for-2027-coverage.",
+      "pdf": "data-pond/pdf/sources/PS-026.pdf",
+      "snap": "data-pond/snaps/PS-026.json"
+    },
+    {
+      "id": "PS-027",
+      "title": "Repayment caps eliminated for excess advance payments of the Premium Tax Credit",
+      "url": "https://irs.gov/tax-professionals/eitc-central/repayment-caps-eliminated-for-excess-advance-payments-of-the-premium-tax-credit",
+      "apa_7th": "Internal Revenue Service (2026). Repayment caps eliminated for excess advance payments of the Premium Tax Credit. IRS. https://irs.gov/tax-professionals/eitc-central/repayment-caps-eliminated-for-excess-advance-payments-of-the-premium-tax-credit.",
+      "pdf": "data-pond/pdf/sources/PS-027.pdf",
+      "snap": "data-pond/snaps/PS-027.json"
+    },
+    {
+      "id": "PS-028",
+      "title": "Summary of Benefits & Coverage & Uniform Glossary",
+      "url": "https://cms.gov/marketplace/health-plans-issuers/summary-benefits-coverage",
+      "apa_7th": "Centers for Medicare & Medicaid Services (2026). Summary of Benefits & Coverage & Uniform Glossary. CMS. https://cms.gov/marketplace/health-plans-issuers/summary-benefits-coverage.",
+      "pdf": "data-pond/pdf/sources/PS-028.pdf",
+      "snap": "data-pond/snaps/PS-028.json"
+    },
+    {
+      "id": "PS-029",
+      "title": "Summary of Benefits and Coverage",
+      "url": "https://healthcare.gov/health-care-law-protections/summary-of-benefits-and-coverage",
+      "apa_7th": "HealthCare.gov (2026). Summary of Benefits and Coverage. Centers for Medicare & Medicaid Services. https://healthcare.gov/health-care-law-protections/summary-of-benefits-and-coverage.",
+      "pdf": "data-pond/pdf/sources/PS-029.pdf",
+      "snap": "data-pond/snaps/PS-029.json"
+    },
+    {
+      "id": "PS-030",
+      "title": "Public Law 119-21 (H.R. 1), enacted July 4, 2025",
+      "url": "https://www.govinfo.gov/link/plaw/119/public/21",
+      "apa_7th": "United States Congress (2025). Public Law 119-21 (H.R. 1), enacted July 4, 2025. GovInfo. https://www.govinfo.gov/link/plaw/119/public/21.",
+      "pdf": "data-pond/pdf/sources/PS-030.pdf",
+      "snap": "data-pond/snaps/PS-030.json"
+    },
+    {
+      "id": "PS-031",
+      "title": "Community engagement requirement for certain individuals (CMS-2454-IFC) overview slide deck",
+      "url": "https://medicaid.gov/medicaid/downloads/ce-requirement-ifc-deck.pdf",
+      "apa_7th": "Centers for Medicare & Medicaid Services (2025). Community engagement requirement for certain individuals (CMS-2454-IFC) overview slide deck. Medicaid.gov. https://medicaid.gov/medicaid/downloads/ce-requirement-ifc-deck.pdf.",
+      "pdf": "data-pond/pdf/sources/PS-031.pdf",
+      "snap": "data-pond/snaps/PS-031.json"
+    },
+    {
+      "id": "PS-032",
+      "title": "Working Families Tax Cut legislation: Summary of Medicaid and CHIP provisions",
+      "url": "https://medicaid.gov/federal-policy-guidance/downloads/cib111826.pdf",
+      "apa_7th": "Centers for Medicare & Medicaid Services (2026). Working Families Tax Cut legislation: Summary of Medicaid and CHIP provisions. Medicaid.gov. https://medicaid.gov/federal-policy-guidance/downloads/cib111826.pdf.",
+      "pdf": "data-pond/pdf/sources/PS-032.pdf",
+      "snap": "data-pond/snaps/PS-032.json"
+    },
+    {
+      "id": "PS-033",
+      "title": "45 CFR § 147.102: Fair health insurance premiums",
+      "url": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102",
+      "apa_7th": "Electronic Code of Federal Regulations (2026). 45 CFR § 147.102: Fair health insurance premiums. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102.",
+      "pdf": "data-pond/pdf/sources/PS-033.pdf",
+      "snap": "data-pond/snaps/PS-033.json"
+    },
+    {
+      "id": "PS-034",
+      "title": "45 CFR § 147.136: Internal claims and appeals and external review processes",
+      "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/subpart-A/section-147.136",
+      "apa_7th": "Electronic Code of Federal Regulations (2026). 45 CFR § 147.136: Internal claims and appeals and external review processes. eCFR (GovInfo / National Archives). https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/subpart-A/section-147.136.",
+      "pdf": "data-pond/pdf/sources/PS-034.pdf",
+      "snap": "data-pond/snaps/PS-034.json"
+    },
+    {
+      "id": "PS-035",
+      "title": "45 CFR § 149.140: Methodology for calculating qualifying payment amount",
+      "url": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149/subpart-B/section-149.140",
+      "apa_7th": "Electronic Code of Federal Regulations (2026). 45 CFR § 149.140: Methodology for calculating qualifying payment amount. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149/subpart-B/section-149.140.",
+      "pdf": "data-pond/pdf/sources/PS-035.pdf",
+      "snap": "data-pond/snaps/PS-035.json"
+    },
+    {
+      "id": "PS-036",
+      "title": "45 CFR Part 149: No Surprises Act consumer protections",
+      "url": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149",
+      "apa_7th": "Electronic Code of Federal Regulations (2026). 45 CFR Part 149: No Surprises Act consumer protections. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149.",
+      "pdf": "data-pond/pdf/sources/PS-036.pdf",
+      "snap": "data-pond/snaps/PS-036.json"
+    },
+    {
+      "id": "PS-037",
+      "title": "No Surprises Act: How to get help and file a complaint",
+      "url": "https://cms.gov/files/document/nsa-helpdesk.pdf",
+      "apa_7th": "Centers for Medicare & Medicaid Services (2026). No Surprises Act: How to get help and file a complaint. CMS. https://cms.gov/files/document/nsa-helpdesk.pdf.",
+      "pdf": "data-pond/pdf/sources/PS-037.pdf",
+      "snap": "data-pond/snaps/PS-037.json"
+    },
+    {
+      "id": "PS-038",
+      "title": "The No Surprises Act at a glance: Protecting consumers against unexpected medical bills",
+      "url": "https://cms.gov/files/document/nsa-at-a-glance.pdf",
+      "apa_7th": "Centers for Medicare & Medicaid Services (2026). The No Surprises Act at a glance: Protecting consumers against unexpected medical bills. CMS. https://cms.gov/files/document/nsa-at-a-glance.pdf.",
+      "pdf": "data-pond/pdf/sources/PS-038.pdf",
+      "snap": "data-pond/snaps/PS-038.json"
+    },
+    {
+      "id": "PS-039",
+      "title": "29 U.S.C. § 1132: Civil enforcement (ERISA)",
+      "url": "https://uscode.house.gov/view.xhtml?req=(title:29+section:1132+edition:prelim)",
+      "apa_7th": "Office of the Law Revision Counsel, U.S. House of Representatives (2026). 29 U.S.C. § 1132: Civil enforcement (ERISA). United States Code. https://uscode.house.gov/view.xhtml?req=(title:29+section:1132+edition:prelim).",
+      "pdf": "data-pond/pdf/sources/PS-039.pdf",
+      "snap": "data-pond/snaps/PS-039.json"
+    },
+    {
+      "id": "PS-040",
+      "title": "Requirements for 501(c)(3) hospitals under the Affordable Care Act: Section 501(r)",
+      "url": "https://irs.gov/charities-non-profits/charitable-organizations/requirements-for-501c3-hospitals-under-the-affordable-care-act-section-501r",
+      "apa_7th": "Internal Revenue Service (2026). Requirements for 501(c)(3) hospitals under the Affordable Care Act: Section 501(r). IRS. https://irs.gov/charities-non-profits/charitable-organizations/requirements-for-501c3-hospitals-under-the-affordable-care-act-section-501r.",
+      "pdf": "data-pond/pdf/sources/PS-040.pdf",
+      "snap": "data-pond/snaps/PS-040.json"
+    },
+    {
+      "id": "PS-041",
+      "title": "Medicare & You 2027",
+      "url": "https://medicare.gov/pubs/pdf/10050-medicare-and-you.pdf",
+      "apa_7th": "Centers for Medicare & Medicaid Services (2026). Medicare & You 2027. CMS. https://medicare.gov/pubs/pdf/10050-medicare-and-you.pdf.",
+      "pdf": "data-pond/pdf/sources/PS-041.pdf",
+      "snap": "data-pond/snaps/PS-041.json"
+    },
+    {
+      "id": "PS-042",
+      "title": "Act 146 of 2022: Independent external review process (40 P.S. § 991.2164e)",
+      "url": "https://www.palegis.us/statutes/consolidated/view-statute?SESSYR=2022&SESSIND=0&ACTNUM=0146.&SMTHLWIND=&CHPT=000.&SCTN=007.&SUBSCTN=000",
+      "apa_7th": "Pennsylvania General Assembly (2022). Act 146 of 2022: Independent external review process (40 P.S. § 991.2164e). Pennsylvania General Assembly. https://www.palegis.us/statutes/consolidated/view-statute?SESSYR=2022&SESSIND=0&ACTNUM=0146.&SMTHLWIND=&CHPT=000.&SCTN=007.&SUBSCTN=000.",
+      "pdf": "data-pond/pdf/sources/PS-042.pdf",
+      "snap": "data-pond/snaps/PS-042.json"
+    },
+    {
+      "id": "PS-043",
+      "title": "Pennsylvania Consolidated Statutes, Title 40 (Insurance), 40 P.S. § 991 et seq.",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/40/40.HTM",
+      "apa_7th": "Pennsylvania General Assembly (2026). Pennsylvania Consolidated Statutes, Title 40 (Insurance), 40 P.S. § 991 et seq.. Pennsylvania General Assembly. https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/40/40.HTM.",
+      "pdf": "data-pond/pdf/sources/PS-043.pdf",
+      "snap": "data-pond/snaps/PS-043.json"
+    },
+    {
+      "id": "PS-044",
+      "title": "Disclosure requirements for health insurance policies",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/insurance/documents/Filing-Reporting-Requirements/product-rate-filings/submission-checklists/accident-health/disclosure-requirements-for-health-insurance.pdf",
+      "apa_7th": "Pennsylvania Insurance Department (2026). Disclosure requirements for health insurance policies. Commonwealth of Pennsylvania. https://www.pa.gov/content/dam/copapwp-pagov/en/insurance/documents/Filing-Reporting-Requirements/product-rate-filings/submission-checklists/accident-health/disclosure-requirements-for-health-insurance.pdf.",
+      "pdf": "data-pond/pdf/sources/PS-044.pdf",
+      "snap": "data-pond/snaps/PS-044.json"
+    },
+    {
+      "id": "PS-045",
+      "title": "Joining a health or drug plan",
+      "url": "https://medicare.gov/joining-a-health-or-drug-plan",
+      "apa_7th": "Centers for Medicare & Medicaid Services (2026). Joining a health or drug plan. Medicare.gov. https://medicare.gov/joining-a-health-or-drug-plan.",
+      "pdf": "data-pond/pdf/sources/PS-045.pdf",
+      "snap": "data-pond/snaps/PS-045.json"
+    },
+    {
+      "id": "PS-046",
+      "title": "FIPS Publication 180-4: Secure Hash Standard (SHS)",
+      "url": "https://csrc.nist.gov/files/pubs/fips/180-4/final/docs/fips180-4.pdf",
+      "apa_7th": "National Institute of Standards and Technology (2015). FIPS Publication 180-4: Secure Hash Standard (SHS). NIST. https://csrc.nist.gov/files/pubs/fips/180-4/final/docs/fips180-4.pdf.",
+      "pdf": "data-pond/pdf/sources/PS-046.pdf",
+      "snap": "data-pond/snaps/PS-046.json"
+    },
+    {
+      "id": "PS-047",
+      "title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication",
+      "url": "https://datatracker.ietf.org/doc/html/rfc2104.txt",
+      "apa_7th": "Internet Engineering Task Force (1997). RFC 2104: HMAC: Keyed-Hashing for Message Authentication. IETF. https://datatracker.ietf.org/doc/html/rfc2104.txt.",
+      "pdf": "data-pond/pdf/sources/PS-047.pdf",
+      "snap": "data-pond/snaps/PS-047.json"
+    },
+    {
+      "id": "PS-048",
+      "title": "ss(8): another utility to investigate sockets",
+      "url": "https://man7.org/linux/man-pages/man8/ss.8.html",
+      "apa_7th": "Linux man-pages project (2026). ss(8): another utility to investigate sockets. man7.org. https://man7.org/linux/man-pages/man8/ss.8.html.",
+      "pdf": "data-pond/pdf/sources/PS-048.pdf",
+      "snap": "data-pond/snaps/PS-048.json"
+    },
+    {
+      "id": "PS-049",
+      "title": "sock_diag(7): socket monitoring interface",
+      "url": "https://man7.org/linux/man-pages/man7/sock_diag.7.html",
+      "apa_7th": "Linux man-pages project (2026). sock_diag(7): socket monitoring interface. man7.org. https://man7.org/linux/man-pages/man7/sock_diag.7.html.",
+      "pdf": "data-pond/pdf/sources/PS-049.pdf",
+      "snap": "data-pond/snaps/PS-049.json"
+    },
+    {
+      "id": "PS-050",
+      "title": "The proc/net/tcp and proc/net/tcp6 variables",
+      "url": "https://docs.kernel.org/networking/proc_net_tcp.html",
+      "apa_7th": "The Linux Kernel Organization (2026). The proc/net/tcp and proc/net/tcp6 variables. kernel.org. https://docs.kernel.org/networking/proc_net_tcp.html.",
+      "pdf": "data-pond/pdf/sources/PS-050.pdf",
+      "snap": "data-pond/snaps/PS-050.json"
+    },
+    {
+      "id": "PS-051",
+      "title": "ipv6(7): Linux IPv6 protocol implementation",
+      "url": "https://man7.org/linux/man-pages/man7/ipv6.7.html",
+      "apa_7th": "Linux man-pages project (2026). ipv6(7): Linux IPv6 protocol implementation. man7.org. https://man7.org/linux/man-pages/man7/ipv6.7.html.",
+      "pdf": "data-pond/pdf/sources/PS-051.pdf",
+      "snap": "data-pond/snaps/PS-051.json"
+    },
+    {
+      "id": "PS-052",
+      "title": "systemd.socket(5): socket unit configuration",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html",
+      "apa_7th": "freedesktop.org (2026). systemd.socket(5): socket unit configuration. freedesktop.org. https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html.",
+      "pdf": "data-pond/pdf/sources/PS-052.pdf",
+      "snap": "data-pond/snaps/PS-052.json"
+    },
+    {
+      "id": "PS-053",
+      "title": "Virtual Routing and Forwarding (VRF)",
+      "url": "https://docs.kernel.org/networking/vrf.html",
+      "apa_7th": "The Linux Kernel Organization (2026). Virtual Routing and Forwarding (VRF). kernel.org. https://docs.kernel.org/networking/vrf.html.",
+      "pdf": "data-pond/pdf/sources/PS-053.pdf",
+      "snap": "data-pond/snaps/PS-053.json"
+    },
+    {
+      "id": "PS-054",
+      "title": "COMPASS: Apply for and manage human services benefits online",
+      "url": "https://www.compass.dhs.pa.gov/home/#/",
+      "apa_7th": "Pennsylvania Department of Human Services (2026). COMPASS: Apply for and manage human services benefits online. Commonwealth of Pennsylvania. https://www.compass.dhs.pa.gov/home/#/.",
+      "pdf": "data-pond/pdf/sources/PS-054.pdf",
+      "snap": "data-pond/snaps/PS-054.json"
+    },
+    {
+      "id": "PS-055",
+      "title": "Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings (§ 275.3)",
+      "url": "https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html",
+      "apa_7th": "Pennsylvania Code and Bulletin (2026). Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings (§ 275.3). Commonwealth of Pennsylvania. https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html.",
+      "pdf": "data-pond/pdf/sources/PS-055.pdf",
+      "snap": "data-pond/snaps/PS-055.json"
+    },
+    {
+      "id": "PS-056",
+      "title": "42 CFR § 405.942: Time frame for filing a request for a redetermination",
+      "url": "https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/subject-group-ECFRb9598276d36c135/section-405.942",
+      "apa_7th": "Electronic Code of Federal Regulations (2026). 42 CFR § 405.942: Time frame for filing a request for a redetermination. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/subject-group-ECFRb9598276d36c135/section-405.942.",
+      "pdf": "data-pond/pdf/sources/PS-056.pdf",
+      "snap": "data-pond/snaps/PS-056.json"
+    },
+    {
+      "id": "PS-057",
+      "title": "42 CFR § 405.962: Timeframe for filing a request for a reconsideration",
+      "url": "https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962",
+      "apa_7th": "Electronic Code of Federal Regulations (2026). 42 CFR § 405.962: Timeframe for filing a request for a reconsideration. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962.",
+      "pdf": "data-pond/pdf/sources/PS-057.pdf",
+      "snap": "data-pond/snaps/PS-057.json"
+    },
+    {
+      "id": "PS-058",
+      "title": "42 CFR § 435.916: Periodic renewal of Medicaid eligibility",
+      "url": "https://ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFR0717d3fdf4a090c/section-435.916",
+      "apa_7th": "Electronic Code of Federal Regulations (2026). 42 CFR § 435.916: Periodic renewal of Medicaid eligibility. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-J/subject-group-ECFR0717d3fdf4a090c/section-435.916.",
+      "pdf": "data-pond/pdf/sources/PS-058.pdf",
+      "snap": "data-pond/snaps/PS-058.json"
+    },
+    {
+      "id": "PS-059",
+      "title": "45 CFR § 155.520: Appeal requests (Exchange eligibility appeals)",
+      "url": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520",
+      "apa_7th": "Electronic Code of Federal Regulations (2026). 45 CFR § 155.520: Appeal requests (Exchange eligibility appeals). eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520.",
+      "pdf": "data-pond/pdf/sources/PS-059.pdf",
+      "snap": "data-pond/snaps/PS-059.json"
+    },
+    {
+      "id": "PS-060",
+      "title": "Federal District Court Review (Medicare amount in controversy)",
+      "url": "https://cms.gov/medicare/appeals-and-grievances/mmcag/fed",
+      "apa_7th": "Centers for Medicare & Medicaid Services (2026). Federal District Court Review (Medicare amount in controversy). CMS. https://cms.gov/medicare/appeals-and-grievances/mmcag/fed.",
+      "pdf": "data-pond/pdf/sources/PS-060.pdf",
+      "snap": "data-pond/snaps/PS-060.json"
+    },
+    {
+      "id": "PS-061",
+      "title": "Third Level of Appeal: Decision by OMHA Administrative Law Judge",
+      "url": "https://cms.gov/Medicare/Appeals-and-Grievances/OrgMedFFSAppeals/OMHA-ALJ-Hearing",
+      "apa_7th": "Centers for Medicare & Medicaid Services (2026). Third Level of Appeal: Decision by OMHA Administrative Law Judge. CMS. https://cms.gov/Medicare/Appeals-and-Grievances/OrgMedFFSAppeals/OMHA-ALJ-Hearing.",
+      "pdf": "data-pond/pdf/sources/PS-061.pdf",
+      "snap": "data-pond/snaps/PS-061.json"
+    }
+  ]
+}

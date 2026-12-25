@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.quicktile.commands",
+  "name": "QuickTile Commands",
+  "version": "1.0.0",
+  "description": "Copyable adb/Shizuku settings commands for the secure settings QuickTile toggles — Private DNS, USB debugging, Wi-Fi scanning, animations and more, with favorites and a custom builder",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#00695C"
+}

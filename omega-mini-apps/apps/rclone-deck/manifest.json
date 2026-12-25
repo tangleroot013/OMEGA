@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.rclone.deck",
+  "name": "Rclone Deck",
+  "version": "1.0.0",
+  "description": "Rclone command builder based on the official docs: subcommand + source/destination path builder with common options, remote-path parser, connection-string builder, saved remotes, command history and syntax reference — builds real rclone commands offline",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#2F3542"
+}

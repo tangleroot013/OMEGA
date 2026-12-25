@@ -1,0 +1,44 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-049",
+  "category": "06-medicare-and-standards",
+  "title": "sock_diag(7): socket monitoring interface",
+  "author": "Linux man-pages project",
+  "year": "2026",
+  "site": "man7.org",
+  "url": "https://man7.org/linux/man-pages/man7/sock_diag.7.html",
+  "apa_7th": "Linux man-pages project (2026). sock_diag(7): socket monitoring interface. man7.org. https://man7.org/linux/man-pages/man7/sock_diag.7.html.",
+  "laymans_terms": {
+    "what_it_is": "Manual page describing the kernel Netlink sock_diag subsystem.",
+    "what_it_can_tell_you": "Why ss can read kernel socket state directly without parsing /proc text files.",
+    "what_you_can_do_with_it": "Cite when explaining Netlink-based inventory versus /proc-based fallback.",
+    "best_for": "System administrators, kernel engineers"
+  },
+  "source_record": {
+    "id": "PS-049",
+    "category": "06-medicare-and-standards",
+    "approved_primary_source": true,
+    "author": "Linux man-pages project",
+    "year": "2026",
+    "title": "sock_diag(7): socket monitoring interface",
+    "site": "man7.org",
+    "url": "https://man7.org/linux/man-pages/man7/sock_diag.7.html",
+    "apa_7th": "Linux man-pages project (2026). sock_diag(7): socket monitoring interface. man7.org. https://man7.org/linux/man-pages/man7/sock_diag.7.html.",
+    "laymans_terms": {
+      "what_it_is": "Manual page describing the kernel Netlink sock_diag subsystem.",
+      "what_it_can_tell_you": "Why ss can read kernel socket state directly without parsing /proc text files.",
+      "what_you_can_do_with_it": "Cite when explaining Netlink-based inventory versus /proc-based fallback.",
+      "best_for": "System administrators, kernel engineers"
+    },
+    "tags": [
+      "sock-diag",
+      "netlink",
+      "forensics"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

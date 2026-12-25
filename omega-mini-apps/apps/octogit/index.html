@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>OctoGit</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">OctoGit</h1>
+      <div class="ag-appbar-actions">
+        <a class="ag-btn ag-btn-icon" href="https://github.com/akosdevhu" aria-label="Akosdevhu on GitHub in the browser" title="akosdevhu on GitHub">↗</a>
+      </div>
+    </header>
+    <main class="ag-content">
+
+      <section id="tab-explore" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">A better way to experience GitHub on mobile</div>
+          <p class="ag-body-s">Repository management, code editing and essential dev tools — designed for the phone,
+            not shrunk from a desktop browser.</p>
+          <div class="ag-chips">
+            <span class="ag-chip is-selected" aria-pressed="true">Functionality</span>
+            <span class="ag-chip is-selected" aria-pressed="true">Simplicity</span>
+            <span class="ag-chip is-selected" aria-pressed="true">Integration</span>
+          </div>
+          <p class="ag-caption ag-muted" id="modeLine">Offline workspace. Enable Live GitHub mode in Settings for real GitHub data.</p>
+        </div>
+
+        <h2 class="ag-section">Live search <span class="ag-caption">(optional)</span></h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row search-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="liveSearchInput" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Search repositories on GitHub</span>
+            </label>
+            <button class="ag-btn" id="liveSearchBtn" type="button">Search</button>
+          </div>
+          <p class="form-msg" id="liveSearchMsg" role="status" aria-live="polite"></p>
+          <div id="liveResults" class="ag-stack"></div>
+        </div>
+
+        <h2 class="ag-section">Explore the workspace</h2>
+        <div id="exploreList" class="ag-stack"></div>
+        <p class="ag-caption ag-muted">Seeded snapshot (15 Dec 2026) plus any repos you fetch in Live mode — cached on-device.
+          Tap ★ to pin a repository to the top of Repos.</p>
+      </section>
+
+      <section id="tab-repos" class="tab-panel" hidden>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title">Open a GitHub repo live</div>
+          <div class="ag-row search-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="slugInput" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">owner/repo (or a github.com URL)</span>
+            </label>
+            <button class="ag-btn" id="openSlugBtn" type="button">Fetch</button>
+          </div>
+          <p class="form-msg" id="slugMsg" role="status" aria-live="polite"></p>
+        </div>
+        <div id="repoList" class="ag-stack"></div>
+
+        <div id="detailWrap" class="ag-card ag-card-outlined detail-card" hidden>
+          <div class="ag-row detail-head">
+            <div class="grow">
+              <div class="ag-title" id="detailTitle"></div>
+              <div class="ag-caption ag-muted" id="detailMeta"></div>
+            </div>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="refreshLiveBtn" type="button">↻ Live</button>
+          </div>
+          <div class="ag-segmented detail-seg" role="group" aria-label="Repository sections">
+            <button type="button" class="is-selected" data-dtab="files" aria-pressed="true">Files</button>
+            <button type="button" data-dtab="readme" aria-pressed="false">README</button>
+            <button type="button" data-dtab="releases" aria-pressed="false">Releases</button>
+          </div>
+          <div id="detailFiles"></div>
+          <pre class="readme-pre ag-selectable" id="detailReadme" hidden></pre>
+          <div id="detailReleases" hidden></div>
+        </div>
+      </section>
+
+      <section id="tab-editor" class="tab-panel" hidden>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Repository</span>
+              <select class="ag-input sel" id="edRepo"></select>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">File</span>
+              <select class="ag-input sel" id="edFile"></select>
+            </label>
+          </div>
+          <div class="ag-row path-row">
+            <code class="ag-mono" id="edPathLabel">README.md</code>
+            <span class="ag-badge ag-badge-neutral" id="edDirty" hidden>unsaved draft</span>
+          </div>
+          <textarea class="ag-textarea editor-area" id="edText" spellcheck="false" aria-label="File editor"></textarea>
+          <p class="form-msg ok" id="draftMsg" role="status" aria-live="polite"></p>
+          <div class="ag-row actions-row">
+            <button class="ag-btn" id="saveDraftBtn" type="button">Save draft</button>
+            <button class="ag-btn ag-btn-tonal" id="copyDraftBtn" type="button">Copy draft</button>
+            <button class="ag-btn ag-btn-tonal" id="revertDraftBtn" type="button">Revert</button>
+          </div>
+          <label class="ag-btn ag-btn-tonal ag-btn-block import-row">
+            Import a text file into the editor
+            <input type="file" id="importFile" accept=".md,.txt,.json,.js,.ts,.rs,.py,.kt,.kts,.toml,.yml,.yaml,.html,.css,.java,.go,.rb,.php,.cs,.swift,.ps1,text/*" hidden>
+          </label>
+          <p class="ag-caption ag-muted">Drafts save on this phone only (AntiGem.storage). Copy a draft out to commit it in GitHub / your editor of choice — this app never writes to GitHub.</p>
+        </div>
+        <h2 class="ag-section">Saved drafts</h2>
+        <div id="draftList" class="ag-stack"></div>
+        <div class="ag-empty" id="draftEmpty">
+          <div class="ag-empty-icon">✎</div>
+          <div class="ag-empty-title">No drafts yet</div>
+          <p class="ag-muted">Edit a file and tap Save draft.</p>
+        </div>
+      </section>
+
+      <section id="tab-settings" class="tab-panel" hidden>
+        <h2 class="ag-section">Live GitHub mode (optional, off by default)</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="switch-row">
+            <input type="checkbox" class="ag-switch" id="liveSwitch">
+            <span>Use live GitHub data (api.github.com)</span>
+          </label>
+          <p class="ag-body-s settings-note">Off: fully offline workspace (seeded repos + your drafts). On: search, repo files, README and releases are fetched live and cached on-device. The only host this app may contact is <code class="ag-mono">api.github.com</code>.</p>
+          <label class="ag-field">
+            <input class="ag-input" id="tokenInput" type="password" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">GitHub token (optional — improves rate limits)</span>
+          </label>
+          <p class="ag-caption ag-muted" id="tokenStatus">No token saved — public API mode.</p>
+          <div class="ag-row actions-row">
+            <button class="ag-btn ag-btn-tonal" id="saveTokenBtn" type="button">Save token</button>
+            <button class="ag-btn ag-btn-danger" id="clearTokenBtn" type="button">Clear token</button>
+          </div>
+          <p class="form-msg ok" id="settingsMsg" role="status" aria-live="polite"></p>
+          <p class="ag-caption ag-muted">Make a fine-grained, read-only token (Metadata + Contents read; add Issues/Pull requests read only if needed), set a short expiry, and paste it only here on your phone — never in chat. It is stored in this app private storage and sent only to api.github.com over HTTPS as a Bearer header. No token is needed for the offline workspace.</p>
+        </div>
+
+        <h2 class="ag-section">OctoGit roadmap — in this app</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>Repository browser + file tree</strong> — yes (Repos tab, nested paths listed flat).</li>
+            <li><strong>File / README editor</strong> — yes, as local drafts with import + copy-out.</li>
+            <li><strong>Releases section</strong> — yes, view per repo (live when Live mode is on).</li>
+            <li><strong>Pinning</strong> — yes, ★ on any repo card (saved locally).</li>
+            <li><strong>Explore</strong> — yes, workspace repos + optional live GitHub search.</li>
+            <li><strong>GitHub authentication</strong> — optional token field shown above (off by default); no OAuth flow — use a scoped token.</li>
+            <li><strong>Uploads</strong> — import a text file into the editor (local); committing to GitHub stays in GitHub itself.</li>
+            <li><strong>Gesture notifications, TOTP authenticator, OTA updates</strong> — roadmap items in OctoGit; not part of this offline workspace.</li>
+          </ul>
+        </div>
+
+        <h2 class="ag-section">About OctoGit</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">OctoGit is an open-source (MIT) mobile GitHub client by <strong>akosdevhu</strong> — functionality, simplicity and integration in one app. This mini app is an offline, OctoGit-style workspace inspired by it; it is not the OctoGit app itself and is not affiliated with GitHub.</p>
+          <ul class="ag-list">
+            <li><a class="ag-item" href="https://github.com/akosdevhu"><span class="ag-item-body"><span class="ag-item-title">@akosdevhu on GitHub</span><span class="ag-item-sub">OctoGit developer</span></span><span aria-hidden="true">↗</span></a></li>
+            <li><a class="ag-item" href="https://github.com/explore"><span class="ag-item-body"><span class="ag-item-title">GitHub Explore</span><span class="ag-item-sub">Trending in your browser</span></span><span aria-hidden="true">↗</span></a></li>
+          </ul>
+          <p class="ag-caption ag-muted">Ideas and bug reports for OctoGit itself belong on its GitHub issues / pull requests — discuss major changes before submitting.</p>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="explore" aria-selected="true"><span class="ag-navbar-icon">🧭</span><span class="ag-navbar-label">Explore</span></button>
+      <button class="ag-navbar-item" data-tab="repos" aria-selected="false"><span class="ag-navbar-icon">▦</span><span class="ag-navbar-label">Repos</span></button>
+      <button class="ag-navbar-item" data-tab="editor" aria-selected="false"><span class="ag-navbar-icon">✎</span><span class="ag-navbar-label">Editor</span></button>
+      <button class="ag-navbar-item" data-tab="settings" aria-selected="false"><span class="ag-navbar-icon">⚙</span><span class="ag-navbar-label">Settings</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

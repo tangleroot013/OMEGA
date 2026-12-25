@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-039",
+  "category": "04-federal-statutes-regulations",
+  "title": "29 U.S.C. § 1132: Civil enforcement (ERISA)",
+  "author": "Office of the Law Revision Counsel, U.S. House of Representatives",
+  "year": "2026",
+  "site": "United States Code",
+  "url": "https://uscode.house.gov/view.xhtml?req=(title:29+section:1132+edition:prelim)",
+  "apa_7th": "Office of the Law Revision Counsel, U.S. House of Representatives (2026). 29 U.S.C. § 1132: Civil enforcement (ERISA). United States Code. https://uscode.house.gov/view.xhtml?req=(title:29+section:1132+edition:prelim).",
+  "laymans_terms": {
+    "what_it_is": "The federal statute allowing ERISA plan participants and beneficiaries to bring civil actions.",
+    "what_it_can_tell_you": "Who can sue to enforce ERISA plan benefits and what remedies are available for self-funded plans.",
+    "what_you_can_do_with_it": "Cite when explaining why self-funded ERISA plans fall outside Pennsylvania state external-review rules.",
+    "best_for": "Legal reviewers, appeals staff, auditors"
+  },
+  "source_record": {
+    "id": "PS-039",
+    "category": "04-federal-statutes-regulations",
+    "approved_primary_source": true,
+    "author": "Office of the Law Revision Counsel, U.S. House of Representatives",
+    "year": "2026",
+    "title": "29 U.S.C. § 1132: Civil enforcement (ERISA)",
+    "site": "United States Code",
+    "url": "https://uscode.house.gov/view.xhtml?req=(title:29+section:1132+edition:prelim)",
+    "apa_7th": "Office of the Law Revision Counsel, U.S. House of Representatives (2026). 29 U.S.C. § 1132: Civil enforcement (ERISA). United States Code. https://uscode.house.gov/view.xhtml?req=(title:29+section:1132+edition:prelim).",
+    "laymans_terms": {
+      "what_it_is": "The federal statute allowing ERISA plan participants and beneficiaries to bring civil actions.",
+      "what_it_can_tell_you": "Who can sue to enforce ERISA plan benefits and what remedies are available for self-funded plans.",
+      "what_you_can_do_with_it": "Cite when explaining why self-funded ERISA plans fall outside Pennsylvania state external-review rules.",
+      "best_for": "Legal reviewers, appeals staff, auditors"
+    },
+    "tags": [
+      "erisa",
+      "29-usc-1132",
+      "self-funded",
+      "enforcement"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

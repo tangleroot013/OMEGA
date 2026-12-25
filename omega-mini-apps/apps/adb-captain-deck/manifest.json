@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.adb.captaindeck",
+  "name": "ADB Captain Deck",
+  "version": "1.0.0",
+  "description": "Wireless ADB / Shizuku command deck inspired by ADB Captain: categorized command dictionary, command builder with package/IP params, saved macros, package list and run log — builds and logs real adb commands, offline",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#283593"
+}

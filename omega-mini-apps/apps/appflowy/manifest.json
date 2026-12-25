@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.appflowy.workspace",
+  "name": "AppFlowy",
+  "version": "1.0.0",
+  "description": "Offline AppFlowy-style workspace: nested pages with editor and preview, task board database, search and export — all local",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#00BCF0"
+}

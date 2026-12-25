@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-047",
+  "category": "06-medicare-and-standards",
+  "title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication",
+  "author": "Internet Engineering Task Force",
+  "year": "1997",
+  "site": "IETF",
+  "url": "https://datatracker.ietf.org/doc/html/rfc2104.txt",
+  "apa_7th": "Internet Engineering Task Force (1997). RFC 2104: HMAC: Keyed-Hashing for Message Authentication. IETF. https://datatracker.ietf.org/doc/html/rfc2104.txt.",
+  "laymans_terms": {
+    "what_it_is": "The internet standard defining keyed-hash message authentication codes.",
+    "what_it_can_tell_you": "How HMAC combines a cryptographic hash with a secret key to produce deterministic, key-scoped pseudonyms.",
+    "what_you_can_do_with_it": "Cite as the basis for HMAC-based PII tokenization and key rotation in the audit engine.",
+    "best_for": "Security engineers, privacy reviewers"
+  },
+  "source_record": {
+    "id": "PS-047",
+    "category": "06-medicare-and-standards",
+    "approved_primary_source": true,
+    "author": "Internet Engineering Task Force",
+    "year": "1997",
+    "title": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication",
+    "site": "IETF",
+    "url": "https://datatracker.ietf.org/doc/html/rfc2104.txt",
+    "apa_7th": "Internet Engineering Task Force (1997). RFC 2104: HMAC: Keyed-Hashing for Message Authentication. IETF. https://datatracker.ietf.org/doc/html/rfc2104.txt.",
+    "laymans_terms": {
+      "what_it_is": "The internet standard defining keyed-hash message authentication codes.",
+      "what_it_can_tell_you": "How HMAC combines a cryptographic hash with a secret key to produce deterministic, key-scoped pseudonyms.",
+      "what_you_can_do_with_it": "Cite as the basis for HMAC-based PII tokenization and key rotation in the audit engine.",
+      "best_for": "Security engineers, privacy reviewers"
+    },
+    "tags": [
+      "ietf",
+      "rfc-2104",
+      "hmac",
+      "pii-tokenization"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

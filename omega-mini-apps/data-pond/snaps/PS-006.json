@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-006",
+  "category": "01-pa-medicaid-ma",
+  "title": "FAQ: Medicaid changes",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/faq-medicaid-changes",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). FAQ: Medicaid changes. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/medicaid/faq-medicaid-changes.",
+  "laymans_terms": {
+    "what_it_is": "Plain-language frequently asked questions about the 2027 Medicaid changes.",
+    "what_it_can_tell_you": "Who must renew every six months, when the switch happens, and how to keep contact information current.",
+    "what_you_can_do_with_it": "Use as the source for consumer FAQ copy and plain-language help text in an app.",
+    "best_for": "Consumers, UX writers, support staff"
+  },
+  "source_record": {
+    "id": "PS-006",
+    "category": "01-pa-medicaid-ma",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "FAQ: Medicaid changes",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/faq-medicaid-changes",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). FAQ: Medicaid changes. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/medicaid/faq-medicaid-changes.",
+    "laymans_terms": {
+      "what_it_is": "Plain-language frequently asked questions about the 2027 Medicaid changes.",
+      "what_it_can_tell_you": "Who must renew every six months, when the switch happens, and how to keep contact information current.",
+      "what_you_can_do_with_it": "Use as the source for consumer FAQ copy and plain-language help text in an app.",
+      "best_for": "Consumers, UX writers, support staff"
+    },
+    "tags": [
+      "medicaid",
+      "faq",
+      "renewals",
+      "plain-language"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

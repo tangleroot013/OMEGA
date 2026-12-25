@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-060",
+  "category": "06-medicare-and-standards",
+  "title": "Federal District Court Review (Medicare amount in controversy)",
+  "author": "Centers for Medicare & Medicaid Services",
+  "year": "2026",
+  "site": "CMS",
+  "url": "https://cms.gov/medicare/appeals-and-grievances/mmcag/fed",
+  "apa_7th": "Centers for Medicare & Medicaid Services (2026). Federal District Court Review (Medicare amount in controversy). CMS. https://cms.gov/medicare/appeals-and-grievances/mmcag/fed.",
+  "laymans_terms": {
+    "what_it_is": "Official CMS page stating the annual Medicare judicial-review amount-in-controversy threshold.",
+    "what_it_can_tell_you": "$1,960 for calendar year 2026 and $2,000 for calendar year 2027 for Level 5 federal district court review.",
+    "what_you_can_do_with_it": "Use to enforce the 2027 AIC cutover in Medicare appeal validation rules.",
+    "best_for": "Legal reviewers, appeals staff, auditors"
+  },
+  "source_record": {
+    "id": "PS-060",
+    "category": "06-medicare-and-standards",
+    "approved_primary_source": true,
+    "author": "Centers for Medicare & Medicaid Services",
+    "year": "2026",
+    "title": "Federal District Court Review (Medicare amount in controversy)",
+    "site": "CMS",
+    "url": "https://cms.gov/medicare/appeals-and-grievances/mmcag/fed",
+    "apa_7th": "Centers for Medicare & Medicaid Services (2026). Federal District Court Review (Medicare amount in controversy). CMS. https://cms.gov/medicare/appeals-and-grievances/mmcag/fed.",
+    "laymans_terms": {
+      "what_it_is": "Official CMS page stating the annual Medicare judicial-review amount-in-controversy threshold.",
+      "what_it_can_tell_you": "$1,960 for calendar year 2026 and $2,000 for calendar year 2027 for Level 5 federal district court review.",
+      "what_you_can_do_with_it": "Use to enforce the 2027 AIC cutover in Medicare appeal validation rules.",
+      "best_for": "Legal reviewers, appeals staff, auditors"
+    },
+    "tags": [
+      "medicare",
+      "aic",
+      "2027",
+      "federal-court"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

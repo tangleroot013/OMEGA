@@ -1,0 +1,17 @@
+{
+  "manifest_version": 1,
+  "id": "com.octogit.workspace",
+  "name": "OctoGit",
+  "version": "1.0.0",
+  "description": "A better GitHub experience on mobile: offline OctoGit-style workspace (repos, files, editor drafts, releases, pins) with optional live GitHub mode — token off by default",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#0D1117",
+  "permissions": {
+    "network": {
+      "hosts": [
+        "api.github.com"
+      ]
+    }
+  }
+}

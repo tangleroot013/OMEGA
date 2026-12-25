@@ -1,0 +1,158 @@
+{
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "description": "Knowledge MCP from the AiO Sideloading guide (Pub: 30 Nov 2026, Edit: 15 Dec 2026, @th3g3ntl3mxn): recommend a sideloading method for the exact iOS version (Enterprise/NexStore \u0026 Feather-Ksign, SideInstaller, SideStore+LiveContainer, TrollStore 14-17 excl. 14.0b1/16.7/17.0.1+, Sideloadly, paid certs), compare methods, and answer FAQ/troubleshooting (blacklist/DNS, 7-day refresh, JIT, push vs local notifications). No browser automation or host permissions.",
+  "icon": "icon.svg",
+  "icons": {
+    "128": "icon.svg",
+    "16": "icon.svg",
+    "32": "icon.svg",
+    "48": "icon.svg"
+  },
+  "id": "aio-sideloading",
+  "manifest_version": 3,
+  "mcp_tools": [
+    {
+      "description": "Recommend sideloading method(s) for a user from their exact iOS version and constraints (JIT, push notifications, PC availability, weekly Wi-Fi refresh, blacklist risk). Encodes the guide matrix: iOS 27+ (SideInstaller/Enterprise/SideStore PC/Sideloadly), iOS 14-17 excl. 14.0b1, 16.7 final, 17.0.1+ (TrollStore first), all other versions. Returns ranked recommendations, excluded methods with reasons, TrollStore/lara eligibility, and missing questions to ask. Call this first for any 'which method for my iPhone/iOS' question.",
+      "inputSchema": {
+        "properties": {
+          "accepts_blacklist_risk": {
+            "description": "Accepts the slight enterprise-cert blacklist risk when DNS is used properly.",
+            "type": "boolean"
+          },
+          "can_refresh_weekly": {
+            "description": "Can refresh over Wi-Fi every week (free-account certs last 7 days).",
+            "type": "boolean"
+          },
+          "has_pc": {
+            "description": "Has a PC available for setup/refreshing.",
+            "type": "boolean"
+          },
+          "ios_version": {
+            "description": "Exact iOS version, e.g. \"17.0\", \"26.0.1\", \"18.7.2\", \"14.0b1\".",
+            "type": "string"
+          },
+          "needs_jit": {
+            "description": "Needs JIT (emulators/game ports). Enterprise certs cannot provide JIT.",
+            "type": "boolean"
+          },
+          "needs_push_notifications": {
+            "description": "Needs push notifications. SideStore/LiveContainer gives local notifications only.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "name": "sideload_recommend"
+    },
+    {
+      "description": "Full guide entry for one method: enterprise (NexStore + Feather/Ksign steps), sideinstaller, sidestore_pc (WireGuard loopback + iLoader SS+LC nightly), trollstore, sideloadly, or paid_cert. Includes pros, cons, warnings, usage steps, and comparison fields.",
+      "inputSchema": {
+        "properties": {
+          "method": {
+            "description": "Method id.",
+            "enum": [
+              "enterprise",
+              "sideinstaller",
+              "sidestore_pc",
+              "trollstore",
+              "sideloadly",
+              "paid_cert"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "method"
+        ],
+        "type": "object"
+      },
+      "name": "sideload_get_method"
+    },
+    {
+      "description": "Comparison table for the given methods (default all six incl. paid certs): weekly refresh, computer needed, app limit, notifications, JIT, VPN/custom DNS, validity, main risk, best for. Also returns the by-iOS-version method matrix.",
+      "inputSchema": {
+        "properties": {
+          "methods": {
+            "description": "Optional subset; omit for all.",
+            "items": {
+              "enum": [
+                "enterprise",
+                "sideinstaller",
+                "sidestore_pc",
+                "trollstore",
+                "sideloadly",
+                "paid_cert"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "name": "sideload_compare"
+    },
+    {
+      "description": "Answer one FAQ topic from the guide: blacklist_meaning, enterprise_how_dns_works, revoked_certs_work, paid_certs, refreshing, jit, local_vs_push_notifications, tweak_injection, jailbreak, ipa_sources_safety, lara_and_app_limits. Omit topic to list topics.",
+      "inputSchema": {
+        "properties": {
+          "topic": {
+            "enum": [
+              "blacklist_meaning",
+              "enterprise_how_dns_works",
+              "revoked_certs_work",
+              "paid_certs",
+              "refreshing",
+              "jit",
+              "local_vs_push_notifications",
+              "tweak_injection",
+              "jailbreak",
+              "ipa_sources_safety",
+              "lara_and_app_limits"
+            ],
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "name": "sideload_faq"
+    },
+    {
+      "description": "Fix an issue: blacklisted (Omega below iOS 27; wait-for-cert on 27+), unable_to_verify_or_crash (delete + next cert), no_cert_found_in_nexstore, feather_ksign_dns_cycle, sidestore_login_issues, wireguard_refresh, apps_expired_after_7_days. Returns causes and fix steps.",
+      "inputSchema": {
+        "properties": {
+          "issue": {
+            "enum": [
+              "blacklisted",
+              "unable_to_verify_or_crash",
+              "no_cert_found_in_nexstore",
+              "feather_ksign_dns_cycle",
+              "sidestore_login_issues",
+              "wireguard_refresh",
+              "apps_expired_after_7_days"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue"
+        ],
+        "type": "object"
+      },
+      "name": "sideload_troubleshoot"
+    },
+    {
+      "description": "Return the guide's iOS-version → method-order matrix and each method's supported versions, with no arguments. Use to check eligibility before recommending.",
+      "inputSchema": {
+        "properties": {},
+        "type": "object"
+      },
+      "name": "sideload_versions_matrix"
+    }
+  ],
+  "name": "AiO Sideloading Guides \u0026 Resources",
+  "version": "1.0.0"
+}

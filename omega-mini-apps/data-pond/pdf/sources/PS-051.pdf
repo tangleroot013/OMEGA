@@ -1,0 +1,67 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 3166 >>
+stream
+BT /F2 9.0 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.00 752.00 Tm (Keystone Health ? PS-051 Primary Source Snap) Tj ET
+0.7 0.7 0.7 RG 0.6 w 54.0 744.00 m 558.0 744.00 l S
+BT /F2 20.0 Tf 0.08 0.20 0.35 rg 1 0 0 1 54.00 732.00 Tm (PS-051: ipv6\(7\): Linux IPv6 protocol implementation) Tj ET
+0.7 0.7 0.7 RG 0.6 w 54.0 706.00 m 558.0 706.00 l S
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 690.00 Tm (Keystone Health Primary Source Snap. Print-ready evidence record for a single primary source.) Tj ET
+BT /F2 14.0 Tf 0.08 0.20 0.35 rg 1 0 0 1 54.00 668.50 Tm (Source Metadata) Tj ET
+0.7 0.7 0.7 RG 0.6 w 54.0 651.50 m 558.0 651.50 l S
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 641.50 Tm (Author/Publisher: Linux man-pages project) Tj ET
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 628.00 Tm (Year/Date: 2026) Tj ET
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 614.50 Tm (Category: 06-medicare-and-standards) Tj ET
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 601.00 Tm (Site: man7.org) Tj ET
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 587.50 Tm (Snap verified: 2026-12-25) Tj ET
+BT /F1 9.0 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 574.00 Tm (URL: https://man7.org/linux/man-pages/man7/ipv6.7.html) Tj ET
+BT /F2 14.0 Tf 0.08 0.20 0.35 rg 1 0 0 1 54.00 553.00 Tm (APA 7th Reference) Tj ET
+0.7 0.7 0.7 RG 0.6 w 54.0 536.00 m 558.0 536.00 l S
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 526.00 Tm (Linux man-pages project \(2026\). ipv6\(7\): Linux IPv6 protocol implementation. man7.org.) Tj ET
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 512.50 Tm (https://man7.org/linux/man-pages/man7/ipv6.7.html.) Tj ET
+BT /F2 14.0 Tf 0.08 0.20 0.35 rg 1 0 0 1 54.00 491.00 Tm (Plain-language summary) Tj ET
+0.7 0.7 0.7 RG 0.6 w 54.0 474.00 m 558.0 474.00 l S
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 464.00 Tm (What it is: Manual page for Linux IPv6 sockets and the IPV6_V6ONLY option.) Tj ET
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 450.50 Tm (What it can tell you: How a dual-stack [::]:PORT listener can also accept IPv4-mapped traffic unless) Tj ET
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 437.00 Tm (IPV6_V6ONLY is set.) Tj ET
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 423.50 Tm (What you can do with it: Cite when assessing whether an IPv4-only port scan misses real exposure.) Tj ET
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 410.00 Tm (Best for: Security responders, network engineers) Tj ET
+BT /F2 14.0 Tf 0.08 0.20 0.35 rg 1 0 0 1 54.00 388.50 Tm (Why this source is in Keystone Health) Tj ET
+0.7 0.7 0.7 RG 0.6 w 54.0 371.50 m 558.0 371.50 l S
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 361.50 Tm (This primary source was captured in the Keystone Health data pond so the project can cite original) Tj ET
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 348.00 Tm (authority \(statute, regulation, agency filing, or official program guidance\) when explaining PA health) Tj ET
+BT /F1 9.5 Tf 0.00 0.00 0.00 rg 1 0 0 1 54.00 334.50 Tm (coverage, rates, appeals, and program rules.) Tj ET
+0.7 0.7 0.7 RG 0.6 w 54.0 42.00 m 558.0 42.00 l S
+BT /F1 8 Tf 0.35 0.35 0.35 rg 1 0 0 1 54.0 28.00 Tm (PS-051 | APA 7th | Primary Source Snap  |  Page 1 of 1) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000003537 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3673
+%%EOF

@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-020",
+  "category": "02-pa-chip",
+  "title": "CHIP eligibility and enrollment",
+  "author": "Centers for Medicare & Medicaid Services",
+  "year": "2026",
+  "site": "Medicaid.gov",
+  "url": "https://medicaid.gov/chip/chip-eligibility-enrollment",
+  "apa_7th": "Centers for Medicare & Medicaid Services (2026). CHIP eligibility and enrollment. Medicaid.gov. https://medicaid.gov/chip/chip-eligibility-enrollment.",
+  "laymans_terms": {
+    "what_it_is": "Federal overview of CHIP eligibility standards and enrollment mechanics.",
+    "what_it_can_tell_you": "Federal CHIP income benchmarks (e.g., 200% FPL or 50 percentage points above the 1997 Medicaid level) and the state variation across programs.",
+    "what_you_can_do_with_it": "Use as the federal baseline when checking whether a state's CHIP threshold matches federal rules.",
+    "best_for": "Policy analysts, auditors"
+  },
+  "source_record": {
+    "id": "PS-020",
+    "category": "02-pa-chip",
+    "approved_primary_source": true,
+    "author": "Centers for Medicare & Medicaid Services",
+    "year": "2026",
+    "title": "CHIP eligibility and enrollment",
+    "site": "Medicaid.gov",
+    "url": "https://medicaid.gov/chip/chip-eligibility-enrollment",
+    "apa_7th": "Centers for Medicare & Medicaid Services (2026). CHIP eligibility and enrollment. Medicaid.gov. https://medicaid.gov/chip/chip-eligibility-enrollment.",
+    "laymans_terms": {
+      "what_it_is": "Federal overview of CHIP eligibility standards and enrollment mechanics.",
+      "what_it_can_tell_you": "Federal CHIP income benchmarks (e.g., 200% FPL or 50 percentage points above the 1997 Medicaid level) and the state variation across programs.",
+      "what_you_can_do_with_it": "Use as the federal baseline when checking whether a state's CHIP threshold matches federal rules.",
+      "best_for": "Policy analysts, auditors"
+    },
+    "tags": [
+      "chip",
+      "federal",
+      "fpl",
+      "eligibility"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

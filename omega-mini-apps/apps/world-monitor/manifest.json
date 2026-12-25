@@ -1,0 +1,20 @@
+{
+  "manifest_version": 1,
+  "id": "com.worldmonitor.panels",
+  "name": "World Monitor",
+  "version": "1.0.0",
+  "description": "Live situation panels: USGS earthquakes, ISS tracking with mini-map, Bitcoin mempool fees, and World Monitor release watch — unofficial companion, no account needed",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#0D2137",
+  "permissions": {
+    "network": {
+      "hosts": [
+        "earthquake.usgs.gov",
+        "api.wheretheiss.at",
+        "mempool.space",
+        "api.github.com"
+      ]
+    }
+  }
+}

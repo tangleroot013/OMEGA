@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-041",
+  "category": "04-federal-statutes-regulations",
+  "title": "Medicare & You 2027",
+  "author": "Centers for Medicare & Medicaid Services",
+  "year": "2026",
+  "site": "CMS",
+  "url": "https://medicare.gov/pubs/pdf/10050-medicare-and-you.pdf",
+  "apa_7th": "Centers for Medicare & Medicaid Services (2026). Medicare & You 2027. CMS. https://medicare.gov/pubs/pdf/10050-medicare-and-you.pdf.",
+  "laymans_terms": {
+    "what_it_is": "The official annual Medicare handbook for beneficiaries.",
+    "what_it_can_tell_you": "2027 Medicare benefits, costs, coverage choices, and the October 15–December 7, 2026 open enrollment window.",
+    "what_you_can_do_with_it": "Use as the authoritative annual consumer handbook for Medicare counseling.",
+    "best_for": "Beneficiaries, SHIP counselors, navigators"
+  },
+  "source_record": {
+    "id": "PS-041",
+    "category": "04-federal-statutes-regulations",
+    "approved_primary_source": true,
+    "author": "Centers for Medicare & Medicaid Services",
+    "year": "2026",
+    "title": "Medicare & You 2027",
+    "site": "CMS",
+    "url": "https://medicare.gov/pubs/pdf/10050-medicare-and-you.pdf",
+    "apa_7th": "Centers for Medicare & Medicaid Services (2026). Medicare & You 2027. CMS. https://medicare.gov/pubs/pdf/10050-medicare-and-you.pdf.",
+    "laymans_terms": {
+      "what_it_is": "The official annual Medicare handbook for beneficiaries.",
+      "what_it_can_tell_you": "2027 Medicare benefits, costs, coverage choices, and the October 15–December 7, 2026 open enrollment window.",
+      "what_you_can_do_with_it": "Use as the authoritative annual consumer handbook for Medicare counseling.",
+      "best_for": "Beneficiaries, SHIP counselors, navigators"
+    },
+    "tags": [
+      "medicare",
+      "handbook",
+      "open-enrollment",
+      "2027"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

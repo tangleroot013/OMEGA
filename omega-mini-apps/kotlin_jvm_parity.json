@@ -1,0 +1,22 @@
+{
+  "ast_parity_spec": {
+    "purpose": "Detect kotlin-domain-model enum/field drift without requiring kotlinc or Gradle",
+    "method": "Parse Kotlin source files as structured text and verify: 1) All enum constants referenced in catalog.json exist in source files, 2) Data class field count consistency between source and catalog-described types, 3) Package declaration consistency across all .kt files, 4) No duplicate data class primary constructors",
+    "python_implementation": "Use antlr4 Kotlin parser grammar or regex-based field counting as fallback",
+    "ci_integration": "Run as lightweight CI job before full Gradle build; structured output (JSON) for drift detection",
+    "skip_code": "LIGHTSKIP_MISSING_TOOLCHAIN = 256  # distinct from test failure exit codes",
+    "example_drift_detection": "If catalog.json lists 30 .kt files but source has 28, or field counts differ by >10%, flag as drift"
+  },
+  "verify_contract": {
+    "current_behavior": "May silently skip if kotlinc/jar absent; exit code 0 possible",
+    "desired_behavior": "Fail loudly with structured skip code when JVM toolchain absent",
+    "proposed_exit_codes": {
+      "TEST_PASS": 0,
+      "TEST_FAILURE": 1,
+      "TOOLCHAIN_ABSENT": 256
+    },
+    "updated_script_check": "if ! command -v kotlinc > /dev/null 2>&1 && ! command -v javac > /dev/null 2>&1; then\n    echo 'JVM toolchain absent; skipping Kotlin verification (exit 256)'\n    exit 256\nfi",
+    "ci_integration": "CI job should check exit code 256 and mark as SKIPPED rather than FAILED"
+  },
+  "generation_timestamp": "2026-12-25T08:20:00-05:00"
+}

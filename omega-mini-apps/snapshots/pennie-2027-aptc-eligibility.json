@@ -1,0 +1,46 @@
+{
+  "audit_notes": "Do not cite 45 CFR \u00a7 155.1025 for external review; use 45 CFR \u00a7 147.136 or 40 P.S. \u00a7 991.2164e.",
+  "authority_citation": "P.L. 119-21 (H.R. 1); 26 U.S.C. \u00a7 36B; IRS APTC Repayment Cap Elimination",
+  "effective_date": "2027-01-01",
+  "jurisdiction": "JOINT_FED_PA",
+  "parameters": {
+    "aptc_repayment_cap_repealed_for_tax_year": 2026,
+    "eligible_non_citizen_groups": [
+      "lawful_permanent_residents",
+      "cuban_haitian_entrants",
+      "cofa_migrants"
+    ],
+    "enhanced_ptc_expired": "2025-12-31",
+    "jan_1_start_cutoff_extended": "2026-12-22",
+    "oep_2027_end": "2027-01-15",
+    "oep_2027_start": "2026-11-01",
+    "pre_enrollment_affirmation_start": "2027-08-01"
+  },
+  "program": "PENNIE",
+  "rule_layer": "MUTABLE_THRESHOLD",
+  "schema_version": "1.0.0",
+  "snapshot_id": "pennie-2027-aptc-eligibility",
+  "source_urls": [
+    {
+      "publisher": "Pennie",
+      "retrieved_at": "2026-12-25",
+      "source_type": "EXCHANGE_AUTHORITY",
+      "url": "https://pennie.com/whatsnew"
+    },
+    {
+      "publisher": "Pennsylvania Health Insurance Exchange Authority",
+      "retrieved_at": "2026-12-25",
+      "source_type": "EXCHANGE_AUTHORITY",
+      "url": "https://agency.pennie.com/wp-content/uploads/2026/04/April-2026-Pennie-Advisory-Council-Meeting-Final-Deck.pdf"
+    },
+    {
+      "publisher": "Internal Revenue Service",
+      "retrieved_at": "2026-12-25",
+      "source_type": "FEDERAL_REGULATION",
+      "url": "https://irs.gov/tax-professionals/eitc-central/repayment-caps-eliminated-for-excess-advance-payments-of-the-premium-tax-credit"
+    }
+  ],
+  "status": "FINALIZED",
+  "title": "Pennie 2027 Non-Citizen APTC/CSR Narrowing and Reconciliation Exposure",
+  "verified_date": "2026-12-25"
+}

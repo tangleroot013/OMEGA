@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-012",
+  "category": "01-pa-medicaid-ma",
+  "title": "HealthChoices: Medicaid income requirements and managed care information",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://www.healthchoices.pa.gov",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). HealthChoices: Medicaid income requirements and managed care information. Commonwealth of Pennsylvania. https://www.healthchoices.pa.gov.",
+  "laymans_terms": {
+    "what_it_is": "Official portal for Pennsylvania's Medicaid managed care program and current income limits.",
+    "what_it_can_tell_you": "138% FPL adult expansion income table (updated periodically), and the Physical/Behavioral/Community HealthChoices delivery structure.",
+    "what_you_can_do_with_it": "Check the effective date on the income table before computing eligibility; separate these annual dollar limits from statutory citations.",
+    "best_for": "Eligibility engines, consumers, analysts"
+  },
+  "source_record": {
+    "id": "PS-012",
+    "category": "01-pa-medicaid-ma",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "HealthChoices: Medicaid income requirements and managed care information",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://www.healthchoices.pa.gov",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). HealthChoices: Medicaid income requirements and managed care information. Commonwealth of Pennsylvania. https://www.healthchoices.pa.gov.",
+    "laymans_terms": {
+      "what_it_is": "Official portal for Pennsylvania's Medicaid managed care program and current income limits.",
+      "what_it_can_tell_you": "138% FPL adult expansion income table (updated periodically), and the Physical/Behavioral/Community HealthChoices delivery structure.",
+      "what_you_can_do_with_it": "Check the effective date on the income table before computing eligibility; separate these annual dollar limits from statutory citations.",
+      "best_for": "Eligibility engines, consumers, analysts"
+    },
+    "tags": [
+      "medicaid",
+      "healthchoices",
+      "138-fpl",
+      "income-limits"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

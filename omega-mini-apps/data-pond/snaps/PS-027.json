@@ -1,0 +1,46 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-027",
+  "category": "03-pennie-marketplace",
+  "title": "Repayment caps eliminated for excess advance payments of the Premium Tax Credit",
+  "author": "Internal Revenue Service",
+  "year": "2026",
+  "site": "IRS",
+  "url": "https://irs.gov/tax-professionals/eitc-central/repayment-caps-eliminated-for-excess-advance-payments-of-the-premium-tax-credit",
+  "apa_7th": "Internal Revenue Service (2026). Repayment caps eliminated for excess advance payments of the Premium Tax Credit. IRS. https://irs.gov/tax-professionals/eitc-central/repayment-caps-eliminated-for-excess-advance-payments-of-the-premium-tax-credit.",
+  "laymans_terms": {
+    "what_it_is": "Official IRS guidance on excess APTC repayment beginning with tax year 2026.",
+    "what_it_can_tell_you": "Why prior caps on repaying excess advance premium tax credits no longer apply and why timely income-change reporting matters.",
+    "what_you_can_do_with_it": "Use to warn enrollees about tax-time clawback risk and to source reconciliation-exposure statements.",
+    "best_for": "Tax preparers, consumers, policy analysts"
+  },
+  "source_record": {
+    "id": "PS-027",
+    "category": "03-pennie-marketplace",
+    "approved_primary_source": true,
+    "author": "Internal Revenue Service",
+    "year": "2026",
+    "title": "Repayment caps eliminated for excess advance payments of the Premium Tax Credit",
+    "site": "IRS",
+    "url": "https://irs.gov/tax-professionals/eitc-central/repayment-caps-eliminated-for-excess-advance-payments-of-the-premium-tax-credit",
+    "apa_7th": "Internal Revenue Service (2026). Repayment caps eliminated for excess advance payments of the Premium Tax Credit. IRS. https://irs.gov/tax-professionals/eitc-central/repayment-caps-eliminated-for-excess-advance-payments-of-the-premium-tax-credit.",
+    "laymans_terms": {
+      "what_it_is": "Official IRS guidance on excess APTC repayment beginning with tax year 2026.",
+      "what_it_can_tell_you": "Why prior caps on repaying excess advance premium tax credits no longer apply and why timely income-change reporting matters.",
+      "what_you_can_do_with_it": "Use to warn enrollees about tax-time clawback risk and to source reconciliation-exposure statements.",
+      "best_for": "Tax preparers, consumers, policy analysts"
+    },
+    "tags": [
+      "aptc",
+      "reconciliation",
+      "irs",
+      "repayment-cap",
+      "2026"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

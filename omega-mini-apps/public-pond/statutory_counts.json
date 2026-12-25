@@ -1,0 +1,16 @@
+{
+  "PA_RATE_REVIEW_40_PS_3801_501": 31,
+  "approved_filings": 31,
+  "by_market": {
+    "Individual": 15,
+    "Small Group": 16
+  },
+  "quarantined_filings": 0,
+  "source": {
+    "source_name": "PA Insurance Department ACA Health Rate Filings (PY2027 Individual Market)",
+    "source_url": "https://www.pa.gov/agencies/insurance/companies/insurance-filing/health-rate-filings/aca-health-rate-filings/2027-aca-health-rate-filings",
+    "source_id": "PS-033",
+    "verified_date": "2026-12-25"
+  },
+  "total_filings": 31
+}

@@ -1,0 +1,57 @@
+{
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "description": "Fix the all-personal-MCPs-401 failure: compare the X-Device-Id header in the AntiGem bridge configs against the current device TOKEN (fingerprints only, never values), back up both configs, rewrite stale localhost headers, and verify — reconnecting notes/theme/language/mini-app/plugin-developer and extension MCPs without touching remote servers.",
+  "icon": "icon.svg",
+  "id": "mcp-reset-reconnect",
+  "manifest_version": 3,
+  "mcp_tools": [
+    {
+      "description": "Diagnose the personal-MCP 401 failure without changing anything. Reads ~/.config/antigem/device-access and both bridge configs (~/.antigem_bridge/opencode/opencode.json and mcp_servers.json), compares each localhost server's X-Device-Id header against the current TOKEN by SHA-256 fingerprint (values are never returned), and reports per-server match/stale status, counts, and a recommendation. Call this first.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "mcp_diagnose"
+    },
+    {
+      "description": "Reset stale X-Device-Id headers on all localhost MCP servers in both bridge configs to the current device TOKEN. With dry_run=true, returns the plan only (no writes). Otherwise backs up both configs to ~/backups/mcp-reset-\u003ctimestamp\u003e/ first, rewrites headers via a temp file plus copy, re-reads and verifies fingerprints match. Remote servers (e.g. stitch) are never touched. If already healthy this is a verified no-op. Never returns secret values.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dry_run": {
+            "description": "true = plan only, no writes. Default false.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "name": "mcp_reset_apply"
+    },
+    {
+      "description": "Re-check both bridge configs after a reset: reports whether every localhost server's X-Device-Id now matches the current device TOKEN (by fingerprint) and lists any still-stale servers. Read-only.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "mcp_reset_verify"
+    },
+    {
+      "description": "List previous reset backups under ~/backups/mcp-reset-*/ (each holds copies of opencode.json and mcp_servers.json from before a rewrite). Read-only; use to find the restore point if a reset ever needs undoing.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {},
+        "type": "object"
+      },
+      "name": "mcp_backup_list"
+    }
+  ],
+  "name": "MCP Reset \u0026 Reconnect",
+  "permissions": [
+    "antigemFiles"
+  ],
+  "version": "1.0.0"
+}

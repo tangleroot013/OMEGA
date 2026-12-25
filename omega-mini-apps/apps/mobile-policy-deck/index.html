@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mobile Policy Deck</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Mobile Policy Deck</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== PINNING ===================== -->
+      <section id="tab-pinning" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Certificate pinning policy</div>
+          <p class="ag-body-s">Builder for the skeleton's <code class="ag-mono">com.portal.security.PinningPolicy</code> — host + primary/backup SPKI SHA-256 pins + zero-trust storage enforcement.</p>
+          <p class="ag-caption ag-muted">Pins are base64 SHA-256 of the certificate's SubjectPublicKeyInfo (32 bytes). Hex fingerprints (64 chars) are accepted and converted. Offline; nothing is fetched or verified against a live server.</p>
+        </div>
+
+        <h2 class="ag-section">Policy</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field">
+            <input class="ag-input" id="pinHost" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Host (e.g. api.example.com)</span>
+          </label>
+          <label class="ag-field">
+            <input class="ag-input" id="pinPrimary" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Primary SPKI SHA-256 (base64 or hex)</span>
+          </label>
+          <label class="ag-field">
+            <input class="ag-input" id="pinBackup" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Backup SPKI SHA-256 (rotation safety net)</span>
+          </label>
+          <label class="ag-field check-field">
+            <input type="checkbox" id="pinZeroTrust" checked>
+            <span>enforceZeroTrustStorage (default true in the skeleton)</span>
+          </label>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn" id="pinSaveBtn" type="button">💾 Save policy</button>
+            <button class="ag-btn ag-btn-tonal" id="pinSampleBtn" type="button">Load sample pins</button>
+          </div>
+          <p class="form-msg" id="pinMsg" role="status" aria-live="polite"></p>
+          <pre class="check-out" id="pinIssues"></pre>
+        </div>
+
+        <h2 class="ag-section">Generated Kotlin</h2>
+        <div class="ag-card ag-card-outlined">
+          <pre class="packet-pre ag-selectable" id="kotlinOut"></pre>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="copyKotlinBtn" type="button">Copy Kotlin</button>
+            <button class="ag-btn ag-btn-tonal" id="copyPolicyJsonBtn" type="button">Copy policy JSON</button>
+          </div>
+        </div>
+
+        <h2 class="ag-section">Saved policies</h2>
+        <div id="policyList"></div>
+        <p class="ag-caption ag-muted" id="policyEmpty">No saved policies yet.</p>
+      </section>
+
+      <!-- ===================== LAUNCHER ===================== -->
+      <section id="tab-launcher" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Haven Launcher backup</div>
+          <p class="ag-body-s">Inspector for <code class="ag-mono">haven-launcher-backup.json</code> (schemaVersion 1): workspace, ~70 settings, and the drawer usage-counts blob decoded to a table.</p>
+          <p class="ag-caption ag-muted">The seeded backup below is the attached file's content. Paste your own backup JSON to inspect it instead — stored only on this phone.</p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Settings</div><div class="ag-title stat-val" id="lkSettings">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Grid</div><div class="ag-title stat-val" id="lkGrid">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Home items</div><div class="ag-title stat-val" id="lkItems">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Hidden apps</div><div class="ag-title stat-val" id="lkHidden">—</div></div>
+          </div>
+          <pre class="check-out" id="lkSummary"></pre>
+          <div id="lkNotes"></div>
+        </div>
+
+        <h2 class="ag-section">Home grid preview</h2>
+        <div class="ag-card ag-card-outlined">
+          <div id="gridPreview" class="home-grid"></div>
+          <p class="ag-caption ag-muted" id="gridNote"></p>
+        </div>
+
+        <h2 class="ag-section">Drawer usage counts</h2>
+        <div class="ag-card ag-card-outlined">
+          <div id="usageList"></div>
+          <p class="ag-caption ag-muted" id="usageEmpty" hidden>No usage counts in this backup.</p>
+        </div>
+
+        <h2 class="ag-section">Settings explorer</h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="lkSearch" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Search setting keys</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Category</span>
+              <select class="ag-input sel" id="lkCat">
+                <option value="">All categories</option>
+                <option>Grid &amp; Drawer</option><option>Icons &amp; Theme</option><option>Search</option><option>Home &amp; Clock</option><option>Gestures</option><option>Other</option>
+              </select>
+            </label>
+          </div>
+          <div id="lkList"></div>
+          <p class="ag-caption ag-muted" id="lkEmpty" hidden>No settings match.</p>
+        </div>
+
+        <h2 class="ag-section">Import / export</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field">
+            <span class="ag-label-static">Backup JSON (paste to inspect)</span>
+            <textarea class="ag-input json-area" id="lkImport" rows="7" placeholder='{"schemaVersion":1,"workspace":{},"settings":{}}' autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+          </label>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn" id="lkImportBtn" type="button">Import &amp; inspect</button>
+            <button class="ag-btn ag-btn-tonal" id="lkExportBtn" type="button">Copy current backup JSON</button>
+            <button class="ag-btn ag-btn-tonal" id="lkResetBtn" type="button">↺ Back to attached sample</button>
+          </div>
+          <p class="form-msg" id="lkMsg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">Pinning &amp; launcher backups, briefly</div>
+          <p class="ag-body-s">Two different safety stories on one deck: pin the server you talk to, and keep the launcher layout you like restorable.</p>
+        </div>
+        <h2 class="ag-section">Certificate pinning (SPKI)</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li>A pin is the base64 SHA-256 hash of the server certificate's public key (SPKI) — 32 bytes, e.g. from <code class="ag-mono">openssl s_client -connect host:443 | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | base64</code>.</li>
+            <li>Always ship a <strong>backup pin</strong>: when the primary cert rotates, a missing backup pin bricks the connection. The skeleton models both pins plus <code class="ag-mono">enforceZeroTrustStorage</code>.</li>
+            <li>Validate pins offline here, then wire them into your network layer (e.g. OkHttp CertificatePinner / Network Security Config).</li>
+          </ul>
+        </div>
+        <h2 class="ag-section">Haven backups</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li>schemaVersion 1 bundles <code class="ag-mono">workspace</code> (items/widgets/grid) + flat <code class="ag-mono">settings</code>. This attached backup has an empty workspace — settings-only restore.</li>
+            <li>Restore via Haven's own backup/restore UI on the target device; keep the JSON file somewhere safe (it contains your app-usage counts).</li>
+            <li>Watch nested-JSON settings like <code class="ag-mono">drawer_usage_counts</code> — they are JSON strings inside the JSON, decoded in the Launcher tab.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="pinning" aria-selected="true"><span class="ag-navbar-icon">📌</span><span class="ag-navbar-label">Pinning</span></button>
+      <button class="ag-navbar-item" data-tab="launcher" aria-selected="false"><span class="ag-navbar-icon">🏠</span><span class="ag-navbar-label">Launcher</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

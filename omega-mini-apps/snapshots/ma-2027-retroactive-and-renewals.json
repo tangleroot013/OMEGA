@@ -1,0 +1,40 @@
+{
+  "audit_notes": "Retroactive limits apply to applications received on or after 2027-01-01; applications received earlier retain 3 months.",
+  "authority_citation": "P.L. 119-21 (H.R. 1) \u00a7\u00a7 71107, 71112; PA DHS MAB 99-26-08",
+  "effective_date": "2027-01-01",
+  "jurisdiction": "JOINT_FED_PA",
+  "parameters": {
+    "renewal_cycle_months_expansion": 6,
+    "renewal_transition": "after first 2027 determination",
+    "retroactive_months_expansion": 1,
+    "retroactive_months_other": 2,
+    "retroactive_months_state_funded": 3
+  },
+  "program": "MEDICAID_MA",
+  "rule_layer": "MUTABLE_THRESHOLD",
+  "schema_version": "1.0.0",
+  "snapshot_id": "ma-2027-retroactive-and-renewals",
+  "source_urls": [
+    {
+      "publisher": "U.S. Congress / GovInfo",
+      "retrieved_at": "2026-12-25",
+      "source_type": "PRIMARY_STATUTE",
+      "url": "https://www.govinfo.gov/link/plaw/119/public/21"
+    },
+    {
+      "publisher": "Pennsylvania Department of Human Services (PA DHS)",
+      "retrieved_at": "2026-12-25",
+      "source_type": "STATE_AGENCY",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-omap/mab2026100101.pdf"
+    },
+    {
+      "publisher": "Pennsylvania Department of Human Services (PA DHS)",
+      "retrieved_at": "2026-12-25",
+      "source_type": "STATE_AGENCY",
+      "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/faq-medicaid-changes"
+    }
+  ],
+  "status": "FINALIZED",
+  "title": "PA Medicaid Six-Month Renewals and Retroactive Coverage Compression",
+  "verified_date": "2026-12-25"
+}

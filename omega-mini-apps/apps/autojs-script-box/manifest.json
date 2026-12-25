@@ -1,0 +1,11 @@
+{
+  "manifest_version": 1,
+  "id": "com.autojs.scriptbox",
+  "name": "AutoJs Script Box",
+  "version": "1.1.0",
+  "description": "Write, save and run small JavaScript scripts against AntiGem device/storage/UI APIs and (with your per-server approval) MCP tools like Notes and Themes, with captured output — AutoJs-style scripting inside the mini app only",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#EF6C00",
+  "permissions": { "mcp": ["notes_mcp", "theme_mcp"] }
+}

@@ -1,0 +1,92 @@
+{
+  "appeal_deadlines": {
+    "aid_paid_pending": {
+      "authority_citation": "Not applicable to carrier billing disputes",
+      "clock_basis": "NOT_APPLICABLE",
+      "window_unit": "NONE",
+      "window_value": null
+    },
+    "clock_notes": "FINAL_DETERMINATION_DATE for Pennie eligibility; 4 calendar months (month-end clamping) for PID external review.",
+    "dispute_scope": "BOTH",
+    "eligibility_appeal": {
+      "authority_citation": "45 CFR \u00a7 155.520(b)",
+      "clock_basis": "FINAL_DETERMINATION_DATE",
+      "window_unit": "DAYS",
+      "window_value": 90
+    },
+    "external_review": {
+      "authority_citation": "40 P.S. \u00a7 991.2164e (PA Act 146 of 2022)",
+      "clock_basis": "FINAL_DETERMINATION_DATE",
+      "window_unit": "MONTHS",
+      "window_value": 4
+    },
+    "internal_plan_appeal": {
+      "authority_citation": "Insurer adverse benefit determination notice",
+      "clock_basis": "PLAN_DECISION_DATE",
+      "window_unit": "DAYS",
+      "window_value": null
+    }
+  },
+  "audit_notes": "Pennie eligibility appeals run 90 days from final determination; commercial insurer external review runs 4 months to PID.",
+  "authority_citation": "45 CFR \u00a7\u00a7 155.500-155.555 (\u00a7 155.520); 45 CFR \u00a7 147.136; 40 P.S. \u00a7 991.2164e (Act 146 of 2022)",
+  "effective_date": "2027-01-01",
+  "escalation_venue": {
+    "excludes_pid_external_review": false,
+    "primary_venue": "Pennie Appeals Entity / PA Insurance Department (commercial external review)",
+    "stages": [
+      {
+        "deadline": {
+          "authority_citation": "45 CFR \u00a7 155.520(b)",
+          "clock_basis": "FINAL_DETERMINATION_DATE",
+          "window_unit": "DAYS",
+          "window_value": 90
+        },
+        "level": "ELIGIBILITY_APPEAL",
+        "venue_name": "Pennie Appeals Entity",
+        "venue_type": "STATE_AGENCY"
+      },
+      {
+        "deadline": {
+          "authority_citation": "40 P.S. \u00a7 991.2164e",
+          "clock_basis": "FINAL_DETERMINATION_DATE",
+          "window_unit": "MONTHS",
+          "window_value": 4
+        },
+        "level": "COMMERCIAL_EXTERNAL_REVIEW",
+        "venue_name": "PA Insurance Department Independent Review Organization",
+        "venue_type": "STATE_REGULATOR"
+      }
+    ]
+  },
+  "jurisdiction": "JOINT_FED_PA",
+  "parameters": {
+    "clock_basis": "FINAL_DETERMINATION_DATE"
+  },
+  "program": "PENNIE",
+  "rule_layer": "STATUTORY_AUTHORITY",
+  "schema_version": "1.0.0",
+  "snapshot_id": "pennie-2027-appeal-clocks",
+  "source_urls": [
+    {
+      "publisher": "eCFR / National Archives",
+      "retrieved_at": "2026-12-25",
+      "source_type": "FEDERAL_REGULATION",
+      "url": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520"
+    },
+    {
+      "publisher": "eCFR / National Archives",
+      "retrieved_at": "2026-12-25",
+      "source_type": "FEDERAL_REGULATION",
+      "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/subpart-A/section-147.136"
+    },
+    {
+      "publisher": "Pennsylvania General Assembly",
+      "retrieved_at": "2026-12-25",
+      "source_type": "PRIMARY_STATUTE",
+      "url": "https://www.palegis.us/statutes/consolidated/view-statute?SESSYR=2022&SESSIND=0&ACTNUM=0146.&SMTHLWIND=&CHPT=000.&SCTN=007.&SUBSCTN=000"
+    }
+  ],
+  "status": "ACTIVE",
+  "title": "Pennie Eligibility Appeals and PA Commercial External Review Clocks",
+  "verified_date": "2026-12-25"
+}

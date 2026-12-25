@@ -1,0 +1,19 @@
+{
+  "manifest_version": 1,
+  "id": "com.findmyip.workspace",
+  "name": "Find My IP",
+  "version": "1.0.0",
+  "description": "Your public IPv4/IPv6 at a glance (ipify only), on-device change history, and offline IP tools — validator, classifier and CIDR calculator. No geo lookup.",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#0B3D91",
+  "permissions": {
+    "network": {
+      "hosts": [
+        "api.ipify.org",
+        "api6.ipify.org",
+        "api64.ipify.org"
+      ]
+    }
+  }
+}

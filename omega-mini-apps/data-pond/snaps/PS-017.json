@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-017",
+  "category": "02-pa-chip",
+  "title": "CHIP eligibility and benefits",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://www.pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). CHIP eligibility and benefits. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits.",
+  "laymans_terms": {
+    "what_it_is": "Official eligibility page for Pennsylvania's Children's Health Insurance Program.",
+    "what_it_can_tell_you": "Who qualifies (under 19, Pennsylvania resident, U.S. citizen/national or qualified alien, uninsured, above MA income limits) and how premiums are structured.",
+    "what_you_can_do_with_it": "Use as the authority for CHIP eligibility rules and for distinguishing CHIP from Medicaid and Pennie child coverage.",
+    "best_for": "Families, eligibility engines, navigators"
+  },
+  "source_record": {
+    "id": "PS-017",
+    "category": "02-pa-chip",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "CHIP eligibility and benefits",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://www.pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). CHIP eligibility and benefits. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits.",
+    "laymans_terms": {
+      "what_it_is": "Official eligibility page for Pennsylvania's Children's Health Insurance Program.",
+      "what_it_can_tell_you": "Who qualifies (under 19, Pennsylvania resident, U.S. citizen/national or qualified alien, uninsured, above MA income limits) and how premiums are structured.",
+      "what_you_can_do_with_it": "Use as the authority for CHIP eligibility rules and for distinguishing CHIP from Medicaid and Pennie child coverage.",
+      "best_for": "Families, eligibility engines, navigators"
+    },
+    "tags": [
+      "chip",
+      "eligibility",
+      "children",
+      "premiums"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

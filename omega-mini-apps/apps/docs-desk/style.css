@@ -1,0 +1,43 @@
+:root {
+  --ag-accent: #1A73E8;
+  --ag-on-accent: #fff;
+}
+.hero { margin-bottom: 12px; }
+.hero .ag-card-title { color: var(--ag-primary); }
+.ag-label-static {
+  display: block; font-size: 12px; color: var(--ag-on-surface-variant);
+  margin: 0 0 4px 2px;
+}
+.sel { min-height: 48px; width: 100%; }
+.form-row { align-items: flex-end; }
+.form-row .grow { flex: 1 1 140px; }
+.form-row .wide { flex: 1 1 200px; }
+.form-msg { min-height: 18px; font-size: 13px; color: var(--ag-error); margin: 6px 0; }
+.form-msg.ok { color: var(--ag-success); }
+.check-field { display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: 14px; }
+.check-field input { width: 22px; height: 22px; flex: none; }
+.rules ul { margin: 0; padding-left: 20px; line-height: 1.5; }
+.rules li { margin: 6px 0; }
+.actions-row { align-items: center; margin-top: 10px; }
+.actions-row .ag-btn { min-height: 48px; }
+.btn-row { flex-wrap: wrap; gap: 8px; }
+.ag-field { margin-bottom: 10px; }
+.ag-mono { font-family: var(--ag-mono, monospace); }
+.body-area { min-height: 220px; line-height: 1.5; font-size: 15px; }
+.stats-grid { gap: 8px; margin: 6px 0 10px; flex-wrap: wrap; }
+.stat { flex: 1 1 100px; background: var(--ag-surface-container-high); border-radius: var(--ag-r-m, 12px); padding: 10px; }
+.stat-val { overflow-wrap: anywhere; font-size: 15px; }
+.doc-card { padding: 12px; margin-bottom: 10px; }
+.doc-head { display: flex; align-items: flex-start; gap: 8px; }
+.doc-title { flex: 1; font-weight: 700; overflow-wrap: anywhere; }
+.doc-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.doc-excerpt { font-size: 13px; color: var(--ag-on-surface-variant); overflow-wrap: anywhere; }
+.lib-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.lib-actions .ag-btn { min-height: 44px; }
+.doc-preview { line-height: 1.6; overflow-wrap: anywhere; }
+.doc-preview h1 { font-size: 22px; margin: 12px 0 6px; }
+.doc-preview h2 { font-size: 18px; margin: 10px 0 5px; }
+.doc-preview h3 { font-size: 16px; margin: 8px 0 4px; }
+.doc-preview p { margin: 6px 0; }
+.doc-preview ul { margin: 6px 0; padding-left: 22px; }
+.doc-preview code { font-family: var(--ag-mono, monospace); background: var(--ag-surface-container-high); border-radius: 6px; padding: 1px 5px; font-size: 13px; }

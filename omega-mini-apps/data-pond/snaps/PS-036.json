@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-036",
+  "category": "04-federal-statutes-regulations",
+  "title": "45 CFR Part 149: No Surprises Act consumer protections",
+  "author": "Electronic Code of Federal Regulations",
+  "year": "2026",
+  "site": "eCFR (GovInfo / National Archives)",
+  "url": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149",
+  "apa_7th": "Electronic Code of Federal Regulations (2026). 45 CFR Part 149: No Surprises Act consumer protections. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149.",
+  "laymans_terms": {
+    "what_it_is": "The full federal regulatory part implementing No Surprises Act billing protections.",
+    "what_it_can_tell_you": "Protections for emergency services, out-of-network care at in-network facilities, and air ambulance services.",
+    "what_you_can_do_with_it": "Use as the umbrella citation for NSA emergency/OON cost-sharing rules.",
+    "best_for": "Legal reviewers, billing teams"
+  },
+  "source_record": {
+    "id": "PS-036",
+    "category": "04-federal-statutes-regulations",
+    "approved_primary_source": true,
+    "author": "Electronic Code of Federal Regulations",
+    "year": "2026",
+    "title": "45 CFR Part 149: No Surprises Act consumer protections",
+    "site": "eCFR (GovInfo / National Archives)",
+    "url": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149",
+    "apa_7th": "Electronic Code of Federal Regulations (2026). 45 CFR Part 149: No Surprises Act consumer protections. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149.",
+    "laymans_terms": {
+      "what_it_is": "The full federal regulatory part implementing No Surprises Act billing protections.",
+      "what_it_can_tell_you": "Protections for emergency services, out-of-network care at in-network facilities, and air ambulance services.",
+      "what_you_can_do_with_it": "Use as the umbrella citation for NSA emergency/OON cost-sharing rules.",
+      "best_for": "Legal reviewers, billing teams"
+    },
+    "tags": [
+      "ecfr",
+      "45-cfr-part-149",
+      "nsa",
+      "surprise-billing"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

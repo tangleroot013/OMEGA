@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-055",
+  "category": "01-pa-medicaid-ma",
+  "title": "Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings (§ 275.3)",
+  "author": "Pennsylvania Code and Bulletin",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html",
+  "apa_7th": "Pennsylvania Code and Bulletin (2026). Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings (§ 275.3). Commonwealth of Pennsylvania. https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html.",
+  "laymans_terms": {
+    "what_it_is": "The official Pennsylvania regulation governing MA and CHIP appeal filing windows.",
+    "what_it_can_tell_you": "30 days from written notice, 60 days for no notice or agency inaction, 6 months for omitted appeal rights or agency error, plus the signed-affidavit exception.",
+    "what_you_can_do_with_it": "Use as the authoritative notice-date clock source for PA MA/CHIP appeal deadline engines.",
+    "best_for": "Legal reviewers, appeals staff, auditors"
+  },
+  "source_record": {
+    "id": "PS-055",
+    "category": "01-pa-medicaid-ma",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Code and Bulletin",
+    "year": "2026",
+    "title": "Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings (§ 275.3)",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html",
+    "apa_7th": "Pennsylvania Code and Bulletin (2026). Pennsylvania Code Title 55, Chapter 275: Appeals and Fair Hearings (§ 275.3). Commonwealth of Pennsylvania. https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html.",
+    "laymans_terms": {
+      "what_it_is": "The official Pennsylvania regulation governing MA and CHIP appeal filing windows.",
+      "what_it_can_tell_you": "30 days from written notice, 60 days for no notice or agency inaction, 6 months for omitted appeal rights or agency error, plus the signed-affidavit exception.",
+      "what_you_can_do_with_it": "Use as the authoritative notice-date clock source for PA MA/CHIP appeal deadline engines.",
+      "best_for": "Legal reviewers, appeals staff, auditors"
+    },
+    "tags": [
+      "appeals",
+      "55-pa-code-275-3",
+      "notice-date",
+      "affidavit"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

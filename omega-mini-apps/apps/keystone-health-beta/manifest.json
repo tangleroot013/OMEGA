@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.keystone.healthbeta",
+  "name": "Keystone Health Beta",
+  "version": "2.0.0",
+  "description": "Offline forensic audit beta: HMAC pseudonymization (session secret only, never stored), PA SOL / FDCPA-FCEUA / NSA / 501(r) / MPFS checks, auto-templated dispute notices A-1 to D, hash-chained manifest log",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#00695C"
+}

@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-035",
+  "category": "04-federal-statutes-regulations",
+  "title": "45 CFR § 149.140: Methodology for calculating qualifying payment amount",
+  "author": "Electronic Code of Federal Regulations",
+  "year": "2026",
+  "site": "eCFR (GovInfo / National Archives)",
+  "url": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149/subpart-B/section-149.140",
+  "apa_7th": "Electronic Code of Federal Regulations (2026). 45 CFR § 149.140: Methodology for calculating qualifying payment amount. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149/subpart-B/section-149.140.",
+  "laymans_terms": {
+    "what_it_is": "The No Surprises Act rule defining how the Qualifying Payment Amount (QPA) is calculated.",
+    "what_it_can_tell_you": "Contracted-rate basis, QPA calculation methodology, and related definitions used in IDR disputes.",
+    "what_you_can_do_with_it": "Use as the authority for QPA caps and out-of-network billing audit checks.",
+    "best_for": "Billing analysts, actuaries, auditors"
+  },
+  "source_record": {
+    "id": "PS-035",
+    "category": "04-federal-statutes-regulations",
+    "approved_primary_source": true,
+    "author": "Electronic Code of Federal Regulations",
+    "year": "2026",
+    "title": "45 CFR § 149.140: Methodology for calculating qualifying payment amount",
+    "site": "eCFR (GovInfo / National Archives)",
+    "url": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149/subpart-B/section-149.140",
+    "apa_7th": "Electronic Code of Federal Regulations (2026). 45 CFR § 149.140: Methodology for calculating qualifying payment amount. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149/subpart-B/section-149.140.",
+    "laymans_terms": {
+      "what_it_is": "The No Surprises Act rule defining how the Qualifying Payment Amount (QPA) is calculated.",
+      "what_it_can_tell_you": "Contracted-rate basis, QPA calculation methodology, and related definitions used in IDR disputes.",
+      "what_you_can_do_with_it": "Use as the authority for QPA caps and out-of-network billing audit checks.",
+      "best_for": "Billing analysts, actuaries, auditors"
+    },
+    "tags": [
+      "ecfr",
+      "45-cfr-149-140",
+      "qpa",
+      "nsa"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-008",
+  "category": "01-pa-medicaid-ma",
+  "title": "Noncitizen eligibility: Changes to Medicaid and CHIP eligibility rules for noncitizens",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://www.pa.gov/agencies/dhs/resources/snap/noncitizen-eligibility",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). Noncitizen eligibility: Changes to Medicaid and CHIP eligibility rules for noncitizens. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/snap/noncitizen-eligibility.",
+  "laymans_terms": {
+    "what_it_is": "Consumer and caseworker guidance on the October 1, 2026 noncitizen eligibility changes.",
+    "what_it_can_tell_you": "Which groups remain eligible (lawful permanent residents, Cuban/Haitian entrants, COFA migrants, lawfully present children and pregnant/postpartum people) and which lose federally funded coverage.",
+    "what_you_can_do_with_it": "Use to validate immigration-status eligibility logic and to explain document requests in notices.",
+    "best_for": "Caseworkers, eligibility engines, advocates"
+  },
+  "source_record": {
+    "id": "PS-008",
+    "category": "01-pa-medicaid-ma",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "Noncitizen eligibility: Changes to Medicaid and CHIP eligibility rules for noncitizens",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://www.pa.gov/agencies/dhs/resources/snap/noncitizen-eligibility",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). Noncitizen eligibility: Changes to Medicaid and CHIP eligibility rules for noncitizens. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/snap/noncitizen-eligibility.",
+    "laymans_terms": {
+      "what_it_is": "Consumer and caseworker guidance on the October 1, 2026 noncitizen eligibility changes.",
+      "what_it_can_tell_you": "Which groups remain eligible (lawful permanent residents, Cuban/Haitian entrants, COFA migrants, lawfully present children and pregnant/postpartum people) and which lose federally funded coverage.",
+      "what_you_can_do_with_it": "Use to validate immigration-status eligibility logic and to explain document requests in notices.",
+      "best_for": "Caseworkers, eligibility engines, advocates"
+    },
+    "tags": [
+      "medicaid",
+      "chip",
+      "noncitizen",
+      "eligibility",
+      "2026-10-01"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

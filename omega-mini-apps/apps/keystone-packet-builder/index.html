@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Keystone Packet Builder</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Dispute Packet Builder</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== BUILD ===================== -->
+      <section id="tab-build" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Build an on-device check summary</div>
+          <p class="ag-body-s">Same envelope as the Android app's <strong>Export dispute packet (JSON)</strong> — open the result in
+            <strong>PacketViewerActivity</strong>. Runs offline. No network, telemetry or analytics.</p>
+          <p class="ag-caption ag-muted">Identifiers are tokenized before storage. Findings are variance flags for review, not legal conclusions or legal advice.</p>
+        </div>
+
+        <div class="warn-card ag-card">
+          <div class="ag-card-title">⚠ No raw PII in this builder</div>
+          <p class="ag-body-s">Use a <strong>pseudonymized/tokenized claim ID only</strong> — never a patient name, date of birth, SSN, MRN,
+            member ID or street address. Packets built here always carry <code class="ag-mono">pii_included: false</code>.</p>
+        </div>
+
+        <h2 class="ag-section">Packet basics</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field">
+            <input class="ag-input" id="claimId" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Claim ID (tokenized / pseudonymized)</span>
+          </label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Check kind</span>
+              <select class="ag-input sel" id="kindSel">
+                <option value="gfe_check">gfe_check — estimate vs billed</option>
+                <option value="ingestion_check">ingestion_check — denial / payment</option>
+                <option value="manual_summary">manual_summary — findings only</option>
+              </select>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Status</span>
+              <select class="ag-input sel" id="statusSel">
+                <option value="draft">draft</option>
+                <option value="review">review</option>
+                <option value="ready">ready</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="gfeSection">
+          <h2 class="ag-section">Good Faith Estimate check</h2>
+          <div class="ag-card ag-card-outlined">
+            <div class="ag-row form-row">
+              <label class="ag-field grow">
+                <input class="ag-input" id="gfeInput" inputmode="decimal" placeholder=" " autocomplete="off">
+                <span class="ag-label">Good Faith Estimate ($)</span>
+              </label>
+              <label class="ag-field grow">
+                <input class="ag-input" id="billedInput" inputmode="decimal" placeholder=" " autocomplete="off">
+                <span class="ag-label">Final billed ($)</span>
+              </label>
+            </div>
+            <p class="ag-body-s check-out" id="gfeResult" role="status">Enter both amounts to run the $400 threshold check (45 CFR 149.620).</p>
+            <p class="ag-caption ag-muted">variance = billed − estimate, quantized to cents (HALF_UP). ≥ $400.00 → PPDR_ELIGIBLE_OVER_400 · &gt; $0 → VARIANCE_UNDER_400_THRESHOLD · otherwise AT_OR_BELOW_GFE.</p>
+          </div>
+        </div>
+
+        <div id="ingSection" hidden>
+          <h2 class="ag-section">Ingestion check</h2>
+          <div class="ag-card ag-card-outlined">
+            <label class="ag-field">
+              <input class="ag-input" id="denialInput" placeholder=" " autocomplete="off">
+              <span class="ag-label">Denial reason (as written on the notice)</span>
+            </label>
+            <div class="ag-row form-row">
+              <label class="ag-field grow">
+                <input class="ag-input" id="allowedInput" inputmode="decimal" placeholder=" " autocomplete="off">
+                <span class="ag-label">Allowed amount ($)</span>
+              </label>
+              <label class="ag-field grow">
+                <input class="ag-input" id="paidInput" inputmode="decimal" placeholder=" " autocomplete="off">
+                <span class="ag-label">Paid amount ($)</span>
+              </label>
+              <label class="ag-field grow">
+                <input class="ag-input" id="denialCodeInput" placeholder=" " autocomplete="off" autocapitalize="characters" spellcheck="false">
+                <span class="ag-label">Denial code (if any)</span>
+              </label>
+            </div>
+            <p class="ag-body-s check-out" id="ingResult" role="status">Flags vague/placeholder denial reasons and unexplained zero-dollar payments.</p>
+          </div>
+        </div>
+
+        <h2 class="ag-section">Findings</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-caption ag-muted">Check findings are derived automatically above. Add your own manual findings here — they keep the <code class="ag-mono">MAN-</code> prefix when a saved packet is reloaded.</p>
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="findingText" placeholder=" " autocomplete="off">
+              <span class="ag-label">Finding message</span>
+            </label>
+            <label class="ag-field">
+              <span class="ag-label-static">Severity</span>
+              <select class="ag-input sel" id="findingSev">
+                <option>INFO</option><option>WARN</option><option>HIGH</option>
+              </select>
+            </label>
+          </div>
+          <button class="ag-btn ag-btn-tonal ag-btn-block" id="addFindingBtn" type="button">＋ Add finding</button>
+          <div id="findingsList"></div>
+          <p class="ag-caption ag-muted" id="findingsEmpty">No findings yet. Derived check findings will appear in the packet preview.</p>
+        </div>
+
+        <h2 class="ag-section">Evidence records</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-caption ag-muted">Mirrors <code class="ag-mono">evidence_record.schema.json</code>. The SHA-256 check here is <strong>format only</strong> (64 hex chars) — entries are marked <code class="ag-mono">unverified</code> until hashed against the real file.</p>
+          <label class="ag-field">
+            <input class="ag-input" id="evUid" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">evidence_uid</span>
+          </label>
+          <label class="ag-field">
+            <input class="ag-input" id="evPath" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">source_path</span>
+          </label>
+          <label class="ag-field">
+            <input class="ag-input" id="evSha" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">sha256 (64 hex characters)</span>
+          </label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="evRetention" placeholder=" " autocomplete="off">
+              <span class="ag-label">retention_class</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">disposition</span>
+              <select class="ag-input sel" id="evDisposition">
+                <option>retained</option><option>pending_review</option><option>dispose_after_retention</option>
+              </select>
+            </label>
+          </div>
+          <p class="form-msg" id="evMsg" role="status" aria-live="polite"></p>
+          <button class="ag-btn ag-btn-tonal ag-btn-block" id="addEvBtn" type="button">＋ Add evidence record</button>
+          <div id="evList"></div>
+          <p class="ag-caption ag-muted" id="evEmpty">No evidence records yet.</p>
+        </div>
+      </section>
+
+      <!-- ===================== PACKET ===================== -->
+      <section id="tab-packet" class="tab-panel" hidden>
+        <h2 class="ag-section">Packet preview</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-caption ag-muted">Envelope <code class="ag-mono">keystone_dispute_packet</code> · spec <code class="ag-mono">1</code> · engine <code class="ag-mono">android-local</code>. The timestamp updates only when you refresh — fields update live.</p>
+          <pre class="packet-pre ag-selectable" id="packetPreview">…</pre>
+          <div class="ag-row actions-row">
+            <button class="ag-btn ag-btn-tonal" id="refreshBtn" type="button">↻ Refresh timestamp</button>
+            <button class="ag-btn ag-btn-tonal" id="copyPacketBtn" type="button">Copy JSON</button>
+          </div>
+          <div class="ag-row actions-row">
+            <button class="ag-btn" id="savePacketBtn" type="button">Save to library</button>
+            <button class="ag-btn ag-btn-tonal" id="sharePacketBtn" type="button">Share JSON</button>
+          </div>
+          <p class="form-msg ok" id="packetMsg" role="status" aria-live="polite"></p>
+          <p class="ag-caption ag-muted">Save the copied JSON as <code class="ag-mono">summary.json</code> to open it in the Android app's Packet Viewer.</p>
+        </div>
+        <h2 class="ag-section">Envelope validation</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="validate-list" id="validationList"></ul>
+        </div>
+      </section>
+
+      <!-- ===================== LIBRARY ===================== -->
+      <section id="tab-library" class="tab-panel" hidden>
+        <h2 class="ag-section">Saved packets</h2>
+        <p class="ag-caption ag-muted" id="libStats"></p>
+        <div id="libList" class="ag-stack"></div>
+        <div class="ag-empty" id="libEmpty" hidden>
+          <div class="ag-empty-icon">🗂</div>
+          <div class="ag-empty-title">No saved packets yet</div>
+          <p class="ag-muted">Build a packet and tap “Save to library”.</p>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">Runs offline. No network, telemetry, or analytics.</div>
+          <p class="ag-body-s">Identifiers are tokenized before storage. Findings are variance flags for review,
+            not legal conclusions or legal advice.</p>
+        </div>
+
+        <h2 class="ag-section">How a packet flows</h2>
+        <div class="ag-card ag-card-outlined">
+          <ol class="steps">
+            <li>Run a check here (GFE threshold or ingestion) — or in the Android app.</li>
+            <li>Export: copy/share the JSON, or use the Android app's <strong>Export dispute packet (JSON)</strong>.</li>
+            <li>Open it in <strong>PacketViewerActivity</strong> (<code class="ag-mono">summary.json</code>) — it renders packet type/kind, engine, schema/spec, claim ID, status, findings, fields and disclaimer.</li>
+            <li>Verify dates, amounts and eligibility before sending any dispute.</li>
+          </ol>
+        </div>
+
+        <h2 class="ag-section">Envelope (schema 1 / spec 1)</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Required: <code class="ag-mono">packet_type</code> (<code class="ag-mono">keystone_dispute_packet</code>),
+            <code class="ag-mono">schema_version</code>, <code class="ag-mono">packet_spec_version</code> (<code class="ag-mono">"1"</code>).
+            Kinds: <code class="ag-mono">full_audit_packet</code> (python-full) or <code class="ag-mono">on_device_check_summary</code> (android-local).</p>
+          <p class="ag-caption ag-muted">Built by this mini app with engine <code class="ag-mono">android-local</code> and source <code class="ag-mono">miniapp_packet_builder</code> so on-device summaries stay distinguishable.</p>
+        </div>
+
+        <h2 class="ag-section">Checks mirrored here</h2>
+        <div class="ag-card ag-card-outlined">
+          <p><strong>GFE threshold (45 CFR 149.620)</strong></p>
+          <p class="ag-body-s">Variance ≥ $400.00 → <code class="ag-mono">PPDR_ELIGIBLE_OVER_400</code>; &gt; $0 →
+            <code class="ag-mono">VARIANCE_UNDER_400_THRESHOLD</code>; otherwise <code class="ag-mono">AT_OR_BELOW_GFE</code>.
+            Exact cent arithmetic, HALF_UP.</p>
+          <p><strong>Vague denial reasons</strong></p>
+          <p class="ag-body-s">Whole reason is a placeholder (N/A, NONE, NULL, OTHER, MISC, UNKNOWN, PENDING, TBD…),
+            shorter than 8 characters, or every token in it is a placeholder.</p>
+          <p><strong>Zero-payment anomaly</strong></p>
+          <p class="ag-body-s">Allowed &gt; $0, paid = $0, and no denial code present.</p>
+        </div>
+
+        <h2 class="ag-section">Evidence records</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Required by <code class="ag-mono">evidence_record.schema.json</code>:
+            <code class="ag-mono">evidence_uid</code>, <code class="ag-mono">retention_class</code>, <code class="ag-mono">source_path</code>,
+            <code class="ag-mono">sha256</code> (64 hex), <code class="ag-mono">collected_at</code>. Optional: size, deadline, retain_until,
+            disposition, notes, claim_id, audit_run_id, mime_type, verification_status
+            (<code class="ag-mono">verified | unverified | mismatch | error</code>).</p>
+        </div>
+
+        <div class="ag-card warn-card">
+          <div class="ag-card-title">Disclaimer (as emitted)</div>
+          <p class="ag-body-s">Informational only. Not legal advice. Verify dates, amounts, and eligibility before sending any dispute.</p>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="build" aria-selected="true"><span class="ag-navbar-icon">🧾</span><span class="ag-navbar-label">Build</span></button>
+      <button class="ag-navbar-item" data-tab="packet" aria-selected="false"><span class="ag-navbar-icon">{ }</span><span class="ag-navbar-label">Packet</span></button>
+      <button class="ag-navbar-item" data-tab="library" aria-selected="false"><span class="ag-navbar-icon">🗂</span><span class="ag-navbar-label">Library</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

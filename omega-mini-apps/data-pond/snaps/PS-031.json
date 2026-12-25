@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-031",
+  "category": "04-federal-statutes-regulations",
+  "title": "Community engagement requirement for certain individuals (CMS-2454-IFC) overview slide deck",
+  "author": "Centers for Medicare & Medicaid Services",
+  "year": "2025",
+  "site": "Medicaid.gov",
+  "url": "https://medicaid.gov/medicaid/downloads/ce-requirement-ifc-deck.pdf",
+  "apa_7th": "Centers for Medicare & Medicaid Services (2025). Community engagement requirement for certain individuals (CMS-2454-IFC) overview slide deck. Medicaid.gov. https://medicaid.gov/medicaid/downloads/ce-requirement-ifc-deck.pdf.",
+  "laymans_terms": {
+    "what_it_is": "CMS implementation slides for the § 71119 Medicaid community engagement requirement.",
+    "what_it_can_tell_you": "Federal interpretation of the 80-hour monthly activity requirement, exceptions, and the January 1, 2027 start date.",
+    "what_you_can_do_with_it": "Use as the federal regulatory companion to state work-requirement guidance.",
+    "best_for": "Policy analysts, compliance reviewers"
+  },
+  "source_record": {
+    "id": "PS-031",
+    "category": "04-federal-statutes-regulations",
+    "approved_primary_source": true,
+    "author": "Centers for Medicare & Medicaid Services",
+    "year": "2025",
+    "title": "Community engagement requirement for certain individuals (CMS-2454-IFC) overview slide deck",
+    "site": "Medicaid.gov",
+    "url": "https://medicaid.gov/medicaid/downloads/ce-requirement-ifc-deck.pdf",
+    "apa_7th": "Centers for Medicare & Medicaid Services (2025). Community engagement requirement for certain individuals (CMS-2454-IFC) overview slide deck. Medicaid.gov. https://medicaid.gov/medicaid/downloads/ce-requirement-ifc-deck.pdf.",
+    "laymans_terms": {
+      "what_it_is": "CMS implementation slides for the § 71119 Medicaid community engagement requirement.",
+      "what_it_can_tell_you": "Federal interpretation of the 80-hour monthly activity requirement, exceptions, and the January 1, 2027 start date.",
+      "what_you_can_do_with_it": "Use as the federal regulatory companion to state work-requirement guidance.",
+      "best_for": "Policy analysts, compliance reviewers"
+    },
+    "tags": [
+      "cms",
+      "work-requirements",
+      "71119",
+      "ifc"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

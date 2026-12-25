@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.pa.ratingdashboard",
+  "name": "PA Rating Dashboard",
+  "version": "1.0.0",
+  "description": "Pennsylvania ACA dashboard keyed to RA1-RA9 and all 67 counties (42XXX FIPS): synchronized area/county selector, KPI tiles, issuer comparison matrix, enrollment bars, audit/filing status with documented PY2027 dark-pattern detectors — offline seed data, clearly labeled",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#0B5563"
+}

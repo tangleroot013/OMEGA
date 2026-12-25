@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-057",
+  "category": "04-federal-statutes-regulations",
+  "title": "42 CFR § 405.962: Timeframe for filing a request for a reconsideration",
+  "author": "Electronic Code of Federal Regulations",
+  "year": "2026",
+  "site": "eCFR (GovInfo / National Archives)",
+  "url": "https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962",
+  "apa_7th": "Electronic Code of Federal Regulations (2026). 42 CFR § 405.962: Timeframe for filing a request for a reconsideration. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962.",
+  "laymans_terms": {
+    "what_it_is": "The federal regulation setting the QIC reconsideration filing window for Original Medicare.",
+    "what_it_can_tell_you": "The 180-day Level 2 QIC reconsideration deadline and the 5-day presumed receipt offset.",
+    "what_you_can_do_with_it": "Use as the authority for Medicare Level 2 external/reconsideration clocks.",
+    "best_for": "Legal reviewers, appeals staff"
+  },
+  "source_record": {
+    "id": "PS-057",
+    "category": "04-federal-statutes-regulations",
+    "approved_primary_source": true,
+    "author": "Electronic Code of Federal Regulations",
+    "year": "2026",
+    "title": "42 CFR § 405.962: Timeframe for filing a request for a reconsideration",
+    "site": "eCFR (GovInfo / National Archives)",
+    "url": "https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962",
+    "apa_7th": "Electronic Code of Federal Regulations (2026). 42 CFR § 405.962: Timeframe for filing a request for a reconsideration. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/section-405.962.",
+    "laymans_terms": {
+      "what_it_is": "The federal regulation setting the QIC reconsideration filing window for Original Medicare.",
+      "what_it_can_tell_you": "The 180-day Level 2 QIC reconsideration deadline and the 5-day presumed receipt offset.",
+      "what_you_can_do_with_it": "Use as the authority for Medicare Level 2 external/reconsideration clocks.",
+      "best_for": "Legal reviewers, appeals staff"
+    },
+    "tags": [
+      "medicare",
+      "42-cfr-405-962",
+      "qic",
+      "180-days"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

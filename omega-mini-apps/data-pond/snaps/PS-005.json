@@ -1,0 +1,46 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-005",
+  "category": "01-pa-medicaid-ma",
+  "title": "Helping Pennsylvanians prepare for major federal changes coming to Medicaid, ensuring eligible residents continue to be covered",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://www.pa.gov/agencies/dhs/newsroom/helping-pennsylvanians-prepare-for-major-federal-changes-to-medi",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). Helping Pennsylvanians prepare for major federal changes coming to Medicaid, ensuring eligible residents continue to be covered. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/newsroom/helping-pennsylvanians-prepare-for-major-federal-changes-to-medi.",
+  "laymans_terms": {
+    "what_it_is": "Official announcement of DHS mailings, automated calls, and texts to affected Medicaid recipients.",
+    "what_it_can_tell_you": "The official contact channels: text short code 69217, automated calls from 1-877-839-4782, and mailed letters available in six languages.",
+    "what_you_can_do_with_it": "Build anti-phishing verification rules and consumer warnings around these exact numbers; never treat other numbers as DHS outreach.",
+    "best_for": "Consumer tooling, anti-phishing, outreach teams"
+  },
+  "source_record": {
+    "id": "PS-005",
+    "category": "01-pa-medicaid-ma",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "Helping Pennsylvanians prepare for major federal changes coming to Medicaid, ensuring eligible residents continue to be covered",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://www.pa.gov/agencies/dhs/newsroom/helping-pennsylvanians-prepare-for-major-federal-changes-to-medi",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). Helping Pennsylvanians prepare for major federal changes coming to Medicaid, ensuring eligible residents continue to be covered. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/newsroom/helping-pennsylvanians-prepare-for-major-federal-changes-to-medi.",
+    "laymans_terms": {
+      "what_it_is": "Official announcement of DHS mailings, automated calls, and texts to affected Medicaid recipients.",
+      "what_it_can_tell_you": "The official contact channels: text short code 69217, automated calls from 1-877-839-4782, and mailed letters available in six languages.",
+      "what_you_can_do_with_it": "Build anti-phishing verification rules and consumer warnings around these exact numbers; never treat other numbers as DHS outreach.",
+      "best_for": "Consumer tooling, anti-phishing, outreach teams"
+    },
+    "tags": [
+      "medicaid",
+      "notices",
+      "69217",
+      "anti-phishing",
+      "communications"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

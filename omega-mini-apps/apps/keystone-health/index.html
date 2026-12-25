@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Keystone Health</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Keystone Health</h1>
+      <div class="ag-appbar-actions">
+        <span class="ag-badge ag-badge-neutral" title="Bundled sample data, not live premiums">SAMPLE DATA</span>
+      </div>
+    </header>
+    <main class="ag-content">
+
+      <section id="tab-plans" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Pennsylvania at a glance</div>
+          <p class="ag-body-s">Health plans keyed to Pennsylvania's 9 geographic rating areas and 67 counties,
+            plus a forensic claim-audit intake. This v1 is fully offline: the plan catalog is a clearly-labelled
+            <strong>illustrative sample</strong> for learning the structure — verify real premiums, networks and
+            availability on Pennie / HealthCare.gov before enrolling.</p>
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Rating areas</div><div class="ag-title stat-val">9</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Counties</div><div class="ag-title stat-val">67</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Sample plans</div><div class="ag-title stat-val" id="statPlans">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">★ Favorites</div><div class="ag-title stat-val" id="statFavs">0</div></div>
+          </div>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row panel-head"><span class="ag-title grow">📍 County → rating area</span></div>
+          <label class="ag-field grow">
+            <span class="ag-label-static">County</span>
+            <select class="ag-input sel" id="lookupCounty"></select>
+          </label>
+          <div id="lookupResult" class="ag-stack"></div>
+          <div class="ag-row" style="margin-top:10px">
+            <button class="ag-btn ag-btn-tonal" id="lookupPlansBtn" type="button">View plans in this area</button>
+            <button class="ag-btn ag-btn-tonal" id="lookupAuditBtn" type="button">Audit a claim here</button>
+          </div>
+          <p class="form-msg" id="lookupMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row panel-head">
+            <span class="ag-title grow">🏥 Sample plans</span>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="clearFiltersBtn" type="button">Reset filters</button>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Rating area</span>
+              <select class="ag-input sel" id="areaFilter"></select>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Metal tier</span>
+              <select class="ag-input sel" id="metalFilter">
+                <option value="" selected>All tiers</option>
+                <option value="Bronze">Bronze</option>
+                <option value="Silver">Silver</option>
+                <option value="Gold">Gold</option>
+                <option value="Platinum">Platinum</option>
+                <option value="Catastrophic">Catastrophic</option>
+              </select>
+            </label>
+          </div>
+          <label class="ag-field">
+            <input class="ag-input" id="issuerSearch" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Search issuer or plan type (e.g. Geisinger, HMO)</span>
+          </label>
+          <label class="switch-row compact"><input type="checkbox" class="ag-switch" id="favOnlyPlans"><span>Favorites only ★</span></label>
+          <p class="ag-caption ag-muted" id="plansMeta">Loading…</p>
+          <div id="planList" class="ag-stack"></div>
+          <p class="form-msg" id="planMsg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="tab-audit" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Forensic claim intake</div>
+          <p class="ag-body-s">Add a claim (EOB / bill / collection letter) and get heuristic flags:
+            PA 4-year SOL, billed-vs-allowed variance, No Surprises Act emergency cost-sharing, and
+            501(r) ECA timing. Heuristics only — not legal, tax or enrollment advice.</p>
+          <p class="ag-body-s"><strong>Privacy:</strong> do not enter a patient name, SSN, DOB, MRN, member ID
+            or street address. Use the pseudonym helper: a private reference is hashed on-device, only the
+            short hash is saved.</p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row panel-head"><span class="ag-title grow">＋ New claim</span></div>
+          <label class="ag-field">
+            <input class="ag-input" id="pseudoInput" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Pseudonym (saved — no raw identifiers)</span>
+          </label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="privateRef" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Private ref for hashing (never saved)</span>
+            </label>
+            <button class="ag-btn ag-btn-tonal" id="pseudoBtn" type="button">Pseudonymize</button>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">County</span>
+              <select class="ag-input sel" id="auditCounty"></select>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Date of service</span>
+              <input class="ag-input" id="serviceDate" type="date">
+            </label>
+          </div>
+          <p class="ag-caption ag-muted" id="auditAreaHint"></p>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">First statement date (501(r))</span>
+              <input class="ag-input" id="firstStatement" type="date">
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">ECA date, if any</span>
+              <input class="ag-input" id="ecaDate" type="date">
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Setting</span>
+              <select class="ag-input sel" id="auditSetting">
+                <option value="innetwork" selected>In-network</option>
+                <option value="oon">Out-of-network (non-emergency)</option>
+                <option value="emergency_oon">Emergency — out-of-network</option>
+                <option value="nonprofit_hospital">Nonprofit hospital billing</option>
+                <option value="outpatient">Outpatient / professional</option>
+              </select>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Collector track</span>
+              <select class="ag-input sel" id="auditTrack">
+                <option value="none" selected>None / not in collections</option>
+                <option value="fdcpa">Track A — FDCPA (debt collector)</option>
+                <option value="fceua">Track B — PA FCEUA (original creditor)</option>
+              </select>
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow"><span class="ag-label-static">Billed $</span><input class="ag-input" id="billedAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></label>
+            <label class="ag-field grow"><span class="ag-label-static">Allowed / paid $</span><input class="ag-input" id="allowedAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow"><span class="ag-label-static">Patient responsibility $</span><input class="ag-input" id="patientAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></label>
+            <label class="ag-field grow"><span class="ag-label-static">In-network cost-share est. $ (NSA)</span><input class="ag-input" id="inNetAmt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="—"></label>
+          </div>
+          <label class="switch-row compact"><input type="checkbox" class="ag-switch" id="auditNonprofit"><span>Nonprofit hospital (501(r) applies)</span></label>
+          <label class="switch-row compact"><input type="checkbox" class="ag-switch" id="auditEca"><span>ECA taken (suit / lien / credit report / debt sale)</span></label>
+          <div id="auditPreview" class="ag-stack"></div>
+          <button class="ag-btn ag-btn-block" id="saveClaimBtn" type="button">Save claim &amp; audit</button>
+          <p class="form-msg" id="claimMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row panel-head">
+            <span class="ag-title grow">🗂 Saved claims</span>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="clearSeedBtn" type="button">Remove samples</button>
+          </div>
+          <p class="ag-caption ag-muted" id="claimsMeta"></p>
+          <div id="claimsList" class="ag-stack"></div>
+          <p class="form-msg" id="claimsMsg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="tab-areas" class="tab-panel" hidden>
+        <h2 class="ag-section">All 9 rating areas · 67 counties</h2>
+        <p class="ag-body-s">County → rating-area mapping follows the CMS Pennsylvania Geographic Rating Areas list
+          (individual &amp; small-group markets). Area nicknames here (e.g. “Capital”) are informal anchors only.</p>
+        <div id="areasList" class="ag-stack"></div>
+      </section>
+
+      <section id="tab-guide" class="tab-panel" hidden>
+        <h2 class="ag-section">About this app</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s"><strong>Keystone Health</strong> is a pocket companion for the Keystone Health
+            Pennsylvania forensic-audit work: find a county's rating area, browse a sample plan catalog by
+            area/tier/issuer, and intake claims locally with SOL / NSA / 501(r) / variance flags.</p>
+          <p class="ag-body-s">It is <strong>not</strong> an insurer, enrollment service, or law firm. Sample premiums
+            are illustrative placeholders — always verify current plans on Pennie (Pennsylvania's exchange) or
+            HealthCare.gov, and confirm SOL accrual, FDCPA/FCEUA track, NSA and 501(r) questions with qualified counsel.</p>
+        </div>
+        <h2 class="ag-section">Sources &amp; reading the flags</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>CMS — Pennsylvania Geographic Rating Areas</strong> (county → Rating Area 1–9, page last modified 2024-09-10).</li>
+            <li><strong>PA 4-year SOL heuristic</strong> — service date + 4 years. Accrual, tolling and revival vary; the flag is a review prompt, not a ruling.</li>
+            <li><strong>NSA flag</strong> — emergency out-of-network care should generally be cost-shared at in-network levels; compare patient responsibility with your in-network estimate.</li>
+            <li><strong>501(r) flag</strong> — nonprofit hospitals must generally wait 120 days after the first post-discharge statement before extraordinary collection actions (ECAs), and offer a financial assistance policy process.</li>
+            <li><strong>Collector track</strong> — Track A = FDCPA (third-party debt collector); Track B = PA Fair Credit Extension Uniform Act (FCEUA) framing for original creditors. Classification is fact-specific.</li>
+          </ul>
+          <ul class="ag-list">
+            <li><a class="ag-item" href="https://www.cms.gov/cciio/programs-and-initiatives/health-insurance-market-reforms/pa-gra"><span class="ag-item-body"><span class="ag-item-title">CMS PA rating areas</span><span class="ag-item-sub">Official county → area list</span></span><span aria-hidden="true">↗</span></a></li>
+            <li><a class="ag-item" href="https://www.healthcare.gov/see-plans/"><span class="ag-item-body"><span class="ag-item-title">HealthCare.gov — see plans</span><span class="ag-item-sub">Live plan search (outside this app)</span></span><span aria-hidden="true">↗</span></a></li>
+            <li><a class="ag-item" href="https://www.pennie.com/"><span class="ag-item-body"><span class="ag-item-title">Pennie</span><span class="ag-item-sub">Pennsylvania's official health exchange</span></span><span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+        <h2 class="ag-section">Audit note</h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title">Working note</div>
+          <textarea class="ag-textarea" id="guideNote" placeholder=" " rows="3"></textarea>
+          <span class="ag-label-static">Saved on-device only. Keep raw identifiers out of notes too.</span>
+          <button class="ag-btn ag-btn-tonal ag-btn-block" id="saveNoteBtn" type="button">Save note</button>
+          <p class="form-msg ok" id="noteMsg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="plans" aria-selected="true"><span class="ag-navbar-icon">🏥</span><span class="ag-navbar-label">Plans</span></button>
+      <button class="ag-navbar-item" data-tab="audit" aria-selected="false"><span class="ag-navbar-icon">⚖</span><span class="ag-navbar-label">Audit</span></button>
+      <button class="ag-navbar-item" data-tab="areas" aria-selected="false"><span class="ag-navbar-icon">🗺</span><span class="ag-navbar-label">Areas</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

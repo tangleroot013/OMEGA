@@ -1,0 +1,72 @@
+{
+  "audit_notes": "Level 5 federal district court AIC increases from $1,960 (2026) to $2,000 on/after 2027-01-01; Level 3 ALJ remains $200.",
+  "authority_citation": "CMS-4208-F3 / CMS-4212-F; 42 CFR \u00a7 405.942; CMS CY 2027 Amount-in-Controversy Notice",
+  "effective_date": "2027-01-01",
+  "escalation_venue": {
+    "excludes_pid_external_review": false,
+    "primary_venue": "CMS Administrative Law Judge / Office of Medicare Hearings and Appeals",
+    "stages": [
+      {
+        "amount_in_controversy_usd": 200,
+        "deadline": {
+          "authority_citation": "42 CFR \u00a7 405.942",
+          "clock_basis": "RECEIPT_DATE_PRESUMED_5D",
+          "presumed_receipt_offset_days": 5,
+          "window_unit": "DAYS",
+          "window_value": 60
+        },
+        "level": "LEVEL_3_ALJ",
+        "venue_name": "Office of Medicare Hearings and Appeals (OMHA ALJ)",
+        "venue_type": "OMHA_ALJ"
+      },
+      {
+        "amount_in_controversy_usd": 2000,
+        "deadline": {
+          "authority_citation": "CMS CY 2027 Amount-in-Controversy Notice",
+          "clock_basis": "RECEIPT_DATE_PRESUMED_5D",
+          "presumed_receipt_offset_days": 5,
+          "window_unit": "DAYS",
+          "window_value": 60
+        },
+        "level": "LEVEL_5_FEDERAL_COURT",
+        "venue_name": "U.S. District Court",
+        "venue_type": "FEDERAL_DISTRICT_COURT"
+      }
+    ]
+  },
+  "jurisdiction": "FEDERAL",
+  "parameters": {
+    "alj_amount_in_controversy_usd_2026": 200,
+    "alj_amount_in_controversy_usd_2027": 200,
+    "electronic_prior_authorization_readiness": "2027-01-01",
+    "federal_court_amount_in_controversy_usd_2026": 1960,
+    "federal_court_amount_in_controversy_usd_2027": 2000
+  },
+  "program": "MEDICARE",
+  "rule_layer": "MUTABLE_THRESHOLD",
+  "schema_version": "1.0.0",
+  "snapshot_id": "medicare-2027-aic-thresholds",
+  "source_urls": [
+    {
+      "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+      "retrieved_at": "2026-12-25",
+      "source_type": "FEDERAL_REGULATION",
+      "url": "https://cms.gov/Medicare/Appeals-and-Grievances/OrgMedFFSAppeals/OMHA-ALJ-Hearing"
+    },
+    {
+      "publisher": "Centers for Medicare & Medicaid Services (CMS)",
+      "retrieved_at": "2026-12-25",
+      "source_type": "FEDERAL_REGULATION",
+      "url": "https://cms.gov/medicare/appeals-and-grievances/mmcag/fed"
+    },
+    {
+      "publisher": "eCFR / National Archives",
+      "retrieved_at": "2026-12-25",
+      "source_type": "FEDERAL_REGULATION",
+      "url": "https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/subject-group-ECFRb9598276d36c135/section-405.942"
+    }
+  ],
+  "status": "FINALIZED",
+  "title": "Medicare CY 2027 Amount-in-Controversy Thresholds and Rulemaking Dockets",
+  "verified_date": "2026-12-25"
+}

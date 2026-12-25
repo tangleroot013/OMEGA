@@ -1,0 +1,21 @@
+{
+  "prepush_boundary": {
+    "shallow_clones": "Pre-push hook runs full manifest verification; shallow clones (--depth 1) may fail on sha256sum -c if history not fetched. Recommend: git fetch --unshallow before push, or skip manifest check for shallow repos.",
+    "annotated_vs_lightweight_tags": "Annotated tags carry full metadata (tagger, date, message); lightweight tags are just pointers. Pre-push hook reads all refs/heads/* regardless of tag type. No special behavior difference for the hook itself, but documented for audit trail completeness.",
+    "multi_ref_pushes": "When pushing multiple refs (e.g., main + feature branch), hook processes each stdin tuple independently. If one branch is fast-forward and another rejected, hook exits 1 on the rejected branch but still validates the fast-forward branch's manifest. Entire git push aborted if any ref fails.",
+    "documented_behaviors": [
+      "fast-forward branches validated normally",
+      "rejected branches cause exit 1, aborting the entire push",
+      "each ref_tuple processed independently in while loop",
+      "error on one ref does not prevent validation of others before the final exit decision"
+    ]
+  },
+  "backup_sidecar": {
+    "atomic_generation": ".bundle.sha256 sidecar files must be generated atomically alongside backups/*.bundle (same three-phase pattern: mkstemp \u2192 fsync \u2192 os.replace)",
+    "reject_path_traversal": "Sidecar manifest entries must use basename-only or explicitly relative paths; reject any entry containing '..' or absolute paths",
+    "reject_duplicate_filenames": "No duplicate bundle filenames allowed in a single sidecar manifest; if multiple .bundle.sha256 files reference the same bundle name, the commit is rejected",
+    "sidecar_format": "Each line: {hex_sha256}  {bundle_filename} (sha256sum-compatible format)",
+    "generation_check": "Pre-push hook validates: 1) sidecar exists for each .bundle in repo/backups/, 2) no path traversal, 3) no duplicate filenames, 4) each digest matches sha256sum of corresponding bundle"
+  },
+  "generation_timestamp": "2026-12-25T08:30:00-05:00"
+}

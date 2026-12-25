@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>App Registry</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">App Registry</h1>
+    </header>
+    <main class="ag-content">
+
+      <section id="tab-registry" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Your apps, under control</div>
+          <p class="ag-body-s">A manual registry of the apps you care about — search, filter, favourite and export.
+            A WebView app can't enumerate installed Android apps, so entries are yours to add (pinned seeds from this session's APKs included).</p>
+        </div>
+        <label class="ag-field">
+          <input class="ag-input" id="searchInput" type="search" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+          <span class="ag-label">Search name or package</span>
+        </label>
+        <div class="ag-row form-row">
+          <label class="ag-field grow">
+            <span class="ag-label-static">Category</span>
+            <select class="ag-input sel" id="catFilter">
+              <option value="all">All categories</option>
+            </select>
+          </label>
+          <label class="ag-field grow">
+            <span class="ag-label-static">Sort</span>
+            <select class="ag-input sel" id="sortSel">
+              <option value="name">Name A-Z</option>
+              <option value="recent">Recently added</option>
+              <option value="package">Package A-Z</option>
+            </select>
+          </label>
+        </div>
+        <label class="switch-row compact"><input type="checkbox" class="ag-switch" id="favOnly"><span>Favorites only</span></label>
+        <p class="ag-caption ag-muted" id="regStats"></p>
+        <div id="entryList" class="ag-stack"></div>
+        <div class="ag-empty" id="entryEmpty" hidden>
+          <div class="ag-empty-icon">▦</div>
+          <div class="ag-empty-title">Nothing matches</div>
+          <p class="ag-muted">Add an app in the Add tab, or widen the filters.</p>
+        </div>
+        <p class="ag-caption ag-muted">Inspired by App List (net.stargw.applist) and AppListBackup — local registry + export, no installed-app scanning.</p>
+      </section>
+
+      <section id="tab-add" class="tab-panel" hidden>
+        <h2 class="ag-section" id="formTitle">Add an app</h2>
+        <form class="ag-card ag-card-outlined" id="entryForm">
+          <label class="ag-field">
+            <input class="ag-input" id="eName" placeholder=" " autocomplete="off">
+            <span class="ag-label">App name</span>
+          </label>
+          <label class="ag-field">
+            <input class="ag-input" id="ePkg" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Package id (e.g. com.example.app)</span>
+          </label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="eVersion" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Version (optional)</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Category</span>
+              <select class="ag-input sel" id="eCategory">
+                <option>App</option><option>Game</option><option>Tool</option><option>Media</option>
+                <option>Productivity</option><option>System</option><option>Finance</option><option>Health</option><option>Other</option>
+              </select>
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Source</span>
+              <select class="ag-input sel" id="eSource">
+                <option value="unknown">Unknown</option><option value="play">Google Play</option><option value="fdroid">F-Droid</option>
+                <option value="github">GitHub</option><option value="sideloaded">Sideloaded APK</option><option value="system">Preinstalled / system</option>
+              </select>
+            </label>
+            <label class="switch-row compact grow"><input type="checkbox" class="ag-switch" id="eFav"><span>Favorite ★</span></label>
+          </div>
+          <label class="ag-field">
+            <textarea class="ag-textarea" id="eNotes" placeholder=" " rows="2"></textarea>
+            <span class="ag-label">Notes (optional)</span>
+          </label>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+          <button class="ag-btn ag-btn-block" id="saveEntryBtn" type="submit">Save app</button>
+          <button class="ag-btn ag-btn-tonal ag-btn-block cancel-row" id="cancelEditBtn" type="button" hidden>Cancel editing</button>
+        </form>
+      </section>
+
+      <section id="tab-import" class="tab-panel" hidden>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title">Bulk import by package id</div>
+          <p class="ag-body-s">One entry per line. Each line is either a bare package id, or
+            <code class="ag-mono">Display Name = package.id</code>, or <code class="ag-mono">Display Name, package.id</code>.
+            Duplicates (already in the registry, or repeated in the paste) are skipped and counted.</p>
+          <textarea class="ag-textarea import-area" id="importText" spellcheck="false" placeholder="com.example.app&#10;My App, org.example.tool"></textarea>
+          <label class="ag-field">
+            <span class="ag-label-static">Default category for imported apps</span>
+            <select class="ag-input sel" id="importCat">
+              <option>App</option><option>Game</option><option>Tool</option><option>Media</option>
+              <option>Productivity</option><option>System</option><option>Finance</option><option>Health</option><option>Other</option>
+            </select>
+          </label>
+          <p class="form-msg" id="importMsg" role="status" aria-live="polite"></p>
+          <button class="ag-btn ag-btn-block" id="importBtn" type="button">Import packages</button>
+        </div>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title">Where package ids come from</div>
+          <p class="ag-body-s">Play Store / F-Droid page URLs end with the package id (<code class="ag-mono">?id=…</code> / <code class="ag-mono">/packages/…</code>).
+            APK filenames and manifests also carry it. This app cannot scan installed apps itself — paste ids you already know.</p>
+        </div>
+      </section>
+
+      <section id="tab-export" class="tab-panel" hidden>
+        <h2 class="ag-section">Export format</h2>
+        <div class="ag-segmented export-seg" role="group" aria-label="Export format">
+          <button type="button" class="is-selected" data-fmt="md" aria-pressed="true">Markdown</button>
+          <button type="button" data-fmt="csv" aria-pressed="false">CSV</button>
+          <button type="button" data-fmt="html" aria-pressed="false">HTML</button>
+          <button type="button" data-fmt="json" aria-pressed="false">JSON</button>
+        </div>
+        <p class="ag-caption ag-muted" id="exportStats"></p>
+        <pre class="export-pre ag-selectable" id="exportOut"></pre>
+        <div class="ag-row actions-row">
+          <button class="ag-btn" id="copyExportBtn" type="button">Copy export</button>
+          <button class="ag-btn ag-btn-tonal" id="shareExportBtn" type="button">Share export</button>
+        </div>
+        <p class="form-msg ok" id="exportMsg" role="status" aria-live="polite"></p>
+        <div class="ag-card ag-card-outlined guide-card">
+          <div class="ag-card-title">About the originals</div>
+          <p class="ag-body-s"><strong>App List</strong> (net.stargw.applist) lists installed apps on the device.
+            <strong>AppListBackup</strong> backs a list up to files (Markdown with Play/F-Droid links, CSV, HTML) and includes a Tasker plugin.
+            This mini app keeps the registry + export half — entries are manual because a WebView page has no installed-apps API.</p>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="registry" aria-selected="true"><span class="ag-navbar-icon">▦</span><span class="ag-navbar-label">Registry</span></button>
+      <button class="ag-navbar-item" data-tab="add" aria-selected="false"><span class="ag-navbar-icon">＋</span><span class="ag-navbar-label">Add</span></button>
+      <button class="ag-navbar-item" data-tab="import" aria-selected="false"><span class="ag-navbar-icon">⇥</span><span class="ag-navbar-label">Import</span></button>
+      <button class="ag-navbar-item" data-tab="export" aria-selected="false"><span class="ag-navbar-icon">⤴</span><span class="ag-navbar-label">Export</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

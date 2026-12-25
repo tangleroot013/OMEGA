@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-030",
+  "category": "04-federal-statutes-regulations",
+  "title": "Public Law 119-21 (H.R. 1), enacted July 4, 2025",
+  "author": "United States Congress",
+  "year": "2025",
+  "site": "GovInfo",
+  "url": "https://www.govinfo.gov/link/plaw/119/public/21",
+  "apa_7th": "United States Congress (2025). Public Law 119-21 (H.R. 1), enacted July 4, 2025. GovInfo. https://www.govinfo.gov/link/plaw/119/public/21.",
+  "laymans_terms": {
+    "what_it_is": "The enacted federal reconciliation statute driving 2026-2027 health coverage changes.",
+    "what_it_can_tell_you": "The statutory text behind Medicaid community engagement (§ 71119), semiannual renewals (§ 71107), retroactive coverage (§ 71112), noncitizen limits (§ 71109), and APTC changes.",
+    "what_you_can_do_with_it": "Cite as the root statutory authority; use pinpoint section numbers for each rule.",
+    "best_for": "Legal reviewers, auditors, researchers"
+  },
+  "source_record": {
+    "id": "PS-030",
+    "category": "04-federal-statutes-regulations",
+    "approved_primary_source": true,
+    "author": "United States Congress",
+    "year": "2025",
+    "title": "Public Law 119-21 (H.R. 1), enacted July 4, 2025",
+    "site": "GovInfo",
+    "url": "https://www.govinfo.gov/link/plaw/119/public/21",
+    "apa_7th": "United States Congress (2025). Public Law 119-21 (H.R. 1), enacted July 4, 2025. GovInfo. https://www.govinfo.gov/link/plaw/119/public/21.",
+    "laymans_terms": {
+      "what_it_is": "The enacted federal reconciliation statute driving 2026-2027 health coverage changes.",
+      "what_it_can_tell_you": "The statutory text behind Medicaid community engagement (§ 71119), semiannual renewals (§ 71107), retroactive coverage (§ 71112), noncitizen limits (§ 71109), and APTC changes.",
+      "what_you_can_do_with_it": "Cite as the root statutory authority; use pinpoint section numbers for each rule.",
+      "best_for": "Legal reviewers, auditors, researchers"
+    },
+    "tags": [
+      "statute",
+      "hr1",
+      "pl-119-21",
+      "section-pinpoints"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

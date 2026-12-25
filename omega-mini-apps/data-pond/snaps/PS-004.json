@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-004",
+  "category": "01-pa-medicaid-ma",
+  "title": "Be ready, stay covered: Shapiro administration helps Medicaid recipients maintain coverage",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://www.pa.gov/agencies/dhs/newsroom/be-ready--stay-covered--shapiro-admin-medicaid-recipients-mainta",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). Be ready, stay covered: Shapiro administration helps Medicaid recipients maintain coverage. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/newsroom/be-ready--stay-covered--shapiro-admin-medicaid-recipients-mainta.",
+  "laymans_terms": {
+    "what_it_is": "Consumer-facing news release about 2027 Medicaid changes and renewal timing.",
+    "what_it_can_tell_you": "Examples of how the six-month renewal clock starts after the first 2027 determination and why the hold-harmless period does not delay six-month renewals.",
+    "what_you_can_do_with_it": "Use the worked date examples to explain renewal timing to members and to build date-calculation test cases.",
+    "best_for": "Consumers, benefits navigators, QA engineers"
+  },
+  "source_record": {
+    "id": "PS-004",
+    "category": "01-pa-medicaid-ma",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "Be ready, stay covered: Shapiro administration helps Medicaid recipients maintain coverage",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://www.pa.gov/agencies/dhs/newsroom/be-ready--stay-covered--shapiro-admin-medicaid-recipients-mainta",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). Be ready, stay covered: Shapiro administration helps Medicaid recipients maintain coverage. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/newsroom/be-ready--stay-covered--shapiro-admin-medicaid-recipients-mainta.",
+    "laymans_terms": {
+      "what_it_is": "Consumer-facing news release about 2027 Medicaid changes and renewal timing.",
+      "what_it_can_tell_you": "Examples of how the six-month renewal clock starts after the first 2027 determination and why the hold-harmless period does not delay six-month renewals.",
+      "what_you_can_do_with_it": "Use the worked date examples to explain renewal timing to members and to build date-calculation test cases.",
+      "best_for": "Consumers, benefits navigators, QA engineers"
+    },
+    "tags": [
+      "medicaid",
+      "renewals",
+      "examples",
+      "hold-harmless"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-038",
+  "category": "04-federal-statutes-regulations",
+  "title": "The No Surprises Act at a glance: Protecting consumers against unexpected medical bills",
+  "author": "Centers for Medicare & Medicaid Services",
+  "year": "2026",
+  "site": "CMS",
+  "url": "https://cms.gov/files/document/nsa-at-a-glance.pdf",
+  "apa_7th": "Centers for Medicare & Medicaid Services (2026). The No Surprises Act at a glance: Protecting consumers against unexpected medical bills. CMS. https://cms.gov/files/document/nsa-at-a-glance.pdf.",
+  "laymans_terms": {
+    "what_it_is": "Short federal consumer fact sheet summarizing No Surprises Act protections and external review expansion.",
+    "what_it_can_tell_you": "Plain-language summary of balance-billing protections and the right to external review for certain denied claims.",
+    "what_you_can_do_with_it": "Use for one-page consumer education handouts and plain-language summaries.",
+    "best_for": "Consumers, outreach teams"
+  },
+  "source_record": {
+    "id": "PS-038",
+    "category": "04-federal-statutes-regulations",
+    "approved_primary_source": true,
+    "author": "Centers for Medicare & Medicaid Services",
+    "year": "2026",
+    "title": "The No Surprises Act at a glance: Protecting consumers against unexpected medical bills",
+    "site": "CMS",
+    "url": "https://cms.gov/files/document/nsa-at-a-glance.pdf",
+    "apa_7th": "Centers for Medicare & Medicaid Services (2026). The No Surprises Act at a glance: Protecting consumers against unexpected medical bills. CMS. https://cms.gov/files/document/nsa-at-a-glance.pdf.",
+    "laymans_terms": {
+      "what_it_is": "Short federal consumer fact sheet summarizing No Surprises Act protections and external review expansion.",
+      "what_it_can_tell_you": "Plain-language summary of balance-billing protections and the right to external review for certain denied claims.",
+      "what_you_can_do_with_it": "Use for one-page consumer education handouts and plain-language summaries.",
+      "best_for": "Consumers, outreach teams"
+    },
+    "tags": [
+      "nsa",
+      "fact-sheet",
+      "plain-language",
+      "external-review"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mister Download Manager</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Mister Download Manager</h1>
+      <div class="ag-appbar-actions">
+        <a class="ag-btn ag-btn-icon" href="https://github.com/anefzaoui/misterdownloadmanager" aria-label="Open the GitHub repository in the browser" title="GitHub repository">↗</a>
+      </div>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== HOME ===================== -->
+      <section id="tab-home" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Downloads faster than IDM. Free, forever.</div>
+          <p class="ag-body-s">The ultimate open-source, clean-room download manager written from scratch in pure Rust
+            for Windows, Mac, Linux and Android. No ads, no trial, no sign-up.</p>
+          <p class="ag-caption ag-muted">anefzaoui/misterdownloadmanager · GPL-3.0 · 87 languages</p>
+        </div>
+
+        <div class="ag-row stats-row" aria-label="Repository snapshot">
+          <div class="ag-card ag-card-outlined stat"><div class="ag-headline">24.8k</div><div class="ag-caption ag-muted">stars</div></div>
+          <div class="ag-card ag-card-outlined stat"><div class="ag-headline">2.1k</div><div class="ag-caption ag-muted">forks</div></div>
+          <div class="ag-card ag-card-outlined stat"><div class="ag-headline">GPL-3.0</div><div class="ag-caption ag-muted">license</div></div>
+        </div>
+        <p class="ag-caption ag-muted">Snapshot from the repo page, 15 Dec 2026. This app is offline and does not live-update.</p>
+
+        <h2 class="ag-section">Pick the right download file</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field"><span class="ag-label-static">System</span>
+            <select class="ag-input sel" id="pfOs"></select>
+          </label>
+          <label class="ag-field"><span class="ag-label-static">Chip / architecture</span>
+            <select class="ag-input sel" id="pfArch"></select>
+          </label>
+          <label class="ag-field"><span class="ag-label-static">Kind</span>
+            <select class="ag-input sel" id="pfVariant"></select>
+          </label>
+          <div class="pick-result">
+            <code class="ag-mono" id="pfResult">…</code>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="pfCopy" type="button">Copy</button>
+          </div>
+          <p class="ag-body-s" id="pfNote"></p>
+          <p class="ag-caption ag-muted">The leading “…” is the version prefix on the official download page. Windows also offers WinGet:
+            <code class="ag-mono">winget install AhmedNefzaoui.MisterDownloadManager</code></p>
+        </div>
+
+        <h2 class="ag-section">Why switch from IDM?</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="compare-list">
+            <li><span>Download a big file (1 GB, local test server)</span><span><strong>1 s</strong> <span class="ag-muted">vs IDM 5.5 s</span></span></li>
+            <li><span>Download a small file</span><span><strong>instantly</strong> <span class="ag-muted">vs 3.1 s</span></span></li>
+            <li><span>Download over a shaky connection</span><span><strong>1.6 s</strong> <span class="ag-muted">vs 5.4 s</span></span></li>
+            <li><span>Wait before a download starts</span><span><strong>instantly</strong> <span class="ag-muted">vs 3.1 s</span></span></li>
+            <li><span>Price</span><span><strong>Free, forever</strong></span></li>
+            <li><span>Ads, nag screens, sign-up</span><span><strong>None</strong></span></li>
+            <li><span>Open source</span><span><strong>Yes (GPL)</strong></span></li>
+            <li><span>Torrents</span><span><strong>Fully supported</strong> <span class="ag-muted">(magnet, .torrent, seeding)</span></span></li>
+          </ul>
+          <p class="ag-caption ag-muted">Loopback test on the same computer at default settings — it times the programs, not an internet connection. In the full benchmark MDM finished first in all seven scenarios.</p>
+        </div>
+
+        <div class="ag-card warn-card">
+          <div class="ag-card-title">⚠ First-run notes (Windows)</div>
+          <p class="ag-body-s">This early version is not fully code-signed yet, so Windows may say <em>“Windows protected your PC”</em> —
+            click <strong>More info → Run anyway</strong>. If your antivirus flags it, see the maker's
+            <a href="https://misterdownloadmanager.com/help/troubleshooting.html#antivirus">antivirus help page</a> to check your copy is genuine and report the false alarm.</p>
+        </div>
+      </section>
+
+      <!-- ===================== QUEUE ===================== -->
+      <section id="tab-queue" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">Download queue planner</div>
+          <p class="ag-body-s">Plan what to fetch later in Mister Download Manager on your PC, phone or server.
+            <strong>This app does not download anything itself</strong> — it just keeps the list, on this phone only.</p>
+        </div>
+
+        <form class="ag-card ag-card-outlined" id="queueForm">
+          <h2 class="ag-card-title">Add to queue</h2>
+          <label class="ag-field">
+            <input class="ag-input" id="qUrl" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Link (https://…, magnet:?…, or file.torrent)</span>
+          </label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Type</span>
+              <select class="ag-input sel" id="qType">
+                <option value="direct">Direct file</option>
+                <option value="video">Video page / playlist</option>
+                <option value="magnet">Magnet link</option>
+                <option value="torrent">Torrent file</option>
+                <option value="gallery">Image gallery</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Category</span>
+              <select class="ag-input sel" id="qCat">
+                <option>General</option><option>Video</option><option>Audio</option><option>Images</option>
+                <option>Documents</option><option>Archives</option><option>Torrents</option><option>Apps / OS</option><option>Other</option>
+              </select>
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Priority</span>
+              <select class="ag-input sel" id="qPri">
+                <option value="low">Low</option><option value="normal" selected>Normal</option><option value="high">High</option>
+              </select>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Download on</span>
+              <select class="ag-input sel" id="qDevice">
+                <option>Undecided</option><option>Windows PC</option><option>Mac</option><option>Linux PC</option>
+                <option>Android phone</option><option>Server / NAS</option>
+              </select>
+            </label>
+          </div>
+          <label class="ag-field">
+            <textarea class="ag-textarea" id="qNotes" placeholder=" " rows="2"></textarea>
+            <span class="ag-label">Notes (optional)</span>
+          </label>
+          <p class="form-msg" id="queueMsg" role="status" aria-live="polite"></p>
+          <button class="ag-btn ag-btn-block" type="submit" id="addQueueBtn">＋ Add to queue</button>
+        </form>
+
+        <label class="ag-field">
+          <input class="ag-input" id="queueSearch" type="search" placeholder=" " autocomplete="off">
+          <span class="ag-label">Search queue</span>
+        </label>
+        <div class="ag-chips" id="statusChips" role="group" aria-label="Filter by status">
+          <button type="button" class="ag-chip is-selected" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="ag-chip" data-filter="queued" aria-pressed="false">Queued</button>
+          <button type="button" class="ag-chip" data-filter="active" aria-pressed="false">Active in MDM</button>
+          <button type="button" class="ag-chip" data-filter="paused" aria-pressed="false">Paused</button>
+          <button type="button" class="ag-chip" data-filter="done" aria-pressed="false">Done</button>
+        </div>
+        <p class="ag-caption ag-muted" id="queueStats"></p>
+
+        <div id="queueList" class="ag-stack"></div>
+        <div class="ag-empty" id="queueEmpty" hidden>
+          <div class="ag-empty-icon">⬇</div>
+          <div class="ag-empty-title">Nothing here</div>
+          <p class="ag-muted" id="queueEmptyText">Add a link above to start your queue.</p>
+        </div>
+
+        <div class="ag-row actions-row">
+          <button class="ag-btn ag-btn-tonal" id="copyQueueBtn" type="button">Copy queue</button>
+          <button class="ag-btn ag-btn-tonal" id="shareQueueBtn" type="button">Share queue</button>
+          <span class="ag-grow"></span>
+          <button class="ag-btn ag-btn-danger" id="clearDoneBtn" type="button">Clear done</button>
+        </div>
+      </section>
+
+      <!-- ===================== FEATURES ===================== -->
+      <section id="tab-features" class="tab-panel" hidden>
+        <label class="ag-field">
+          <input class="ag-input" id="featSearch" type="search" placeholder=" " autocomplete="off">
+          <span class="ag-label">Search features</span>
+        </label>
+        <p class="ag-caption ag-muted">Summarized from the README's “What it does” — see the repo for the linked deep-dives.</p>
+        <div id="featList" class="ag-stack"></div>
+        <div class="ag-empty" id="featEmpty" hidden>
+          <div class="ag-empty-icon">✨</div>
+          <div class="ag-empty-title">No features match</div>
+          <p class="ag-muted">Try “torrent”, “resume” or “scheduler”.</p>
+        </div>
+      </section>
+
+      <!-- ===================== INSTALL ===================== -->
+      <section id="tab-install" class="tab-panel" hidden>
+        <h2 class="ag-section">Getting started</h2>
+        <div class="ag-card ag-card-outlined">
+          <ol class="steps">
+            <li><strong>Download the right file</strong> from the releases page — use the picker on the Home tab if unsure. On Windows, <code class="ag-mono">…-setup.exe</code> is the “not sure? take this one” choice: it installs MDM, connects it to your browser and asks your language.</li>
+            <li><strong>First launch:</strong> pick your language (87 offered, chosen by flag). Windows may show SmartScreen — More info → Run anyway (see the note on Home).</li>
+            <li><strong>Connect your browser:</strong> install the Firefox or Chrome extension (also works in Edge, Brave, Opera, Vivaldi, Helium) so MDM catches downloads — and gives them back when MDM isn't running.</li>
+            <li><strong>Add your first download:</strong> paste a link, or let the browser extension / link grabber catch many at once. Videos: use the in-page Download video button and pick quality, subtitles and format.</li>
+            <li><strong>Torrents &amp; magnets:</strong> pick the files you want, set priorities, skip the rest.</li>
+            <li><strong>Optional — overnight:</strong> queues + scheduler can start/stop on their own (even wake the PC). Turn on speed limits so downloads “leave you some speed”.</li>
+            <li><strong>Keep your setup:</strong> export settings / back up the download list; take an unfinished download to another computer as one <code class="ag-mono">.mdmpart</code> file.</li>
+          </ol>
+        </div>
+
+        <h2 class="ag-section">Official links</h2>
+        <ul class="ag-list">
+          <li><a class="ag-item" href="https://misterdownloadmanager.com"><span class="ag-item-body"><span class="ag-item-title">misterdownloadmanager.com</span><span class="ag-item-sub">Downloads, help and news</span></span><span aria-hidden="true">↗</span></a></li>
+          <li><a class="ag-item" href="https://github.com/anefzaoui/misterdownloadmanager/releases/latest"><span class="ag-item-body"><span class="ag-item-title">Latest release</span><span class="ag-item-sub">Download page for every platform</span></span><span aria-hidden="true">↗</span></a></li>
+          <li><a class="ag-item" href="https://github.com/anefzaoui/misterdownloadmanager"><span class="ag-item-body"><span class="ag-item-title">GitHub repository</span><span class="ag-item-sub">anefzaoui/misterdownloadmanager · GPL-3.0</span></span><span aria-hidden="true">↗</span></a></li>
+          <li><a class="ag-item" href="https://addons.mozilla.org/firefox/addon/mister-download-manager/"><span class="ag-item-body"><span class="ag-item-title">Firefox add-on</span><span class="ag-item-sub">Catch downloads from Firefox</span></span><span aria-hidden="true">↗</span></a></li>
+          <li><a class="ag-item" href="https://chromewebstore.google.com/detail/mister-download-manager/ejoleppdfgjdndddcjoehopknmlglojp"><span class="ag-item-body"><span class="ag-item-title">Chrome Web Store</span><span class="ag-item-sub">Chrome, Edge, Brave, Opera, Vivaldi, Helium</span></span><span aria-hidden="true">↗</span></a></li>
+          <li><a class="ag-item" href="https://github-store.org/app/?repo=anefzaoui/misterdownloadmanager"><span class="ag-item-body"><span class="ag-item-title">Komi Store listing</span><span class="ag-item-sub">The link this app was built from</span></span><span aria-hidden="true">↗</span></a></li>
+        </ul>
+        <p class="ag-caption ag-muted">SourceForge also mirrors releases automatically (it shows ads). Free code signing is provided by SignPath.io — see the repo's code-signing policy.</p>
+
+        <div class="ag-card warn-card">
+          <div class="ag-card-title">Clean-room, not a copy</div>
+          <p class="ag-body-s">MDM is an independent implementation: no IDM code or assets, nothing disassembled, and its licensing/trial was never touched.
+            What it does was learned from IDM's public docs/screenshots and by using a licensed copy as a black box.</p>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="home" aria-selected="true"><span class="ag-navbar-icon">⌂</span><span class="ag-navbar-label">Home</span></button>
+      <button class="ag-navbar-item" data-tab="queue" aria-selected="false"><span class="ag-navbar-icon">⬇</span><span class="ag-navbar-label">Queue</span></button>
+      <button class="ag-navbar-item" data-tab="features" aria-selected="false"><span class="ag-navbar-icon">✨</span><span class="ag-navbar-label">Features</span></button>
+      <button class="ag-navbar-item" data-tab="install" aria-selected="false"><span class="ag-navbar-icon">🧩</span><span class="ag-navbar-label">Install</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

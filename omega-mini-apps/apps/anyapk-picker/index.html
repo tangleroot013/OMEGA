@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AnyAPK Picker</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">AnyAPK Picker</h1>
+      <div class="ag-appbar-actions">
+        <a class="ag-btn ag-btn-icon" href="https://github.com/sam1am/anyapk" aria-label="sam1am/anyapk on GitHub in the browser" title="sam1am/anyapk">↗</a>
+      </div>
+    </header>
+    <main class="ag-content">
+      <div class="ag-card ag-card-filled hero">
+        <div class="ag-card-title">Find the right APK asset</div>
+        <p class="ag-body-s">Live GitHub releases for <strong>sam1am/anyapk</strong> by default — or any owner/repo.
+          Filter assets by architecture, copy or open the download link. <strong>This app cannot install APKs itself;</strong>
+          downloads open in your browser/system installer.</p>
+        <p class="ag-caption ag-muted" id="cacheLine">No cached release yet.</p>
+      </div>
+
+      <div class="ag-card ag-card-outlined">
+        <label class="ag-field">
+          <input class="ag-input" id="slugInput" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+          <span class="ag-label">Repository (owner/repo or GitHub URL)</span>
+        </label>
+        <div class="ag-row slug-row">
+          <button class="ag-btn" id="fetchBtn" type="button">↻ Fetch latest release</button>
+          <button class="ag-btn ag-btn-tonal" id="defaultBtn" type="button">sam1am/anyapk</button>
+        </div>
+        <p class="form-msg" id="fetchMsg" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="ag-card ag-card-outlined" id="releaseCard" hidden>
+        <div class="ag-row release-head">
+          <div class="grow">
+            <div class="ag-title" id="relTag"></div>
+            <div class="ag-caption ag-muted" id="relMeta"></div>
+          </div>
+          <span class="ag-badge ag-badge-warning" id="relPre" hidden>Pre-release</span>
+        </div>
+        <p class="ag-body-s" id="relName"></p>
+        <pre class="rel-notes ag-selectable" id="relBody"></pre>
+        <div class="ag-row actions-row">
+          <a class="ag-btn ag-btn-tonal" id="relOpenBtn" href="https://github.com/sam1am/anyapk/releases" target="_blank" rel="noopener">Open release page ↗</a>
+          <button class="ag-btn ag-btn-tonal" id="relCopyBtn" type="button">Copy release link</button>
+        </div>
+      </div>
+
+      <div id="assetsSection" hidden>
+        <div class="ag-chips abi-chips" id="abiChips" role="group" aria-label="Filter assets by architecture">
+          <button type="button" class="ag-chip is-selected" data-abi="all" aria-pressed="true">All</button>
+          <button type="button" class="ag-chip" data-abi="arm64-v8a" aria-pressed="false">arm64-v8a</button>
+          <button type="button" class="ag-chip" data-abi="armeabi-v7a" aria-pressed="false">armeabi-v7a</button>
+          <button type="button" class="ag-chip" data-abi="x86_64" aria-pressed="false">x86_64</button>
+          <button type="button" class="ag-chip" data-abi="x86" aria-pressed="false">x86</button>
+          <button type="button" class="ag-chip" data-abi="universal" aria-pressed="false">Universal / other</button>
+        </div>
+        <p class="ag-caption ag-muted" id="assetStats"></p>
+        <div id="assetList" class="ag-stack"></div>
+        <div class="ag-empty" id="assetEmpty" hidden>
+          <div class="ag-empty-icon">📦</div>
+          <div class="ag-empty-title">No assets in this filter</div>
+          <p class="ag-muted">Try “All” — or this release may ship a universal APK only.</p>
+        </div>
+      </div>
+
+      <div class="ag-card warn-card">
+        <div class="ag-card-title">⚠ Installing downloaded APKs</div>
+        <p class="ag-body-s">Only install APKs from sources you trust, and match the asset to your device architecture (arm64-v8a fits most modern phones).
+          Opening a download hands off to your browser/system installer — this picker never installs anything itself.
+          Split APKs/bundles (.xapk) need a compatible installer app; universal APKs install anywhere.</p>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "domain_separation_tests": [
+    {
+      "name": "test_no_cross_field_collision",
+      "description": "Verify that different field names produce distinct HMAC tokens even for identical raw values",
+      "test_code": "def test_no_cross_field_collision():\n    s = PiiSanitizer(KEY)\n    t1 = s.tokenize('patient.name', 'jane doe')\n    t2 = s.tokenize('patient.address', 'jane doe')\n    assert str(t1) != str(t2), 'Cross-field collision detected!'\n"
+    },
+    {
+      "name": "test_key_rotation_preserves_joinability",
+      "description": "Verify that HMAC key rotation does not break existing joinability on active cohorts",
+      "test_code": "def test_key_rotation_preserves_joinability():\n    # Old key produces same token structure\n    # New key produces different tokens but same format\n    # Joinability preserved via metadata mapping\n    pass  # Implementation depends on key management strategy\n"
+    }
+  ],
+  "malformed_jsonl_unicode_tests": [
+    {
+      "name": "test_malformed_jsonl_handling",
+      "description": "Verify schema rejects or strips Unicode control characters before parsing",
+      "test_code": "def test_malformed_jsonl_handling():\n    import re\n    # Strip control characters before schema validation\n    clean_line = re.sub(r'[\\x00-\\x1f\\x7f]', '', raw_line)\n    # Then proceed with normal parsing\n    pass\n"
+    }
+  ]
+}

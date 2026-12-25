@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-015",
+  "category": "01-pa-medicaid-ma",
+  "title": "Hearings and appeals",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://pa.gov/agencies/dhs/resources/hearings-and-appeals",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). Hearings and appeals. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/hearings-and-appeals.",
+  "laymans_terms": {
+    "what_it_is": "Official description of the Bureau of Hearings and Appeals and the fair-hearing process.",
+    "what_it_can_tell_you": "When a recipient can request a fair hearing to contest a denial, reduction, suspension, or termination of benefits.",
+    "what_you_can_do_with_it": "Cite when describing the state fair-hearing remedy distinct from commercial-plan external review.",
+    "best_for": "Advocates, legal reviewers, consumers"
+  },
+  "source_record": {
+    "id": "PS-015",
+    "category": "01-pa-medicaid-ma",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "Hearings and appeals",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://pa.gov/agencies/dhs/resources/hearings-and-appeals",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). Hearings and appeals. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/hearings-and-appeals.",
+    "laymans_terms": {
+      "what_it_is": "Official description of the Bureau of Hearings and Appeals and the fair-hearing process.",
+      "what_it_can_tell_you": "When a recipient can request a fair hearing to contest a denial, reduction, suspension, or termination of benefits.",
+      "what_you_can_do_with_it": "Cite when describing the state fair-hearing remedy distinct from commercial-plan external review.",
+      "best_for": "Advocates, legal reviewers, consumers"
+    },
+    "tags": [
+      "medicaid",
+      "fair-hearings",
+      "appeals",
+      "due-process"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

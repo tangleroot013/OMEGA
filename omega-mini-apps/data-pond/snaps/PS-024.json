@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-024",
+  "category": "03-pennie-marketplace",
+  "title": "April 2026 Pennie Advisory Council meeting final deck",
+  "author": "Pennsylvania Health Insurance Exchange Authority",
+  "year": "2026",
+  "site": "PHIEA",
+  "url": "https://agency.pennie.com/wp-content/uploads/2026/04/April-2026-Pennie-Advisory-Council-Meeting-Final-Deck.pdf",
+  "apa_7th": "Pennsylvania Health Insurance Exchange Authority (2026). April 2026 Pennie Advisory Council meeting final deck. PHIEA. https://agency.pennie.com/wp-content/uploads/2026/04/April-2026-Pennie-Advisory-Council-Meeting-Final-Deck.pdf.",
+  "laymans_terms": {
+    "what_it_is": "Board-level briefing deck on federal changes facing Pennie and its enrollees.",
+    "what_it_can_tell_you": "Estimated 27,000 enrollees affected by lawful-immigrant APTC ineligibility and the August 1, 2027 start of pre-renewal verification for 2028 coverage.",
+    "what_you_can_do_with_it": "Use for precise effective dates and impact estimates in policy and audit notes.",
+    "best_for": "Policy analysts, auditors, advocates"
+  },
+  "source_record": {
+    "id": "PS-024",
+    "category": "03-pennie-marketplace",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Health Insurance Exchange Authority",
+    "year": "2026",
+    "title": "April 2026 Pennie Advisory Council meeting final deck",
+    "site": "PHIEA",
+    "url": "https://agency.pennie.com/wp-content/uploads/2026/04/April-2026-Pennie-Advisory-Council-Meeting-Final-Deck.pdf",
+    "apa_7th": "Pennsylvania Health Insurance Exchange Authority (2026). April 2026 Pennie Advisory Council meeting final deck. PHIEA. https://agency.pennie.com/wp-content/uploads/2026/04/April-2026-Pennie-Advisory-Council-Meeting-Final-Deck.pdf.",
+    "laymans_terms": {
+      "what_it_is": "Board-level briefing deck on federal changes facing Pennie and its enrollees.",
+      "what_it_can_tell_you": "Estimated 27,000 enrollees affected by lawful-immigrant APTC ineligibility and the August 1, 2027 start of pre-renewal verification for 2028 coverage.",
+      "what_you_can_do_with_it": "Use for precise effective dates and impact estimates in policy and audit notes.",
+      "best_for": "Policy analysts, auditors, advocates"
+    },
+    "tags": [
+      "pennie",
+      "aptc",
+      "pre-renewal-verification",
+      "2027-08-01"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

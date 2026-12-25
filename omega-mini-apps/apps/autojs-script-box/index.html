@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AutoJs Script Box</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">AutoJs Script Box</h1>
+    </header>
+    <main class="ag-content">
+
+      <section id="tab-scripts" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Script it, run it, here</div>
+          <p class="ag-body-s">Write JavaScript, save it to your library, and run it against the AntiGem APIs
+            (<code class="ag-mono">api.device</code>, <code class="ag-mono">api.storage</code>, <code class="ag-mono">api.ui</code>…).
+            Inspired by AutoJs6 — but scripts run <strong>inside this app only</strong>: no controlling other Android apps, no accessibility automation.</p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row editor-head">
+            <span class="ag-title grow" id="editorHeading">New script</span>
+            <span class="ag-caption ag-muted" id="charCount"></span>
+          </div>
+          <label class="ag-field">
+            <input class="ag-input" id="sTitle" placeholder=" " autocomplete="off">
+            <span class="ag-label">Script title</span>
+          </label>
+          <textarea class="ag-textarea script-area ag-mono" id="sBody" spellcheck="false" aria-label="Script body (JavaScript)"></textarea>
+          <p class="form-msg" id="scriptMsg" role="status" aria-live="polite"></p>
+          <div class="ag-row actions-row">
+            <button class="ag-btn" id="runBtn" type="button">▶ Run</button>
+            <button class="ag-btn ag-btn-tonal" id="saveBtn" type="button">Save</button>
+            <button class="ag-btn ag-btn-tonal" id="newBtn" type="button">New</button>
+          </div>
+        </div>
+
+        <div class="ag-card ag-card-outlined output-card">
+          <div class="ag-row output-head">
+            <span class="ag-title grow">Output</span>
+            <span class="ag-caption ag-muted" id="lastRunAt"></span>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="clearOutputBtn" type="button">Clear</button>
+          </div>
+          <div class="output-pane ag-mono" id="outputPane">
+            <div class="out-line dim">No output yet — write a script and tap Run.</div>
+          </div>
+        </div>
+
+        <div class="ag-row actions-row import-row">
+          <button class="ag-btn ag-btn-tonal" id="importDataBtn" type="button">⇥ Import from data/scripts</button>
+        </div>
+        <p class="ag-caption ag-muted">Exported .js files land in this app's <code class="ag-mono">data/scripts/</code> folder — import scans it for new scripts.</p>
+
+        <h2 class="ag-section">Script library</h2>
+        <div id="scriptList" class="ag-stack"></div>
+        <div class="ag-empty" id="scriptEmpty" hidden>
+          <div class="ag-empty-icon">📜</div>
+          <div class="ag-empty-title">No scripts yet</div>
+          <p class="ag-muted">Write one above and tap Save.</p>
+        </div>
+
+        <h2 class="ag-section">Run history</h2>
+        <div id="runHistoryList" class="ag-stack"></div>
+        <div class="ag-row actions-row">
+          <button class="ag-btn ag-btn-tonal" id="clearRunsBtn" type="button">Clear run history</button>
+        </div>
+      </section>
+
+      <section id="tab-guide" class="tab-panel" hidden>
+        <h2 class="ag-section">The script API</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Your script is an async function receiving <code class="ag-mono">api</code>, <code class="ag-mono">console</code> and <code class="ag-mono">log</code>.
+            Top-level <code class="ag-mono">await</code> works; a returned value is printed. Runs time out after 5 seconds.</p>
+          <pre class="api-pre ag-selectable">api.device.status()   // battery + network status
+api.device.info()     // manufacturer/model/android/locale
+api.storage.get(key, fallback)
+api.storage.set(key, value)
+api.storage.remove(key)
+api.storage.keys()    // your script keys only (script: prefix)
+api.ui.toast(text)
+api.clipboard.copy(text)
+api.haptic(kind)      // light|medium|heavy|selection|success|warning|error
+api.sleep(ms)         // capped at 2000 ms per call
+api.now()             // ISO timestamp
+api.base64.encode(text) / decode(b64)
+api.mcp.list(server)             // tools of an approved MCP server
+api.mcp.call(server, tool, args) // e.g. 'notes_mcp', 'notes_list', {}
+log(...values)        // same as console.log</pre>
+          <p class="ag-body-s">Approved MCP servers in v1.1.0: <code class="ag-mono">notes_mcp</code> and <code class="ag-mono">theme_mcp</code> —
+            each is granted separately by you (permission prompt). <code class="ag-mono">api.mcp.call</code> throws when the tool returns
+            <code class="ag-mono">isError</code>, with the tool's own error text. Read a tool's arguments from <code class="ag-mono">api.mcp.list</code> first.</p>
+        </div>
+        <div class="ag-card warn-card">
+          <div class="ag-card-title">⚠ Trust model</div>
+          <p class="ag-body-s">Scripts run in this page with the app's own access (device info, app storage, toasts, clipboard writes,
+            and — for the MCP servers you approve — whatever those tools can do, e.g. creating/deleting notes or switching themes).
+            There is no sandbox isolation from the page — only run scripts you wrote or fully trust.
+            External network is unavailable (no network permission declared), scripts cannot touch other apps directly,
+            and anything still running after the 5 s timeout is abandoned by the runner but not force-killed mid-await.</p>
+        </div>
+        <h2 class="ag-section">About the original</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">AutoJs6 is an Android automation runtime (JavaScript scripting with accessibility/service automation).
+            This mini app borrows the write-run-iterate loop only — a local script box for AntiGem APIs, not an automation engine.
+            Unofficial; not affiliated with AutoJs6.</p>
+          <ul class="ag-list">
+            <li><a class="ag-item" href="https://github.com/SuperMonster003/AutoJs6"><span class="ag-item-body"><span class="ag-item-title">AutoJs6 on GitHub</span><span class="ag-item-sub">The original automation project</span></span><span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="scripts" aria-selected="true"><span class="ag-navbar-icon">📜</span><span class="ag-navbar-label">Scripts</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

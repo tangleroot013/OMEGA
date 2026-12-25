@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-048",
+  "category": "06-medicare-and-standards",
+  "title": "ss(8): another utility to investigate sockets",
+  "author": "Linux man-pages project",
+  "year": "2026",
+  "site": "man7.org",
+  "url": "https://man7.org/linux/man-pages/man8/ss.8.html",
+  "apa_7th": "Linux man-pages project (2026). ss(8): another utility to investigate sockets. man7.org. https://man7.org/linux/man-pages/man8/ss.8.html.",
+  "laymans_terms": {
+    "what_it_is": "Manual page for the iproute2 ss command used to inspect listening sockets.",
+    "what_it_can_tell_you": "Flags -t, -u, -l, -n, -p, -e and the meaning of uid:, ino:, and sk: context fields.",
+    "what_you_can_do_with_it": "Use as the authoritative command reference for the Linux listening-socket forensics runbook.",
+    "best_for": "System administrators, security responders"
+  },
+  "source_record": {
+    "id": "PS-048",
+    "category": "06-medicare-and-standards",
+    "approved_primary_source": true,
+    "author": "Linux man-pages project",
+    "year": "2026",
+    "title": "ss(8): another utility to investigate sockets",
+    "site": "man7.org",
+    "url": "https://man7.org/linux/man-pages/man8/ss.8.html",
+    "apa_7th": "Linux man-pages project (2026). ss(8): another utility to investigate sockets. man7.org. https://man7.org/linux/man-pages/man8/ss.8.html.",
+    "laymans_terms": {
+      "what_it_is": "Manual page for the iproute2 ss command used to inspect listening sockets.",
+      "what_it_can_tell_you": "Flags -t, -u, -l, -n, -p, -e and the meaning of uid:, ino:, and sk: context fields.",
+      "what_you_can_do_with_it": "Use as the authoritative command reference for the Linux listening-socket forensics runbook.",
+      "best_for": "System administrators, security responders"
+    },
+    "tags": [
+      "ss",
+      "sockets",
+      "netlink",
+      "forensics"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

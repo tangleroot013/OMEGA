@@ -1,0 +1,27 @@
+{
+  "average_variance_pct": "17.64",
+  "by_market": {
+    "Individual": {
+      "avg_abs_delta_from_request_pct": "16.90",
+      "count": 15
+    },
+    "Small Group": {
+      "avg_abs_delta_from_request_pct": "18.33",
+      "count": 16
+    }
+  },
+  "max_variance_pct": "91.03",
+  "median_variance_pct": "14.11",
+  "min_variance_pct": "0.00",
+  "source": {
+    "source_name": "PA Insurance Department ACA Health Rate Filings (PY2027 Individual Market)",
+    "source_url": "https://www.pa.gov/agencies/insurance/companies/insurance-filing/health-rate-filings/aca-health-rate-filings/2027-aca-health-rate-filings",
+    "source_id": "PS-033",
+    "verified_date": "2026-12-25"
+  },
+  "variance_tiers": {
+    "pass": 28,
+    "potential_audit": 3,
+    "critical_overcharge": 0
+  }
+}

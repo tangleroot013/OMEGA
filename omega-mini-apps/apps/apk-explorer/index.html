@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>APK Explorer</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">APK Explorer</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== INFO ===================== -->
+      <section id="tab-info" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">APK inspector — offline</div>
+          <p class="ag-body-s">Inspired by APK Explorer &amp; Editor 0.36. Enter an APK's package info (from aAPK analyzer, <code class="ag-mono">aapt dump badging</code>, or a manifest decode),
+            flag risky permissions, and check signer fingerprints. Nothing is uploaded; there is no network permission.</p>
+          <p class="ag-caption ag-muted">Binary APKs can't be decoded or re-signed inside a WebView — this app works on the text/metadata fields and exports edits for a real APK editor.</p>
+        </div>
+
+        <h2 class="ag-section">Package info</h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="pkgInput" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Package name</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="labelInput" placeholder=" " autocomplete="off">
+              <span class="ag-label">Label / app name</span>
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="verNameInput" placeholder=" " autocomplete="off">
+              <span class="ag-label">versionName (e.g. 1.2.3)</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="verCodeInput" inputmode="numeric" placeholder=" " autocomplete="off">
+              <span class="ag-label">versionCode (integer)</span>
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="minSdkInput" inputmode="numeric" placeholder=" " autocomplete="off">
+              <span class="ag-label">minSdk</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="targetSdkInput" inputmode="numeric" placeholder=" " autocomplete="off">
+              <span class="ag-label">targetSdk</span>
+            </label>
+          </div>
+          <label class="ag-field">
+            <span class="ag-label-static">Permissions (one per line)</span>
+            <textarea class="ag-input perms-area" id="permsInput" rows="5" placeholder="android.permission.INTERNET&#10;android.permission.CAMERA" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+          </label>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn" id="analyzeBtn" type="button">🔍 Analyze</button>
+            <button class="ag-btn ag-btn-tonal" id="loadSampleBtn" type="button">Load fictional sample</button>
+            <button class="ag-btn ag-btn-tonal" id="saveInfoBtn" type="button">💾 Save info</button>
+          </div>
+          <p class="form-msg" id="infoMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div id="infoOut" hidden>
+          <h2 class="ag-section">Analysis</h2>
+          <div class="ag-card ag-card-outlined">
+            <pre class="check-out" id="summaryOut" role="status"></pre>
+            <div id="dangerList"></div>
+            <p class="ag-caption ag-muted" id="dangerEmpty" hidden>No dangerous permissions matched. “Dangerous” here = protection level dangerous / sensitive user-data or device-control access.</p>
+          </div>
+        </div>
+
+        <h2 class="ag-section">Signature fingerprint</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field">
+            <input class="ag-input" id="fpInput" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">SHA-256 cert fingerprint (hex, colons ok)</span>
+          </label>
+          <button class="ag-btn ag-btn-tonal ag-btn-block" id="fpBtn" type="button">Normalize fingerprint</button>
+          <pre class="packet-pre ag-selectable" id="fpOut">Paste a fingerprint to normalize and validate it (must be 64 hex chars = SHA-256).</pre>
+        </div>
+      </section>
+
+      <!-- ===================== EXPLORER ===================== -->
+      <section id="tab-explorer" class="tab-panel" hidden>
+        <h2 class="ag-section">Sample APK explorer</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">A representative APK layout (fictional sample). Tap any entry for details. In the full APK Explorer &amp; Editor these files decode in place; here binary entries show metadata only.</p>
+          <label class="ag-field">
+            <input class="ag-input" id="treeSearch" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Search file names</span>
+          </label>
+          <p class="ag-caption ag-muted" id="treeStats"></p>
+          <div id="treeList"></div>
+          <p class="ag-caption ag-muted" id="treeEmpty" hidden>No entries match that search.</p>
+        </div>
+        <div class="ag-card ag-card-outlined" id="fileDetailCard" hidden>
+          <div class="ag-card-title">Entry detail</div>
+          <pre class="check-out" id="fileDetail"></pre>
+        </div>
+      </section>
+
+      <!-- ===================== EDITOR ===================== -->
+      <section id="tab-editor" class="tab-panel" hidden>
+        <h2 class="ag-section">Manifest editor (text fields)</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Edit against the saved/sample package info. The diff and generated <code class="ag-mono">AndroidManifest.xml</code> update live; copy them into a real APK editor to repack/re-sign.</p>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="edLabel" placeholder=" " autocomplete="off">
+              <span class="ag-label">android:label</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="edVerName" placeholder=" " autocomplete="off">
+              <span class="ag-label">versionName</span>
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="edVerCode" inputmode="numeric" placeholder=" " autocomplete="off">
+              <span class="ag-label">versionCode</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="edMinSdk" inputmode="numeric" placeholder=" " autocomplete="off">
+              <span class="ag-label">minSdk</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="edTargetSdk" inputmode="numeric" placeholder=" " autocomplete="off">
+              <span class="ag-label">targetSdk</span>
+            </label>
+          </div>
+          <label class="ag-field">
+            <span class="ag-label-static">Activities (one per line: name, then exported:true/false)</span>
+            <textarea class="ag-input perms-area" id="edActivities" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+          </label>
+          <h3 class="ag-section">Diff vs original</h3>
+          <div id="diffList"></div>
+          <p class="ag-caption ag-muted" id="diffEmpty">No changes yet.</p>
+          <h3 class="ag-section">Generated AndroidManifest.xml</h3>
+          <pre class="packet-pre ag-selectable" id="xmlOut"></pre>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="copyXmlBtn" type="button">Copy manifest XML</button>
+            <button class="ag-btn ag-btn-tonal" id="copyEditsBtn" type="button">Copy edits JSON</button>
+            <button class="ag-btn ag-btn-tonal" id="resetEditorBtn" type="button">↺ Reset to original</button>
+          </div>
+          <p class="form-msg ok" id="editorMsg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">What the full editor does that this can't</div>
+          <p class="ag-body-s">APK Explorer &amp; Editor decodes binary AndroidManifest.xml/resources, edits dex-coupled values, rebuilds and re-signs the APK natively.
+            A WebView mini app has no signer or APK assembler — so this build covers the text/metadata workflow and exports clean diffs/XML/JSON.</p>
+        </div>
+        <h2 class="ag-section">Signature schemes (at a glance)</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>v1 (JAR signing):</strong> per-file digests in META-INF/MANIFEST.MF — zipalign-friendly, weakest (entries can be substituted if digests aren't checked).</li>
+            <li><strong>v2:</strong> whole-file digest over the APK contents in the signing block — protects everything, including v1 metadata.</li>
+            <li><strong>v3 / v3.1:</strong> adds key rotation (proof-of-rotation) so signing keys can be superseded without breaking updates.</li>
+            <li>Modern Android requires v2+ for API 24+ installs in most cases; check the fingerprint above matches the expected signer before trusting an APK.</li>
+          </ul>
+        </div>
+        <h2 class="ag-section">Getting package info</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><code class="ag-mono">aapt dump badging app.apk</code> — package, version, SDK levels, permissions, label.</li>
+            <li><code class="ag-mono">apkanalyzer manifest print app.apk</code> — decoded binary manifest.</li>
+            <li><code class="ag-mono">keytool -printcert -jarfile app.apk</code> — signer fingerprints (SHA-256 row).</li>
+            <li>Paste those outputs' fields into the Info tab here to flag dangerous permissions before installing.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="info" aria-selected="true"><span class="ag-navbar-icon">🔍</span><span class="ag-navbar-label">Info</span></button>
+      <button class="ag-navbar-item" data-tab="explorer" aria-selected="false"><span class="ag-navbar-icon">🗂</span><span class="ag-navbar-label">Explorer</span></button>
+      <button class="ag-navbar-item" data-tab="editor" aria-selected="false"><span class="ag-navbar-icon">✏️</span><span class="ag-navbar-label">Editor</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

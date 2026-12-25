@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Orbot Companion</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Orbot Companion</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== CONTROL ===================== -->
+      <section id="tab-control" class="tab-panel">
+        <div class="hero">
+          <div class="ag-display">Tor, gently simulated</div>
+          <p class="ag-body-s muted">Companion for Orbot 17.9.9-RC-2 (Tor 0.4.9.18.1) — a real tor core, pluggable transports (obfs4 · snowflake · meek), VPN mode and GeoIP lookups live in the APK. This deck simulates the control surface locally; no traffic flows through it.</p>
+        </div>
+
+        <div class="panel">
+          <div class="stat-row">
+            <div><div class="micro">Status</div><div class="stat-big" id="torState">Stopped</div></div>
+            <div><div class="micro">Bootstrap</div><div class="stat-big" id="torPct">0%</div></div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="torBar" style="width:0%"></div></div>
+          <p class="ag-body-s muted" id="torMsg" role="status" aria-live="polite">Tor is stopped (simulation).</p>
+          <div class="ag-row btn-row">
+            <button class="ag-btn" id="torToggleBtn" type="button">▶ Start Tor (sim)</button>
+            <button class="ag-btn ag-btn-tonal" id="torStepBtn" type="button">Step bootstrap</button>
+          </div>
+        </div>
+
+        <h2 class="ag-section">Circuit (sample)</h2>
+        <div class="panel">
+          <pre class="check-out" id="circuitOut">Start Tor (sim) to draw a sample circuit.</pre>
+          <p class="ag-caption ag-muted">Exit relays see destination traffic — Tor encrypts the path, not the final hop. Verify at check.torproject.org in your real browser.</p>
+        </div>
+
+        <h2 class="ag-section">Ports</h2>
+        <div class="panel">
+          <div class="ag-row form-row">
+            <label class="ag-field grow"><input class="ag-input num-in" id="socksPort" inputmode="numeric" autocomplete="off"><span class="ag-label">SOCKS5 port</span></label>
+            <label class="ag-field grow"><input class="ag-input num-in" id="dnsPort" inputmode="numeric" autocomplete="off"><span class="ag-label">DNSPort</span></label>
+            <label class="ag-field grow"><input class="ag-input num-in" id="transPort" inputmode="numeric" autocomplete="off"><span class="ag-label">TransPort</span></label>
+          </div>
+          <p class="ag-caption ag-muted">Defaults shown are Orbot's usuals — your build's values win. The torrc builder (Bridges tab) uses these numbers.</p>
+        </div>
+      </section>
+
+      <!-- ===================== BRIDGES ===================== -->
+      <section id="tab-bridges" class="tab-panel" hidden>
+        <h2 class="ag-section">Pluggable transports</h2>
+        <div class="panel" id="transportList"></div>
+
+        <h2 class="ag-section">Bridge line parser</h2>
+        <div class="panel">
+          <p class="ag-body-s muted">Paste an obfs4 / snowflake / meek bridge line (from BridgeDB or a QR scan — Orbot ships barcode models for exactly this) and read its parts:</p>
+          <label class="ag-field">
+            <input class="ag-input mono" id="bridgeInput" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Bridge line</span>
+          </label>
+          <div class="ag-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="bridgeParseBtn" type="button">Parse line</button>
+            <button class="ag-btn ag-btn-tonal" id="bridgeSampleBtn" type="button">Load sample obfs4</button>
+          </div>
+          <pre class="packet-pre ag-selectable" id="bridgeOut">No line parsed yet.</pre>
+          <p class="form-msg" id="bridgeMsg" role="status" aria-live="polite"></p>
+          <label class="ag-field check-field"><input type="checkbox" id="snowHost"><span>Be a Snowflake proxy volunteer (upstream pref_be_a_snowflake_double_tap-style toggle)</span></label>
+        </div>
+
+        <h2 class="ag-section">torrc builder</h2>
+        <div class="panel">
+          <label class="ag-field check-field"><input type="checkbox" id="torrcBridges" checked><span>UseBridges 1</span></label>
+          <label class="ag-field check-field"><input type="checkbox" id="torrcStrict"><span>StrictNodes 1 (only enter via bridges)</span></label>
+          <label class="ag-field">
+            <span class="ag-label-static">Extra torrc lines (one per line, # comments ok)</span>
+            <textarea class="ag-input mono" id="torrcExtra" rows="4" placeholder="ExitNodes {us} strict" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+          </label>
+          <pre class="packet-pre ag-selectable" id="torrcOut"></pre>
+          <div class="ag-row btn-row"><button class="ag-btn ag-btn-tonal" id="copyTorrcBtn" type="button">Copy torrc</button></div>
+          <p class="form-msg" id="torrcMsg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ===================== APPS ===================== -->
+      <section id="tab-apps" class="tab-panel" hidden>
+        <h2 class="ag-section">VPN app routing (simulated)</h2>
+        <div class="panel">
+          <p class="ag-body-s muted">Orbot's VpnService can route selected apps through Tor. Choose the mode, then tick apps — the route preview updates. Android allows one VPN per user profile.</p>
+          <label class="ag-field">
+            <span class="ag-label-static">Routing mode</span>
+            <select class="ag-input sel" id="routeMode">
+              <option value="selected">Selected apps through Tor</option>
+              <option value="everything">Everything through Tor</option>
+              <option value="nothing">Nothing through Tor</option>
+            </select>
+          </label>
+          <div id="routeAppList"></div>
+          <pre class="check-out" id="routePreview"></pre>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="hero">
+          <div class="ag-display">Inside Orbot 17.9.9</div>
+          <p class="ag-body-s muted">Measured from the APK: tor core (<code class="ag-mono">libtor.so</code>), Go transport library (IPtProxy: obfs4/snowflake/meek), Shadowsocks + tun2socks for VPN mode, GeoIP databases, per-country DNS blocklist assets, MLKit barcode models for scanning bridge/QP codes.</p>
+        </div>
+        <h2 class="ag-section">Checklist after configuring</h2>
+        <div class="panel" id="guideChecks"></div>
+        <h2 class="ag-section">Honest limits</h2>
+        <div class="panel">
+          <ul class="rules">
+            <li>Tor is not anonymity against a global observer — exit relays see unencrypted final-hop traffic; behavior de-anonymizes faster than networks hide.</li>
+            <li>One VPN slot per Android user: Orbot VPN mode and e.g. NetGuard/InviZible VPN mode cannot both own it (chain via SOCKS, use work profiles, or root mode elsewhere).</li>
+            <li>Bridge lines rotate — replace dead ones; obfs4 is usually the most reliable mobile transport, snowflake needs a reachable proxy, meek is slower and more conspicuous.</li>
+            <li>This companion simulates control only: no tor process, no sockets, no permissions.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="control" aria-selected="true"><span class="ag-navbar-icon">🧅</span><span class="ag-navbar-label">Control</span></button>
+      <button class="ag-navbar-item" data-tab="bridges" aria-selected="false"><span class="ag-navbar-icon">🌉</span><span class="ag-navbar-label">Bridges</span></button>
+      <button class="ag-navbar-item" data-tab="apps" aria-selected="false"><span class="ag-navbar-icon">📱</span><span class="ag-navbar-label">Apps</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

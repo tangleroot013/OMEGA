@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NicotinD Deck</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">NicotinD Deck</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== GET ===================== -->
+      <section id="tab-get" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Get music — simulated sources</div>
+          <p class="ag-body-s">Inspired by NicotinD (Capacitor client for a home media server): acquire tracks from Soulseek (slskd), YouTube (yt-dlp),
+            Spotify (spotdl), SoundCloud, Bandcamp and the Internet Archive into your library.</p>
+          <p class="ag-caption ag-muted">This deck is a fully offline simulation: a fictional catalog, simulated transfer progress, no server connected and no network permission.
+            The real app talks to your server's <code class="ag-mono">/api/…</code> endpoints.</p>
+        </div>
+
+        <h2 class="ag-section">Search the catalog</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field">
+            <input class="ag-input" id="searchInput" placeholder=" " autocomplete="off">
+            <span class="ag-label">Title or artist</span>
+          </label>
+          <p class="ag-caption ag-muted">Source:</p>
+          <div class="ag-row src-chips" id="srcChips"></div>
+          <p class="ag-caption ag-muted" id="resultStats"></p>
+          <div id="resultList"></div>
+          <p class="ag-caption ag-muted" id="resultEmpty" hidden>No catalog matches — try another search or source.</p>
+        </div>
+      </section>
+
+      <!-- ===================== TRANSFERS ===================== -->
+      <section id="tab-transfers" class="tab-panel" hidden>
+        <h2 class="ag-section">Transfers</h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Active</div><div class="ag-title stat-val" id="statActive">0</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Done</div><div class="ag-title stat-val" id="statDone">0</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Failed</div><div class="ag-title stat-val" id="statFailed">0</div></div>
+          </div>
+          <div id="jobList"></div>
+          <p class="ag-caption ag-muted" id="jobEmpty">No transfers yet — acquire something from the Get tab.</p>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn ag-btn-danger" id="clearJobsBtn" type="button">Clear finished &amp; failed</button>
+          </div>
+          <p class="form-msg ok" id="jobMsg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ===================== LIBRARY ===================== -->
+      <section id="tab-library" class="tab-panel" hidden>
+        <h2 class="ag-section">Library</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-caption ag-muted" id="libStats"></p>
+          <div id="libList"></div>
+          <p class="ag-caption ag-muted" id="libEmpty">Library is empty — finished transfers land here automatically.</p>
+        </div>
+
+        <h2 class="ag-section">Playlists</h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="plName" placeholder=" " autocomplete="off">
+              <span class="ag-label">New playlist name</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Auto-fill mood</span>
+              <select class="ag-input sel" id="plMood">
+                <option value="">Manual (add below)</option>
+                <option>Chill</option><option>Energy</option><option>Focus</option><option>Happy</option>
+              </select>
+            </label>
+          </div>
+          <button class="ag-btn ag-btn-tonal ag-btn-block" id="createPlBtn" type="button">＋ Create playlist</button>
+          <p class="form-msg" id="plMsg" role="status" aria-live="polite"></p>
+          <div id="plList"></div>
+          <p class="ag-caption ag-muted" id="plEmpty">No playlists yet — create one above, then add library tracks to it.</p>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">How the real NicotinD works</div>
+          <p class="ag-body-s">NicotinD is a Capacitor (web) client — app id <code class="ag-mono">ar.kevinroberts.nicotind</code> — for a self-hosted media server.
+            Its Get tab searches multiple sources and queues acquisition jobs that the server fulfills.</p>
+        </div>
+        <h2 class="ag-section">Sources in the original</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>Soulseek 🌐</strong> via slskd — peer-to-peer library search and downloads.</li>
+            <li><strong>YouTube ▶</strong> via yt-dlp, <strong>Spotify</strong> via spotdl, plus SoundCloud, Bandcamp, Internet Archive (archive.org), and direct import.</li>
+            <li>Transfers poll job state with percentage progress; library tracks carry mood/genre/energy/valence tags used for auto-playlists.</li>
+          </ul>
+        </div>
+        <h2 class="ag-section">About this deck</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li>Fully offline simulation: fictional catalog, in-page progress simulation, local library/playlists only.</li>
+            <li>One catalog track is marked corrupt in the fiction — its first transfer fails at 70%; Retry succeeds (attempt 2).</li>
+            <li>To use the real thing, run the server stack (slskd/yt-dlp/spotdl) on your network and point NicotinD at it.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="get" aria-selected="true"><span class="ag-navbar-icon">⬇️</span><span class="ag-navbar-label">Get</span></button>
+      <button class="ag-navbar-item" data-tab="transfers" aria-selected="false"><span class="ag-navbar-icon">🔄</span><span class="ag-navbar-label">Transfers</span></button>
+      <button class="ag-navbar-item" data-tab="library" aria-selected="false"><span class="ag-navbar-icon">💿</span><span class="ag-navbar-label">Library</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

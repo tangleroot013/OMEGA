@@ -1,0 +1,9 @@
+{
+  "manifest_version": 1,
+  "id": "com.example.mdnotes",
+  "name": "MD Notes",
+  "version": "1.1.0",
+  "description": "Markdown notes as real .md files: search, tags, preview, backup and share",
+  "entry": "index.html",
+  "theme_color": "#3949AB"
+}

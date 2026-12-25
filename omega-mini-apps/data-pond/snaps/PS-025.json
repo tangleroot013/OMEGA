@@ -1,0 +1,46 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-025",
+  "category": "03-pennie-marketplace",
+  "title": "August 2025 Pennie Board of Directors meeting deck",
+  "author": "Pennsylvania Health Insurance Exchange Authority",
+  "year": "2025",
+  "site": "PHIEA",
+  "url": "https://agency.pennie.com/wp-content/uploads/2025/08/August-2025-Pennie-Board-of-Directors-Meeting-Deck.pdf",
+  "apa_7th": "Pennsylvania Health Insurance Exchange Authority (2025). August 2025 Pennie Board of Directors meeting deck. PHIEA. https://agency.pennie.com/wp-content/uploads/2025/08/August-2025-Pennie-Board-of-Directors-Meeting-Deck.pdf.",
+  "laymans_terms": {
+    "what_it_is": "Board deck cataloging federal policy changes affecting marketplace subsidies and enrollment.",
+    "what_it_can_tell_you": "Enhanced PTC expiration, removal of APTC for income-based SEPs (ending the ≤150% FPL subsidized SEP), and the annual pre-enrollment affirmation requirement.",
+    "what_you_can_do_with_it": "Use to document the legal mechanism that ended the low-income monthly SEP and phased out passive auto-renewal.",
+    "best_for": "Policy analysts, compliance reviewers"
+  },
+  "source_record": {
+    "id": "PS-025",
+    "category": "03-pennie-marketplace",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Health Insurance Exchange Authority",
+    "year": "2025",
+    "title": "August 2025 Pennie Board of Directors meeting deck",
+    "site": "PHIEA",
+    "url": "https://agency.pennie.com/wp-content/uploads/2025/08/August-2025-Pennie-Board-of-Directors-Meeting-Deck.pdf",
+    "apa_7th": "Pennsylvania Health Insurance Exchange Authority (2025). August 2025 Pennie Board of Directors meeting deck. PHIEA. https://agency.pennie.com/wp-content/uploads/2025/08/August-2025-Pennie-Board-of-Directors-Meeting-Deck.pdf.",
+    "laymans_terms": {
+      "what_it_is": "Board deck cataloging federal policy changes affecting marketplace subsidies and enrollment.",
+      "what_it_can_tell_you": "Enhanced PTC expiration, removal of APTC for income-based SEPs (ending the ≤150% FPL subsidized SEP), and the annual pre-enrollment affirmation requirement.",
+      "what_you_can_do_with_it": "Use to document the legal mechanism that ended the low-income monthly SEP and phased out passive auto-renewal.",
+      "best_for": "Policy analysts, compliance reviewers"
+    },
+    "tags": [
+      "pennie",
+      "sep",
+      "aptc",
+      "auto-renewal",
+      "hr1"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

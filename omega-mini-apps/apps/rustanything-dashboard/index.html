@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rust Anything</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Rust Anything</h1>
+      <div class="ag-appbar-actions">
+        <a class="ag-btn ag-btn-icon" href="https://github.com/erkamyaman/rust-anything" aria-label="Open the GitHub repository in the browser" title="GitHub repository">↗</a>
+      </div>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== DASHBOARD ===================== -->
+      <section id="tab-dashboard" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Rewrite your app in Rust, piece by piece</div>
+          <p class="ag-body-s">Checked against the original at every step. Works with TypeScript, JavaScript,
+            Python, Go, Ruby, Java, C, PHP, C#, Kotlin, PowerShell and Swift.</p>
+          <p class="ag-caption ag-muted">erkamyaman/rust-anything · MIT · <span class="ag-selectable">rustanything.ai</span></p>
+        </div>
+
+        <div class="ag-row stats-row" aria-label="Repository snapshot">
+          <div class="ag-card ag-card-outlined stat"><div class="ag-headline">16.9k</div><div class="ag-caption ag-muted">stars</div></div>
+          <div class="ag-card ag-card-outlined stat"><div class="ag-headline">1.4k</div><div class="ag-caption ag-muted">forks</div></div>
+          <div class="ag-card ag-card-outlined stat"><div class="ag-headline">MIT</div><div class="ag-caption ag-muted">license</div></div>
+        </div>
+        <p class="ag-caption ag-muted">Snapshot from the repo page, 15 Dec 2026. This dashboard is offline and does not live-update.</p>
+
+        <h2 class="ag-section">Install &amp; first checks</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">With Cargo installed, run these one at a time in a project you trust.
+            <span class="ag-muted">npm, Homebrew, Scoop and Debian installs are documented in the repo's docs/install.md.</span></p>
+          <div class="cmd-line"><code class="ag-mono">cargo install rust-anything</code><button class="ag-btn ag-btn-tonal ag-btn-sm copy-cmd" data-copy="cargo install rust-anything">Copy</button></div>
+          <div class="cmd-line"><code class="ag-mono">rust-anything doctor</code><button class="ag-btn ag-btn-tonal ag-btn-sm copy-cmd" data-copy="rust-anything doctor">Copy</button></div>
+          <div class="cmd-line"><code class="ag-mono">rust-anything analyze .</code><button class="ag-btn ag-btn-tonal ag-btn-sm copy-cmd" data-copy="rust-anything analyze .">Copy</button></div>
+          <p class="ag-caption ag-muted">`doctor` checks your tools. `analyze` orders candidates by runtime dependency and flags risks without using a model or changing your code.</p>
+        </div>
+
+        <h2 class="ag-section">How it works</h2>
+        <div class="ag-card ag-card-outlined">
+          <ol class="steps">
+            <li><strong>Analyze</strong> — find good first units to port.</li>
+            <li><strong>Record</strong> — capture how the original behaves (tests, golden files, real requests).</li>
+            <li><strong>Port one slice</strong> — `bridge` creates the Rust crate and bindings; fill in `src/port.rs`.</li>
+            <li><strong>Check</strong> — `build`, then `diff` replays the recording against the port; `gate` adds held-out inputs and build/test checks.</li>
+            <li><strong>Bench</strong> — measure whether Rust actually pays off for this workload.</li>
+          </ol>
+          <p class="ag-caption ag-muted">Your coding agent writes Rust; Rust Anything records, replays and shows where the two differ. It runs locally, with no account or telemetry.</p>
+        </div>
+
+        <h2 class="ag-section">The example that catches a bug</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">A TypeScript function checks whether a string contains <code class="ag-mono">@</code>.
+            The first Rust port uses <code class="ag-mono">starts_with</code> — it compiles, but misses <code class="ag-mono">"a@b"</code>:</p>
+          <pre class="code-block ag-selectable">comparison: exact
+1/2 cases match
+- hasAt("a@b"): expected {"ok":true}, got {"ok":false}</pre>
+          <p class="ag-body-s">One line fixes it, then the same recording passes:</p>
+          <pre class="code-block ag-selectable">-    Ok(text.starts_with('@'))
++    Ok(text.contains('@'))
+
+2/2 cases match · Gate passed.</pre>
+        </div>
+
+        <h2 class="ag-section">Recorded results (README snapshot)</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="result-list">
+            <li><span><strong>Prettier</strong> — 17,224 / 17,224 matched</span><span class="ag-badge ag-badge-success">92.1% Rust only</span></li>
+            <li><span><strong>ESLint</strong> — 10,585 / 10,585 matched</span><span class="ag-badge ag-badge-success">96.4% Rust only</span></li>
+            <li><span><strong>json-server</strong> — 514 / 514 matched</span><span class="ag-badge ag-badge-success">100% Rust only</span></li>
+          </ul>
+          <p class="ag-caption ag-muted">“Rust only” counts runs completed without falling back to the original program. The standalone json-server build was verified separately.</p>
+        </div>
+
+        <h2 class="ag-section">Links</h2>
+        <ul class="ag-list">
+          <li><a class="ag-item" href="https://github.com/erkamyaman/rust-anything"><span class="ag-item-body"><span class="ag-item-title">GitHub repository</span><span class="ag-item-sub">erkamyaman/rust-anything</span></span><span aria-hidden="true">↗</span></a></li>
+          <li><a class="ag-item" href="https://rustanything.ai"><span class="ag-item-body"><span class="ag-item-title">rustanything.ai</span><span class="ag-item-sub">Documentation</span></span><span aria-hidden="true">↗</span></a></li>
+          <li><a class="ag-item" href="https://github-store.org/app/?repo=erkamyaman/rust-anything"><span class="ag-item-body"><span class="ag-item-title">Komi Store listing</span><span class="ag-item-sub">The link this app was built from</span></span><span aria-hidden="true">↗</span></a></li>
+        </ul>
+
+        <div class="ag-card warn-card">
+          <div class="ag-card-title">⚠ No crypto token</div>
+          <p class="ag-body-s">There is <strong>no Rust Anything coin or token</strong>, and never will be. Anything using its name
+            (for example on pump.fun) is not the project and is not endorsed by it. Don't buy it.</p>
+        </div>
+      </section>
+
+      <!-- ===================== CHECKLIST ===================== -->
+      <section id="tab-checklist" class="tab-panel" hidden>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title">Your migration</div>
+          <label class="ag-field">
+            <input class="ag-input" id="projectName" placeholder=" " autocomplete="off">
+            <span class="ag-label">Project name</span>
+          </label>
+          <label class="ag-field">
+            <input class="ag-input" id="projectModule" placeholder=" " autocomplete="off">
+            <span class="ag-label">First unit / module to port</span>
+          </label>
+          <label class="ag-field">
+            <textarea class="ag-textarea" id="projectNotes" placeholder=" " rows="3"></textarea>
+            <span class="ag-label">Notes</span>
+          </label>
+          <p class="ag-caption ag-muted">Saved on this phone only (AntiGem.storage). Nothing leaves the app.</p>
+        </div>
+
+        <div class="ag-card ag-card-filled progress-card">
+          <div class="ag-row progress-head">
+            <span class="ag-title" id="progressText">0 of 0 done</span>
+            <span class="ag-badge ag-badge-primary" id="progressPct">0%</span>
+          </div>
+          <div class="ag-progress" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <span class="ag-progress-bar" id="progressFill" style="--value: 0%"></span>
+          </div>
+        </div>
+
+        <div id="checklistContainer"></div>
+
+        <div class="ag-row actions-row">
+          <button class="ag-btn ag-btn-tonal" id="copySummaryBtn">Copy summary</button>
+          <button class="ag-btn ag-btn-tonal" id="shareSummaryBtn">Share summary</button>
+          <span class="ag-grow"></span>
+          <button class="ag-btn ag-btn-danger" id="resetBtn">Reset</button>
+        </div>
+      </section>
+
+      <!-- ===================== COMMANDS ===================== -->
+      <section id="tab-commands" class="tab-panel" hidden>
+        <label class="ag-field">
+          <input class="ag-input" id="cmdSearch" type="search" placeholder=" " autocomplete="off">
+          <span class="ag-label">Search commands</span>
+        </label>
+        <p class="ag-caption ag-muted">Summaries from the README. Run anything that records real traffic against a copy / test database.</p>
+        <div id="cmdList" class="ag-stack"></div>
+        <div class="ag-empty" id="cmdEmpty" hidden>
+          <div class="ag-empty-icon">⌘</div>
+          <div class="ag-empty-title">No commands match</div>
+          <p class="ag-muted">Try “gate”, “record” or “app”.</p>
+        </div>
+      </section>
+
+      <!-- ===================== LANGUAGES ===================== -->
+      <section id="tab-languages" class="tab-panel" hidden>
+        <p class="ag-body-s">“Verified” means ported end to end on real code someone else wrote.
+          “Tested” means covered by this repository's tests on fixtures.</p>
+        <div id="langList" class="ag-stack"></div>
+        <p class="ag-caption ag-muted">Snapshot from the README language table, 15 Dec 2026. See docs/STATUS.md in the repo for dates and how each row was checked.</p>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="dashboard" aria-selected="true"><span class="ag-navbar-icon">⌂</span><span class="ag-navbar-label">Dashboard</span></button>
+      <button class="ag-navbar-item" data-tab="checklist" aria-selected="false"><span class="ag-navbar-icon">☑</span><span class="ag-navbar-label">Checklist</span></button>
+      <button class="ag-navbar-item" data-tab="commands" aria-selected="false"><span class="ag-navbar-icon">⌘</span><span class="ag-navbar-label">Commands</span></button>
+      <button class="ag-navbar-item" data-tab="languages" aria-selected="false"><span class="ag-navbar-icon">🌐</span><span class="ag-navbar-label">Languages</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

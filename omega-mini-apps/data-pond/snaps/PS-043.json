@@ -1,0 +1,44 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-043",
+  "category": "05-pa-insurance-statutes",
+  "title": "Pennsylvania Consolidated Statutes, Title 40 (Insurance), 40 P.S. § 991 et seq.",
+  "author": "Pennsylvania General Assembly",
+  "year": "2026",
+  "site": "Pennsylvania General Assembly",
+  "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/40/40.HTM",
+  "apa_7th": "Pennsylvania General Assembly (2026). Pennsylvania Consolidated Statutes, Title 40 (Insurance), 40 P.S. § 991 et seq.. Pennsylvania General Assembly. https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/40/40.HTM.",
+  "laymans_terms": {
+    "what_it_is": "The official online consolidated text of Pennsylvania's Insurance Code.",
+    "what_it_can_tell_you": "Statutory authority of the Pennsylvania Insurance Department and insurance consumer-protection provisions, including 40 P.S. § 991.",
+    "what_you_can_do_with_it": "Use as the stable statutory anchor for Pennsylvania insurance audits; pinpoint exact sections.",
+    "best_for": "Legal reviewers, compliance staff"
+  },
+  "source_record": {
+    "id": "PS-043",
+    "category": "05-pa-insurance-statutes",
+    "approved_primary_source": true,
+    "author": "Pennsylvania General Assembly",
+    "year": "2026",
+    "title": "Pennsylvania Consolidated Statutes, Title 40 (Insurance), 40 P.S. § 991 et seq.",
+    "site": "Pennsylvania General Assembly",
+    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/40/40.HTM",
+    "apa_7th": "Pennsylvania General Assembly (2026). Pennsylvania Consolidated Statutes, Title 40 (Insurance), 40 P.S. § 991 et seq.. Pennsylvania General Assembly. https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/40/40.HTM.",
+    "laymans_terms": {
+      "what_it_is": "The official online consolidated text of Pennsylvania's Insurance Code.",
+      "what_it_can_tell_you": "Statutory authority of the Pennsylvania Insurance Department and insurance consumer-protection provisions, including 40 P.S. § 991.",
+      "what_you_can_do_with_it": "Use as the stable statutory anchor for Pennsylvania insurance audits; pinpoint exact sections.",
+      "best_for": "Legal reviewers, compliance staff"
+    },
+    "tags": [
+      "pa-statute",
+      "40-ps-991",
+      "insurance-code"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

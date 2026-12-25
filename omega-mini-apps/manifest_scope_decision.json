@@ -1,0 +1,18 @@
+{
+  "current_scope": "data-pond-zones-only",
+  "artifacts_covered": [
+    "data-curated-ledger/*",
+    "raw-claims/*",
+    "public-pond/*",
+    "manifests/*"
+  ],
+  "artifacts_excluded": [
+    "apps/keystone-*",
+    "kotlin-domain-model/*",
+    "scripts/*",
+    "catalog.json"
+  ],
+  "rationale": "catalog.json already owns apps/ and kotlin-domain-model/ checksums via 47-package registry; separate repo-wide manifest would create duplication",
+  "decision_made": "2026-12-25",
+  "next_review": "PY2028 ACA cycle or if new artifact types added"
+}

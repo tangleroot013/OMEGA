@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IronFox Companion</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">IronFox Companion</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== LAUNCH ===================== -->
+      <section id="tab-launch" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Launch board</div>
+          <p class="ag-body-s">Quick links around the IronFox browser (<code class="ag-mono">org.ironfoxoss.ironfox</code> — a Firefox/GeckoView fork with Fenix UI).
+            Links open in your system browser (or copy to clipboard) — this deck itself fetches nothing.</p>
+        </div>
+
+        <h2 class="ag-section">Privacy-friendly starting points</h2>
+        <div class="ag-card ag-card-outlined">
+          <div id="linkList"></div>
+        </div>
+
+        <h2 class="ag-section">Region search engines (in the APK)</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">The browser ships per-region search suggestion domains. Pick yours:</p>
+          <div class="ag-row btn-row region-row" id="regionRow"></div>
+          <p class="ag-caption ag-muted" id="regionNote">13 regions bundled: br · ca · de · fr · gb · global · hk · id · pl · ru · sg · tw · us</p>
+        </div>
+      </section>
+
+      <!-- ===================== PRIVACY ===================== -->
+      <section id="tab-privacy" class="tab-panel" hidden>
+        <h2 class="ag-section">Privacy checklist</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Mirror of IronFox/Firefox hardening choices — tick what you've set in the browser (Settings → Privacy), watch the score update. Stored on this phone only.</p>
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Score</div><div class="ag-title stat-val" id="privScore">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Grade</div><div class="ag-title stat-val" id="privGrade">—</div></div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="privBar" style="width:0%"></div></div>
+          <div id="privList"></div>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="privResetBtn" type="button">↺ IronFox-ish defaults</button>
+          </div>
+          <p class="form-msg ok" id="privMsg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ===================== EXTENSIONS ===================== -->
+      <section id="tab-extensions" class="tab-panel" hidden>
+        <h2 class="ag-section">Bundled extensions</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Shipped inside the APK under <code class="ag-mono">assets/extensions/</code> (WebExtensionController):</p>
+          <div id="extList"></div>
+        </div>
+
+        <h2 class="ag-section">Your extension shortlist</h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="extName" placeholder=" " autocomplete="off">
+              <span class="ag-label">Extension name</span>
+            </label>
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="extUrl" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Listing / homepage URL (optional)</span>
+            </label>
+          </div>
+          <button class="ag-btn ag-btn-tonal ag-btn-block" id="extAddBtn" type="button">＋ Add to shortlist</button>
+          <p class="form-msg" id="extMsg" role="status" aria-live="polite"></p>
+          <div id="extMineList"></div>
+          <p class="ag-caption ag-muted" id="extMineEmpty">Nothing shortlisted yet.</p>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">Inside the IronFox APK</div>
+          <p class="ag-body-s">Measured from the 172 MB package: Gecko engine libraries (<code class="ag-mono">libxul.so</code>, NSS, mozglue), Fenix UI components, WebExtension support, and a Tracking Protection settings screen.</p>
+        </div>
+        <h2 class="ag-section">What to check in the browser</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>Tracking Protection:</strong> Settings → Privacy — Strict mode blocks known trackers/fingerprinters (the APK carries a suspected-fingerprinters list).</li>
+            <li><strong>Extensions:</strong> menu → Add-ons — the five bundled ones are always available; anything else comes from the Firefox add-on repo.</li>
+            <li><strong>Telemetry:</strong> IronFox's pitch is a de-Googled/de-telemetried Firefox — still verify the Data toggles in Settings.</li>
+            <li><strong>Search:</strong> per-region engines (Launch tab) — switch the default in Settings → Search.</li>
+          </ul>
+        </div>
+        <h2 class="ag-section">About this deck</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li>A WebView mini app cannot be a Gecko browser — this is its companion: checklist, catalog and launch board.</li>
+            <li>No network permission: links hand off to your system browser or clipboard.</li>
+            <li>Privacy checklist state is local-only and never transmitted.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="launch" aria-selected="true"><span class="ag-navbar-icon">🦊</span><span class="ag-navbar-label">Launch</span></button>
+      <button class="ag-navbar-item" data-tab="privacy" aria-selected="false"><span class="ag-navbar-icon">🛡</span><span class="ag-navbar-label">Privacy</span></button>
+      <button class="ag-navbar-item" data-tab="extensions" aria-selected="false"><span class="ag-navbar-icon">🧩</span><span class="ag-navbar-label">Extensions</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Find My IP</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Find My IP</h1>
+      <div class="ag-appbar-actions">
+        <a class="ag-btn ag-btn-icon" href="https://www.ipify.org" aria-label="Ipify website in the browser" title="ipify.org">↗</a>
+      </div>
+    </header>
+    <main class="ag-content">
+
+      <section id="tab-check" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Your public IP addresses</div>
+          <p class="ag-body-s">Fetched live from ipify — the same echo endpoints the original app uses.
+            No geo lookup, no accounts. History stays on this phone.</p>
+          <div class="ag-row">
+            <button class="ag-btn" id="refreshAllBtn" type="button">↻ Refresh all</button>
+            <span class="ag-caption ag-muted" id="lastChecked"></span>
+          </div>
+          <p class="form-msg" id="checkMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="ag-card ag-card-outlined ip-card" id="card-v4">
+          <div class="ag-row ip-head">
+            <span class="ag-badge ag-badge-primary">IPv4</span>
+            <span class="ag-badge ag-badge-warning changed-badge" hidden>Changed</span>
+            <span class="ag-grow"></span>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="fetch-v4" type="button">Fetch</button>
+          </div>
+          <div class="ip-value ag-selectable" id="ip-v4">—</div>
+          <div class="ag-caption ag-muted ip-sub" id="sub-v4">api.ipify.org</div>
+          <div class="ag-row ip-actions">
+            <button class="ag-btn ag-btn-tonal" id="copy-v4" type="button">Copy IPv4</button>
+          </div>
+        </div>
+
+        <div class="ag-card ag-card-outlined ip-card" id="card-v6">
+          <div class="ag-row ip-head">
+            <span class="ag-badge ag-badge-primary">IPv6</span>
+            <span class="ag-badge ag-badge-warning changed-badge" hidden>Changed</span>
+            <span class="ag-grow"></span>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="fetch-v6" type="button">Fetch</button>
+          </div>
+          <div class="ip-value ag-selectable" id="ip-v6">—</div>
+          <div class="ag-caption ag-muted ip-sub" id="sub-v6">api6.ipify.org</div>
+          <div class="ag-row ip-actions">
+            <button class="ag-btn ag-btn-tonal" id="copy-v6" type="button">Copy IPv6</button>
+          </div>
+        </div>
+
+        <div class="ag-card ag-card-outlined ip-card" id="card-either">
+          <div class="ag-row ip-head">
+            <span class="ag-badge ag-badge-neutral">Either (prefer v6)</span>
+            <span class="ag-grow"></span>
+            <button class="ag-btn ag-btn-tonal ag-btn-sm" id="fetch-either" type="button">Fetch</button>
+          </div>
+          <div class="ip-value ag-selectable" id="ip-either">—</div>
+          <div class="ag-caption ag-muted ip-sub" id="sub-either">api64.ipify.org</div>
+          <div class="ag-row ip-actions">
+            <button class="ag-btn ag-btn-tonal" id="copy-either" type="button">Copy this IP</button>
+          </div>
+        </div>
+
+        <h2 class="ag-section">Recent changes</h2>
+        <div id="recentList" class="ag-stack"></div>
+        <p class="ag-caption ag-muted" id="recentEmpty">No address changes recorded yet. When a fetched IP differs from the last one for its family, the change is recorded here and in History.</p>
+      </section>
+
+      <section id="tab-tools" class="tab-panel" hidden>
+        <h2 class="ag-section">Validator &amp; classifier</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field">
+            <input class="ag-input" id="toolIp" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">IPv4 or IPv6 address</span>
+          </label>
+          <button class="ag-btn ag-btn-block" id="classifyBtn" type="button">Classify</button>
+          <pre class="tool-out ag-selectable" id="classifyOut" hidden></pre>
+          <div class="ag-row actions-row">
+            <button class="ag-btn ag-btn-tonal" id="copyClassifyBtn" type="button" hidden>Copy result</button>
+          </div>
+        </div>
+
+        <h2 class="ag-section">CIDR calculator (IPv4)</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field">
+            <input class="ag-input" id="cidrInput" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Network in CIDR form, e.g. 192.168.1.0/24</span>
+          </label>
+          <button class="ag-btn ag-btn-block" id="cidrBtn" type="button">Calculate</button>
+          <pre class="tool-out ag-selectable" id="cidrOut" hidden></pre>
+          <div class="ag-row actions-row">
+            <button class="ag-btn ag-btn-tonal" id="copyCidrBtn" type="button" hidden>Copy result</button>
+          </div>
+          <p class="ag-caption ag-muted">IPv6 CIDR is not calculated here — the classifier still validates IPv6 addresses and shows canonical/expanded forms.</p>
+        </div>
+      </section>
+
+      <section id="tab-history" class="tab-panel" hidden>
+        <label class="ag-field">
+          <input class="ag-input" id="historySearch" type="search" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+          <span class="ag-label">Search history (exact IP or substring)</span>
+        </label>
+        <p class="ag-caption ag-muted" id="historyStats"></p>
+        <div id="historyList" class="ag-stack"></div>
+        <div class="ag-empty" id="historyEmpty" hidden>
+          <div class="ag-empty-icon">🕘</div>
+          <div class="ag-empty-title">No history yet</div>
+          <p class="ag-muted">Fetch your IPs on the Check tab — changes are recorded here.</p>
+        </div>
+        <div class="ag-row actions-row">
+          <button class="ag-btn ag-btn-tonal" id="copyHistoryBtn" type="button">Copy history</button>
+          <span class="ag-grow"></span>
+          <button class="ag-btn ag-btn-danger" id="clearHistoryBtn" type="button">Clear history</button>
+        </div>
+      </section>
+
+      <section id="tab-guide" class="tab-panel" hidden>
+        <h2 class="ag-section">About this app</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">A phone-first companion inspired by <strong>Find My IP</strong> (com.maksimowiczm.findmyip, v6.0.0):
+            it fetches your public address from ipify IPv4/IPv6/detect endpoints, keeps an on-device history of changes,
+            and adds offline IP tools. The original app's provider system (custom echo providers with JSON-path extraction)
+            and always-on monitoring service (foreground service/worker + notifications) have no equivalent in a WebView
+            mini app — here, refresh is manual and change detection happens when you check.</p>
+        </div>
+        <h2 class="ag-section">Privacy</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>ipify sees your IP when you fetch</strong> — that is the service's one job. No geo/ISP lookup is performed (no ipapi/ipwho calls), and nothing is sent anywhere else.</li>
+            <li><strong>History is on-device only</strong> (this app's private storage). Copy/clear controls are yours.</li>
+            <li><strong>The only network hosts</strong> this app may contact are api.ipify.org, api6.ipify.org and api64.ipify.org.</li>
+            <li>Classifier/CIDR tools run fully offline on whatever you type.</li>
+          </ul>
+        </div>
+        <h2 class="ag-section">Reading a result</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s"><strong>Public</strong> means globally routable. <strong>Private</strong> (10/8, 172.16/12, 192.168/16;
+            IPv6 fc00::/7) and <strong>CGNAT</strong> (100.64/10) addresses are not your public identity — if your
+            <em>public</em> fetch returns one, you are behind NAT/CGNAT and every device on that segment shares it.
+            Documentation ranges (192.0.2/24, 198.51.100/24, 203.0.113/24, 2001:db8::/32) must never appear as a real assigned address.</p>
+        </div>
+        <h2 class="ag-section">Links</h2>
+        <ul class="ag-list">
+          <li><a class="ag-item" href="https://www.ipify.org"><span class="ag-item-body"><span class="ag-item-title">ipify.org</span><span class="ag-item-sub">The public-IP echo service used here</span></span><span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="check" aria-selected="true"><span class="ag-navbar-icon">⌂</span><span class="ag-navbar-label">Check</span></button>
+      <button class="ag-navbar-item" data-tab="tools" aria-selected="false"><span class="ag-navbar-icon">🧮</span><span class="ag-navbar-label">Tools</span></button>
+      <button class="ag-navbar-item" data-tab="history" aria-selected="false"><span class="ag-navbar-icon">🕘</span><span class="ag-navbar-label">History</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

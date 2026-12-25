@@ -1,0 +1,113 @@
+{
+  "title": "Keystone Health real-world PA resource index",
+  "data_kind": "REAL_WORLD_RESOURCE_INDEX",
+  "verified_date": "2026-12-25",
+  "datasets": [
+    {
+      "file": "pa_2027_program_parameters.json",
+      "dataset_id": "pa-2027-program-parameters",
+      "data_kind": "REAL_WORLD_PRIMARY_AUTHORITY_PARAMETERS",
+      "record_count": 24,
+      "record_kind": "parameters"
+    },
+    {
+      "file": "pa_py2027_rate_filings.json",
+      "dataset_id": "pa-py2027-pid-rate-filings",
+      "data_kind": "REAL_WORLD_OFFICIAL_FILINGS",
+      "record_count": 31,
+      "record_kind": "filings",
+      "source_urls": []
+    },
+    {
+      "file": "pa_rating_areas_counties_hios.json",
+      "dataset_id": "pa-rating-areas-counties-hios",
+      "data_kind": "REAL_WORLD_OFFICIAL_INDEX",
+      "record_count": 656,
+      "record_kind": "county_hios_records",
+      "county_count": 67,
+      "rating_area_count": 9,
+      "source_urls": []
+    }
+  ],
+  "parameter_sources": [
+    {
+      "data_pond_source_id": "PS-027",
+      "url": "https://irs.gov/tax-professionals/eitc-central/repayment-caps-eliminated-for-excess-advance-payments-of-the-premium-tax-credit",
+      "parameter": "irs_aptc_repayment_cap_repealed_tax_year"
+    },
+    {
+      "data_pond_source_id": "PS-012",
+      "url": "https://www.healthchoices.pa.gov",
+      "parameter": "medicaid_expansion_annual_income_limits_usd"
+    },
+    {
+      "data_pond_source_id": "PS-003",
+      "url": "https://www.pa.gov/agencies/dhs/newsroom/shapiro-admin-opt-in-to-six-month-hold-harmless-to-help-medicaid",
+      "parameter": "medicaid_hold_harmless_end"
+    },
+    {
+      "data_pond_source_id": "PS-001",
+      "url": "https://www.pa.gov/agencies/dhs/resources/medicaid/medicaid-changes",
+      "parameter": "medicaid_renewal_cycle_months_expansion"
+    },
+    {
+      "data_pond_source_id": "PS-010",
+      "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-omap/mab2026100101.pdf",
+      "parameter": "medicaid_retroactive_months_expansion"
+    },
+    {
+      "data_pond_source_id": "PS-061",
+      "url": "https://cms.gov/Medicare/Appeals-and-Grievances/OrgMedFFSAppeals/OMHA-ALJ-Hearing",
+      "parameter": "medicare_alj_amount_in_controversy_usd_2027"
+    },
+    {
+      "data_pond_source_id": "PS-060",
+      "url": "https://cms.gov/medicare/appeals-and-grievances/mmcag/fed",
+      "parameter": "medicare_federal_court_amount_in_controversy_usd_2027"
+    },
+    {
+      "data_pond_source_id": "PS-056",
+      "url": "https://ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-405/subpart-I/subject-group-ECFRb9598276d36c135/section-405.942",
+      "parameter": "medicare_redetermination_days_from_presumed_receipt"
+    },
+    {
+      "data_pond_source_id": "PS-005",
+      "url": "https://www.pa.gov/agencies/dhs/newsroom/helping-pennsylvanians-prepare-for-major-federal-changes-to-medi",
+      "parameter": "pa_dhs_automated_call_number"
+    },
+    {
+      "data_pond_source_id": "PS-055",
+      "url": "https://pacodeandbulletin.gov/Display/pacode?d=reduce&file=/secure/pacode/data/055/chapter275/subchapAtoc.html",
+      "parameter": "pa_ma_chip_appeal_days_notice_date"
+    },
+    {
+      "data_pond_source_id": "PS-042",
+      "url": "https://www.palegis.us/statutes/consolidated/view-statute?SESSYR=2022&SESSIND=0&ACTNUM=0146.&SMTHLWIND=&CHPT=000.&SCTN=007.&SUBSCTN=000",
+      "parameter": "pa_pid_external_review_months"
+    },
+    {
+      "data_pond_source_id": "PS-012",
+      "url": "https://pennie.com/whatsnew",
+      "parameter": "pennie_aptc_eligible_non_citizen_groups_2027"
+    },
+    {
+      "data_pond_source_id": "PS-059",
+      "url": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-F/section-155.520",
+      "parameter": "pennie_eligibility_appeal_days"
+    },
+    {
+      "data_pond_source_id": "PS-014",
+      "url": "https://agency.pennie.com/pennies-open-enrollment-deadline-has-been-extended-for-2027-coverage-until-december-22",
+      "parameter": "pennie_jan1_2027_start_cutoff_extended"
+    },
+    {
+      "data_pond_source_id": "PS-017",
+      "url": "https://www.phlp.org/en/news/pennie-open-enrollment-what-s-changing-for-2027-coverage",
+      "parameter": "pennie_oep_2027_end"
+    }
+  ],
+  "notes": [
+    "Derived only from existing real-world JSON files in this directory; no invented values.",
+    "Use data-pond/primary_sources.json for APA citations and verified_on dates."
+  ]
+}

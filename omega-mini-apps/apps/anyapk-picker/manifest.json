@@ -1,0 +1,17 @@
+{
+  "manifest_version": 1,
+  "id": "com.anyapk.picker",
+  "name": "AnyAPK Picker",
+  "version": "1.0.0",
+  "description": "Browse GitHub releases and pick the right APK asset by architecture (default sam1am/anyapk); downloads open in your browser — this app cannot install APKs",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#2E7D32",
+  "permissions": {
+    "network": {
+      "hosts": [
+        "api.github.com"
+      ]
+    }
+  }
+}

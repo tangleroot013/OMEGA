@@ -1,0 +1,44 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-052",
+  "category": "06-medicare-and-standards",
+  "title": "systemd.socket(5): socket unit configuration",
+  "author": "freedesktop.org",
+  "year": "2026",
+  "site": "freedesktop.org",
+  "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html",
+  "apa_7th": "freedesktop.org (2026). systemd.socket(5): socket unit configuration. freedesktop.org. https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html.",
+  "laymans_terms": {
+    "what_it_is": "Official manual for systemd socket-activated units.",
+    "what_it_can_tell_you": "BindIPv6Only=, BindToDevice=, and how systemd can hold a listening file descriptor before a service starts.",
+    "what_you_can_do_with_it": "Pair ss checks with socket unit inspection during Linux persistence reviews.",
+    "best_for": "System administrators, security responders"
+  },
+  "source_record": {
+    "id": "PS-052",
+    "category": "06-medicare-and-standards",
+    "approved_primary_source": true,
+    "author": "freedesktop.org",
+    "year": "2026",
+    "title": "systemd.socket(5): socket unit configuration",
+    "site": "freedesktop.org",
+    "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html",
+    "apa_7th": "freedesktop.org (2026). systemd.socket(5): socket unit configuration. freedesktop.org. https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html.",
+    "laymans_terms": {
+      "what_it_is": "Official manual for systemd socket-activated units.",
+      "what_it_can_tell_you": "BindIPv6Only=, BindToDevice=, and how systemd can hold a listening file descriptor before a service starts.",
+      "what_you_can_do_with_it": "Pair ss checks with socket unit inspection during Linux persistence reviews.",
+      "best_for": "System administrators, security responders"
+    },
+    "tags": [
+      "systemd",
+      "socket-activation",
+      "bindtodevice"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

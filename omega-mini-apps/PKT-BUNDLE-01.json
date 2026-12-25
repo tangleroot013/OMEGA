@@ -1,0 +1,54 @@
+{
+  "feedback": [
+    "Packet completeness score: 20/100 (4 pending action(s)).",
+    "Demographic/subscriber header fields are incomplete; verify before external export."
+  ],
+  "generated_at_utc": "2026-12-25T14:11:42.107814+00:00",
+  "key_id": "k-2026-02",
+  "next_steps": [
+    "1. Close missing-document gaps before submitting an external or IDR packet.",
+    "2. Run No Surprises Act (45 CFR Part 149) and state out-of-network balance-bill checks.",
+    "3. Cross-check PA consumer protections (Act 252 disclosures, SB 1071 cost-share caps, PID filing path).",
+    "4. Compute SHA-256 checksum sidecar and record packet hash in your audit ledger."
+  ],
+  "packet_id": "PKT-BUNDLE-01",
+  "pending_actions": [
+    "Attach payer Explanation of Benefits (EOB) with CARC/RARC codes.",
+    "Request UB-04 / CMS-1500 itemized bill with HCPCS/CPT modifiers.",
+    "Attach Evidence of Coverage (EOC) or Summary of Benefits (SBC) for cost-share rules.",
+    "Record allowed amount or Medicare MPFS benchmark for FMV comparison."
+  ],
+  "profile_summary": {
+    "allowed_amount_usd": null,
+    "billed_amount_usd": null,
+    "coverage_year": 2026,
+    "denial_code": null,
+    "mrn_display": "MISSING",
+    "plan_type": "PPO",
+    "rating_area": "RA8",
+    "state_code": "PA"
+  },
+  "resources": [
+    {
+      "category": "Federal",
+      "note": "IDR eligibility, QPA, and balance-billing rules.",
+      "title": "CMS No Surprises Act Overview",
+      "url": "https://www.cms.gov/nosurprises"
+    },
+    {
+      "category": "Regulation",
+      "note": "Statutory text for surprise billing protections.",
+      "title": "eCFR 45 CFR Part 149",
+      "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149"
+    },
+    {
+      "category": "State",
+      "note": "PA rate filings, rating areas, and consumer complaint intake.",
+      "title": "Pennsylvania Insurance Department (PID) Consumer Help",
+      "url": "https://www.insurance.pa.gov/Coverage/Pages/default.aspx"
+    }
+  ],
+  "tokenized_identifiers": {
+    "mrn": "tok_k-2026-02_1ed247e81c078f13"
+  }
+}

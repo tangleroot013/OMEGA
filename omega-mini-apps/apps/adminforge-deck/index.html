@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>adminForge Deck</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">adminForge Deck</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== STATUS ===================== -->
+      <section id="tab-status" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Service status</div>
+          <p class="ag-body-s">Live from <code class="ag-mono">status.adminforge.de</code> (the same endpoints the adminForge app polls): status page groups + latest heartbeats.</p>
+          <p class="ag-caption ag-muted">Network access is limited to <code class="ag-mono">status.adminforge.de</code> and <code class="ag-mono">adminforge.de</code>. If a fetch fails, the last good snapshot (or a labeled sample) is shown instead — never silent fake-live data.</p>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn" id="refreshStatusBtn" type="button">↻ Refresh status</button>
+            <button class="ag-btn ag-btn-tonal" id="copyStatusBtn" type="button">Copy status JSON</button>
+          </div>
+          <p class="form-msg" id="statusMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Overall</div><div class="ag-title stat-val" id="statOverall">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Monitors</div><div class="ag-title stat-val" id="statMonitors">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Up / Down</div><div class="ag-title stat-val" id="statUpDown">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Data</div><div class="ag-title stat-val" id="statFresh">—</div></div>
+          </div>
+          <div id="statusList"></div>
+          <p class="ag-caption ag-muted" id="statusEmpty">No status data yet — tap Refresh status.</p>
+        </div>
+      </section>
+
+      <!-- ===================== SERVICES ===================== -->
+      <section id="tab-services" class="tab-panel" hidden>
+        <h2 class="ag-section">Service catalog</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">adminForge's free privacy-friendly services, as shipped in the app's service catalog. Open copies the URL (or opens it if the system allows), so you stay in control.</p>
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="svcSearch" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Search services</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Category</span>
+              <select class="ag-input sel" id="svcCat">
+                <option value="">All categories</option>
+                <option>DNS &amp; Network</option><option>Files &amp; Sharing</option><option>Translate &amp; Text</option><option>Bookmarks &amp; Links</option><option>Misc</option>
+              </select>
+            </label>
+          </div>
+          <div id="svcList"></div>
+          <p class="ag-caption ag-muted" id="svcEmpty" hidden>No services match.</p>
+        </div>
+      </section>
+
+      <!-- ===================== NEWS ===================== -->
+      <section id="tab-news" class="tab-panel" hidden>
+        <h2 class="ag-section">adminForge news</h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="refreshNewsBtn" type="button">↻ Refresh feed</button>
+          </div>
+          <p class="form-msg" id="newsMsg" role="status" aria-live="polite"></p>
+          <div id="newsList"></div>
+          <p class="ag-caption ag-muted" id="newsEmpty">No news loaded yet — tap Refresh feed (sample items appear if the fetch fails, labeled as such).</p>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">About adminForge</div>
+          <p class="ag-body-s">adminForge (adminforge.de) is a German privacy-friendly hosting collective offering free services — DNS filtering, file sending, translation, bookmarks, push notifications and more — funded by donations.</p>
+        </div>
+        <h2 class="ag-section">DNSForge variants</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><code class="ag-mono">blank.dnsforge.de</code> — strictest blocking.</li>
+            <li><code class="ag-mono">clean.dnsforge.de</code> — balanced filtering.</li>
+            <li><code class="ag-mono">hard.dnsforge.de</code> — hard filtering variant.</li>
+            <li><code class="ag-mono">dnsforge.de</code> — setup guides (the app's DNS screen copies the address and opens this site).</li>
+          </ul>
+        </div>
+        <h2 class="ag-section">How this deck talks to adminForge</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li>Status: <code class="ag-mono">status.adminforge.de/api/status-page/adminforge</code> + <code class="ag-mono">…/api/status-page/heartbeat/adminforge</code> — the same API the original app's StatusPoller uses.</li>
+            <li>News: the <code class="ag-mono">adminforge.de/feed</code> RSS feed, parsed locally.</li>
+            <li>No account, no tracking, no other hosts. Service “Open” hands the URL to your browser/clipboard.</li>
+            <li>Support the project: Liberapay <code class="ag-mono">liberapay.com/adminForge.de</code>, Patreon, or PayPal (links in the original app's Donate screen).</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="status" aria-selected="true"><span class="ag-navbar-icon">💚</span><span class="ag-navbar-label">Status</span></button>
+      <button class="ag-navbar-item" data-tab="services" aria-selected="false"><span class="ag-navbar-icon">🛠</span><span class="ag-navbar-label">Services</span></button>
+      <button class="ag-navbar-item" data-tab="news" aria-selected="false"><span class="ag-navbar-icon">📰</span><span class="ag-navbar-label">News</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

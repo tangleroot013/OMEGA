@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>MD Notes</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Notes list -->
+  <div class="ag-page" id="listView">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">MD Notes</h1>
+      <div class="ag-appbar-actions">
+        <button class="ag-btn ag-btn-icon" id="menuBtn" aria-label="More" title="More">⋮</button>
+        <button class="ag-btn ag-btn-icon" id="newBtn" aria-label="New note" title="New note">＋</button>
+      </div>
+    </header>
+    <main class="ag-content" id="listContent">
+      <div class="status-banner" id="statusBanner" hidden role="status"></div>
+      <div class="search-row">
+        <label class="ag-field" id="searchField">
+          <input class="ag-input" id="searchInput" type="search" placeholder=" " autocomplete="off">
+          <span class="ag-label">Search notes or #tags</span>
+        </label>
+        <button class="ag-btn ag-btn-icon" id="clearSearch" aria-label="Clear search" title="Clear search" hidden>✕</button>
+      </div>
+      <div class="ag-chips" id="tagBar" hidden></div>
+      <ul class="ag-list ag-divided" id="noteList"></ul>
+      <div class="ag-empty" id="empty" hidden>
+        <div class="ag-empty-icon" id="emptyIcon">📝</div>
+        <div class="ag-empty-title" id="emptyTitle">No notes yet</div>
+        <p class="ag-muted" id="emptyText">Tap ＋ to write your first Markdown note.</p>
+        <button class="ag-btn ag-btn-tonal" id="resetFilter" hidden>Clear filters</button>
+      </div>
+    </main>
+    <button class="ag-fab" id="fabNew" aria-label="New note">＋</button>
+  </div>
+
+  <!-- Editor -->
+  <div class="ag-page" id="editorView" hidden>
+    <header class="ag-appbar">
+      <button class="ag-btn ag-btn-icon" id="backBtn" aria-label="Back">←</button>
+      <h1 class="ag-appbar-title" id="editorTitle">Note</h1>
+      <div class="ag-appbar-actions">
+        <button class="ag-btn ag-btn-text" id="saveBtn">Save</button>
+      </div>
+    </header>
+    <main class="ag-content">
+      <label class="ag-field">
+        <input class="ag-input" id="titleInput" placeholder=" " maxlength="120">
+        <span class="ag-label">Title</span>
+      </label>
+
+      <div class="workspace-toolbar" role="toolbar" aria-label="Editor and preview modes">
+        <button type="button" class="ag-btn ag-btn-sm mode-btn" data-mode="auto" aria-pressed="true">Auto</button>
+        <button type="button" class="ag-btn ag-btn-sm mode-btn" data-mode="split" aria-pressed="false">Split</button>
+        <button type="button" class="ag-btn ag-btn-sm mode-btn" data-mode="edit" aria-pressed="false">Edit</button>
+        <button type="button" class="ag-btn ag-btn-sm mode-btn" data-mode="preview" aria-pressed="false">Preview</button>
+        <label class="sync-scroll-toggle">
+          <input id="syncScroll" type="checkbox" class="ag-checkbox" checked>
+          <span>Sync scroll</span>
+        </label>
+      </div>
+
+      <div class="editor-panes" id="panes">
+        <label class="ag-field" id="bodyField">
+          <textarea class="ag-textarea" id="bodyInput" placeholder=" " spellcheck="false"></textarea>
+          <span class="ag-label">Markdown</span>
+        </label>
+        <article class="ag-card ag-card-outlined md-preview" id="preview" hidden></article>
+      </div>
+
+      <div class="ag-row editor-actions">
+        <button class="ag-btn ag-btn-tonal" id="shareBtn">Share</button>
+        <button class="ag-btn ag-btn-tonal" id="copyBtn">Copy</button>
+        <button class="ag-btn ag-btn-tonal" id="exportBtn">Export</button>
+        <span class="ag-grow"></span>
+        <button class="ag-btn ag-btn-danger" id="deleteBtn">Delete</button>
+      </div>
+    </main>
+  </div>
+
+  <input type="file" id="importFile" accept=".json,.md,.markdown,application/json,text/markdown" hidden>
+
+  <script src="/app.js"></script>
+</body>
+</html>

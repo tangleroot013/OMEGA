@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rclone Deck</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Rclone Deck</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== BUILD ===================== -->
+      <section id="tab-build" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Build rclone commands</div>
+          <p class="ag-body-s">Based on the rclone docs: <code class="ag-mono">rclone subcommand [options] &lt;source&gt; [dest]</code>.
+            Pick a subcommand, build source/destination paths, tick options — the deck quotes paths for the shell and previews the exact command.</p>
+          <p class="ag-caption ag-muted">Dry-run and interactive flags are one tick away. This deck only builds text — run commands in your own terminal; no network permission.</p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-caption ag-muted">Presets:</div>
+          <div class="ag-row btn-row preset-row">
+            <button class="ag-btn ag-btn-tonal" data-preset="list" type="button">List a remote</button>
+            <button class="ag-btn ag-btn-tonal" data-preset="copy" type="button">Copy local → remote</button>
+            <button class="ag-btn ag-btn-tonal" data-preset="syncsafe" type="button">Safe sync (-i -n)</button>
+          </div>
+        </div>
+
+        <h2 class="ag-section">Command</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field">
+            <span class="ag-label-static">Subcommand</span>
+            <select class="ag-input sel" id="subSel"></select>
+          </label>
+          <p class="ag-body-s" id="subDesc"></p>
+
+          <div id="srcBlock">
+            <div class="ag-caption ag-muted">Source</div>
+            <div class="ag-row form-row">
+              <label class="ag-field grow">
+                <span class="ag-label-static">Kind</span>
+                <select class="ag-input sel side-kind" data-side="src">
+                  <option value="local">Local path</option>
+                  <option value="remote">remote:path</option>
+                  <option value="backend">:backend:path</option>
+                </select>
+              </label>
+              <label class="ag-field grow side-remotewrap" data-side="src" hidden>
+                <span class="ag-label-static">Remote</span>
+                <select class="ag-input sel side-remote" data-side="src"></select>
+              </label>
+              <label class="ag-field grow side-backendwrap" data-side="src" hidden>
+                <span class="ag-label-static">Backend</span>
+                <select class="ag-input sel side-backend" data-side="src"></select>
+              </label>
+            </div>
+            <label class="ag-field">
+              <input class="ag-input side-path" data-side="src" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label" id="srcPathLabel">Path (e.g. /path/to/dir or Documents)</span>
+            </label>
+          </div>
+
+          <div id="dstBlock">
+            <div class="ag-caption ag-muted">Destination</div>
+            <div class="ag-row form-row">
+              <label class="ag-field grow">
+                <span class="ag-label-static">Kind</span>
+                <select class="ag-input sel side-kind" data-side="dst">
+                  <option value="local">Local path</option>
+                  <option value="remote">remote:path</option>
+                  <option value="backend">:backend:path</option>
+                </select>
+              </label>
+              <label class="ag-field grow side-remotewrap" data-side="dst" hidden>
+                <span class="ag-label-static">Remote</span>
+                <select class="ag-input sel side-remote" data-side="dst"></select>
+              </label>
+              <label class="ag-field grow side-backendwrap" data-side="dst" hidden>
+                <span class="ag-label-static">Backend</span>
+                <select class="ag-input sel side-backend" data-side="dst"></select>
+              </label>
+            </div>
+            <label class="ag-field">
+              <input class="ag-input side-path" data-side="dst" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Path</span>
+            </label>
+          </div>
+
+          <p class="warn-line" id="dangerNote" hidden>⚠ Destructive subcommand: sync modifies only the destination to match the source, move/delete/purge remove data. Use <code class="ag-mono">-i</code> interactive and <code class="ag-mono">-n</code> dry-run while learning.</p>
+          <p class="ag-caption ag-muted" id="singleFileNote" hidden>Single-file rule: if the source is a file, rclone copies just it and the destination must be a directory (use copy, not sync). Error otherwise: “is a file not a directory”.</p>
+        </div>
+
+        <h2 class="ag-section">Options</h2>
+        <div class="ag-card ag-card-outlined">
+          <div id="flagGrid" class="flag-grid"></div>
+          <div class="ag-row form-row num-row">
+            <label class="ag-field grow"><input class="ag-input num-opt" data-key="transfers" inputmode="numeric" placeholder=" " autocomplete="off"><span class="ag-label">--transfers</span></label>
+            <label class="ag-field grow"><input class="ag-input num-opt" data-key="checkers" inputmode="numeric" placeholder=" " autocomplete="off"><span class="ag-label">--checkers</span></label>
+            <label class="ag-field grow"><input class="ag-input num-opt" data-key="retries" inputmode="numeric" placeholder=" " autocomplete="off"><span class="ag-label">--retries</span></label>
+            <label class="ag-field grow"><input class="ag-input num-opt" data-key="maxDepth" inputmode="numeric" placeholder=" " autocomplete="off"><span class="ag-label">--max-depth</span></label>
+          </div>
+          <div class="ag-row form-row num-row">
+            <label class="ag-field grow"><input class="ag-input num-opt" data-key="bwlimit" placeholder=" " autocomplete="off"><span class="ag-label">--bwlimit (e.g. 10M)</span></label>
+            <label class="ag-field grow"><input class="ag-input num-opt" data-key="minSize" placeholder=" " autocomplete="off"><span class="ag-label">--min-size</span></label>
+            <label class="ag-field grow"><input class="ag-input num-opt" data-key="maxSize" placeholder=" " autocomplete="off"><span class="ag-label">--max-size</span></label>
+          </div>
+        </div>
+
+        <h2 class="ag-section">Preview</h2>
+        <div class="ag-card ag-card-outlined">
+          <pre class="packet-pre ag-selectable" id="cmdPreview">rclone …</pre>
+          <p class="form-msg" id="buildMsg" role="status" aria-live="polite"></p>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn" id="copyCmdBtn" type="button">Copy command</button>
+            <button class="ag-btn ag-btn-tonal" id="saveCmdBtn" type="button">💾 Save to history</button>
+          </div>
+          <h3 class="ag-section">History</h3>
+          <div id="historyList"></div>
+          <p class="ag-caption ag-muted" id="historyEmpty">No saved commands yet.</p>
+          <button class="ag-btn ag-btn-danger" id="clearHistoryBtn" type="button">Clear history</button>
+        </div>
+      </section>
+
+      <!-- ===================== REMOTES ===================== -->
+      <section id="tab-remotes" class="tab-panel" hidden>
+        <h2 class="ag-section">Remotes</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Your named storage systems from <code class="ag-mono">rclone config</code> (sample names seeded — replace with yours). Used by the builder's remote:path sides.</p>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="newRemoteName" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Remote name</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Backend type</span>
+              <select class="ag-input sel" id="newRemoteType"></select>
+            </label>
+          </div>
+          <button class="ag-btn ag-btn-tonal ag-btn-block" id="addRemoteBtn" type="button">＋ Add remote (local list only)</button>
+          <p class="form-msg" id="remoteMsg" role="status" aria-live="polite"></p>
+          <div id="remoteList"></div>
+          <p class="ag-caption ag-muted" id="remoteEmpty" hidden>No remotes saved.</p>
+          <p class="ag-caption ag-muted">Valid names: letters, numbers, <code class="ag-mono">_ - . + @</code> and spaces; may not start with <code class="ag-mono">-</code>/space or end with a space. Avoid single-character names on Windows (C: drive ambiguity).</p>
+        </div>
+
+        <h2 class="ag-section">Parse a path</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field">
+            <input class="ag-input" id="parseInput" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Path to classify (e.g. drive:Documents/report.pdf)</span>
+          </label>
+          <pre class="packet-pre ag-selectable" id="parseOut">Type a path and tap Classify.</pre>
+          <button class="ag-btn ag-btn-tonal" id="parseBtn" type="button">Classify path</button>
+        </div>
+
+        <h2 class="ag-section">Connection-string builder</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">On-the-fly backend config in the path itself: <code class="ag-mono">:backend,param=value:path</code> or <code class="ag-mono">remote,param=value:path</code>. Values containing <code class="ag-mono">:</code> or <code class="ag-mono">,</code> get single-quoted.</p>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Base</span>
+              <select class="ag-input sel" id="connBase">
+                <option value="backend">:backend (on-the-fly)</option>
+                <option value="remote">Existing remote</option>
+              </select>
+            </label>
+            <label class="ag-field grow" id="connBackendWrap">
+              <span class="ag-label-static">Backend</span>
+              <select class="ag-input sel" id="connBackend"></select>
+            </label>
+            <label class="ag-field grow" id="connRemoteWrap" hidden>
+              <span class="ag-label-static">Remote</span>
+              <select class="ag-input sel" id="connRemote"></select>
+            </label>
+          </div>
+          <label class="ag-field">
+            <input class="ag-input" id="connParams" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Params: key=value pairs, comma-separated (e.g. url=https://example.com,env_auth)</span>
+          </label>
+          <label class="ag-field">
+            <input class="ag-input" id="connPath" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Path after the colon</span>
+          </label>
+          <pre class="packet-pre ag-selectable" id="connOut">:http:</pre>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="connCopyBtn" type="button">Copy connection string</button>
+          </div>
+          <p class="form-msg ok" id="connMsg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ===================== REFERENCE ===================== -->
+      <section id="tab-reference" class="tab-panel" hidden>
+        <h2 class="ag-section">Subcommand reference</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field">
+            <input class="ag-input" id="refSearch" placeholder=" " autocomplete="off">
+            <span class="ag-label">Search subcommands</span>
+          </label>
+          <div id="refList"></div>
+          <p class="ag-caption ag-muted" id="refEmpty" hidden>No subcommands match.</p>
+          <p class="ag-caption ag-muted">Tap “Use” to load a subcommand into the builder. Parameter needs follow the docs: copy/sync/move/check-class commands take source + destination; list commands take one path; version/listremotes/config take none.</p>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">Basic syntax, from the docs</div>
+          <p class="ag-body-s"><code class="ag-mono">rclone subcommand [options] &lt;parameters&gt;</code> — options may sit after the subcommand, between parameters, or at the end; only global options may precede the subcommand. Anything after a bare <code class="ag-mono">--</code> is never treated as an option (e.g. <code class="ag-mono">rclone lsf -- -folder</code>).</p>
+        </div>
+        <h2 class="ag-section">Remote path syntax</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><code class="ag-mono">/path/to/dir</code> — local filesystem (relative paths allowed; on Windows <code class="ag-mono">\</code> works for local paths only).</li>
+            <li><code class="ag-mono">remote:path/to/dir</code> — a directory on a configured remote.</li>
+            <li><code class="ag-mono">remote:/path/to/dir</code> — usually identical; on FTP/SFTP/Dropbox-for-business the leading <code class="ag-mono">/</code> means the root instead of your home. Prefer no leading slash.</li>
+            <li><code class="ag-mono">:backend:path/to/dir</code> — on-the-fly remote (e.g. <code class="ag-mono">rclone lsd --http-url https://pub.rclone.org :http:</code>).</li>
+            <li>Connection strings put params in the path: <code class="ag-mono">":http,url='https://example.com':path"</code>, <code class="ag-mono">"gdrive,shared_with_me:file.txt"</code> — they affect only that remote, unlike a global flag which hits both sides.</li>
+          </ul>
+        </div>
+        <h2 class="ag-section">Valid remote names &amp; config</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li>Names may contain numbers, letters (Unicode ok since 1.61), <code class="ag-mono">_ - . + @</code> and spaces; never start with <code class="ag-mono">-</code>/space, never end with space; case-sensitive.</li>
+            <li>No single-character names on Windows — <code class="ag-mono">C</code> collides with the C: drive.</li>
+            <li><code class="ag-mono">override.var</code> in config/connection strings applies a global flag to just that remote's creation; <code class="ag-mono">global.var</code> applies it everywhere (like passing the flag).</li>
+            <li>Create remotes interactively with <code class="ag-mono">rclone config</code>; convert one with <code class="ag-mono">rclone config string</code>.</li>
+          </ul>
+        </div>
+        <h2 class="ag-section">Shell quoting &amp; safety</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li>Quote names with spaces/metacharacters (<code class="ag-mono">* ? $ ' "</code>) — single quotes by default on Linux/macOS: <code class="ag-mono">rclone copy 'Important files?' remote:backup</code>.</li>
+            <li>Inside double quotes, <code class="ag-mono">\ $ "</code> still expand on Linux/macOS — swap quote roles when needed.</li>
+            <li>Copying a single file: source=file works with <code class="ag-mono">copy</code> into a destination directory; sync on files wastes memory and errors if the dest isn't a directory.</li>
+            <li><strong>Learn with <code class="ag-mono">-i</code> and <code class="ag-mono">-n</code></strong> (interactive + dry-run) to avoid accidental data loss — both are in the builder.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="build" aria-selected="true"><span class="ag-navbar-icon">⌨️</span><span class="ag-navbar-label">Build</span></button>
+      <button class="ag-navbar-item" data-tab="remotes" aria-selected="false"><span class="ag-navbar-icon">☁️</span><span class="ag-navbar-label">Remotes</span></button>
+      <button class="ag-navbar-item" data-tab="reference" aria-selected="false"><span class="ag-navbar-icon">📚</span><span class="ag-navbar-label">Reference</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

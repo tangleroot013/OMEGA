@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-034",
+  "category": "04-federal-statutes-regulations",
+  "title": "45 CFR § 147.136: Internal claims and appeals and external review processes",
+  "author": "Electronic Code of Federal Regulations",
+  "year": "2026",
+  "site": "eCFR (GovInfo / National Archives)",
+  "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/subpart-A/section-147.136",
+  "apa_7th": "Electronic Code of Federal Regulations (2026). 45 CFR § 147.136: Internal claims and appeals and external review processes. eCFR (GovInfo / National Archives). https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/subpart-A/section-147.136.",
+  "laymans_terms": {
+    "what_it_is": "The federal ACA rule for internal appeals and external review of adverse benefit determinations.",
+    "what_it_can_tell_you": "Consumer rights and plan duties for internal appeals and external review processes.",
+    "what_you_can_do_with_it": "Cite as the federal external-review standard distinct from Pennsylvania's 40 P.S. § 991.2164e process.",
+    "best_for": "Legal reviewers, appeals staff, auditors"
+  },
+  "source_record": {
+    "id": "PS-034",
+    "category": "04-federal-statutes-regulations",
+    "approved_primary_source": true,
+    "author": "Electronic Code of Federal Regulations",
+    "year": "2026",
+    "title": "45 CFR § 147.136: Internal claims and appeals and external review processes",
+    "site": "eCFR (GovInfo / National Archives)",
+    "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/subpart-A/section-147.136",
+    "apa_7th": "Electronic Code of Federal Regulations (2026). 45 CFR § 147.136: Internal claims and appeals and external review processes. eCFR (GovInfo / National Archives). https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/subpart-A/section-147.136.",
+    "laymans_terms": {
+      "what_it_is": "The federal ACA rule for internal appeals and external review of adverse benefit determinations.",
+      "what_it_can_tell_you": "Consumer rights and plan duties for internal appeals and external review processes.",
+      "what_you_can_do_with_it": "Cite as the federal external-review standard distinct from Pennsylvania's 40 P.S. § 991.2164e process.",
+      "best_for": "Legal reviewers, appeals staff, auditors"
+    },
+    "tags": [
+      "ecfr",
+      "45-cfr-147-136",
+      "external-review",
+      "appeals"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

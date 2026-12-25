@@ -1,0 +1,14 @@
+{
+  "py_test_pass_count": 111,
+  "py_subtest_count": 21,
+  "catalog_entry_count": 47,
+  "manifest_artifact_count": 8,
+  "kotlin_test_classes": 3,
+  "generation_timestamp": "2026-12-25T13:21:53.149028Z",
+  "environment": {
+    "python_version": "3.14",
+    "locale": "C",
+    "pywritebytecode": "disabled",
+    "git_hooks_active": true
+  }
+}

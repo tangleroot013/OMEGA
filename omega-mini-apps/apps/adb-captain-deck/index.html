@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ADB Captain Deck</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">ADB Captain Deck</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== COMMANDS ===================== -->
+      <section id="tab-commands" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Wireless ADB command deck</div>
+          <p class="ag-body-s">Inspired by ADB Captain 1.7: a categorized command dictionary and builder for wireless ADB / Shizuku shells.</p>
+          <p class="ag-caption ag-muted">This deck builds and logs real <code class="ag-mono">adb</code> commands. Execution happens in your ADB/Shizuku shell on your own devices — nothing runs from this WebView, and there is no network permission.</p>
+        </div>
+
+        <h2 class="ag-section">Command builder</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field">
+            <span class="ag-label-static">Command</span>
+            <select class="ag-input sel" id="cmdSel"></select>
+          </label>
+          <p class="ag-body-s" id="cmdDesc"></p>
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="pkgText" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Package (e.g. com.spotify.music)</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="ipText" inputmode="decimal" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Device IP / host</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="portText" inputmode="numeric" placeholder="5555" autocomplete="off">
+              <span class="ag-label">Port</span>
+            </label>
+          </div>
+          <p class="ag-caption ag-muted">Quick-pick a saved package:</p>
+          <div class="ag-row pkg-chips" id="pkgChips"></div>
+          <pre class="packet-pre ag-selectable" id="cmdPreview">Select a command…</pre>
+          <p class="form-msg" id="builderMsg" role="status" aria-live="polite"></p>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn" id="logCmdBtn" type="button">📝 Log command</button>
+            <button class="ag-btn ag-btn-tonal" id="copyCmdBtn" type="button">Copy command</button>
+            <button class="ag-btn ag-btn-tonal" id="addStepBtn" type="button">＋ Add step to macro draft</button>
+          </div>
+          <p class="ag-caption ag-muted" id="dangerNote" hidden>⚠ This command changes state (clear/disable/reboot). Double-check the target before running it in your shell.</p>
+        </div>
+
+        <h2 class="ag-section">Command dictionary</h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="dictSearch" placeholder=" " autocomplete="off">
+              <span class="ag-label">Search commands</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Category</span>
+              <select class="ag-input sel" id="dictCat">
+                <option value="">All categories</option>
+              </select>
+            </label>
+          </div>
+          <div id="dictList"></div>
+          <p class="ag-caption ag-muted" id="dictEmpty" hidden>No commands match that search.</p>
+        </div>
+      </section>
+
+      <!-- ===================== MACROS ===================== -->
+      <section id="tab-macros" class="tab-panel" hidden>
+        <h2 class="ag-section">Macros</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Build a macro draft from the Commands tab (“＋ Add step”), then save it here. Running a macro writes every step to the log in order — execute them from your shell.</p>
+          <label class="ag-field">
+            <input class="ag-input" id="macroName" placeholder=" " autocomplete="off">
+            <span class="ag-label">Macro name</span>
+          </label>
+          <div id="macroDraftList"></div>
+          <p class="ag-caption ag-muted" id="macroDraftEmpty">Draft is empty — add steps from the Commands tab.</p>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn" id="saveMacroBtn" type="button">💾 Save macro</button>
+            <button class="ag-btn ag-btn-tonal" id="clearDraftBtn" type="button">Clear draft</button>
+          </div>
+          <p class="form-msg" id="macroMsg" role="status" aria-live="polite"></p>
+        </div>
+        <div id="macroList"></div>
+        <p class="ag-caption ag-muted" id="macroEmpty">No saved macros yet.</p>
+      </section>
+
+      <!-- ===================== PACKAGES ===================== -->
+      <section id="tab-packages" class="tab-panel" hidden>
+        <h2 class="ag-section">Packages</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Your target list for one-tap package commands. Tap a package to load it into the builder.</p>
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="newPkg" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Package name</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="newPkgLabel" placeholder=" " autocomplete="off">
+              <span class="ag-label">Label (optional)</span>
+            </label>
+          </div>
+          <button class="ag-btn ag-btn-tonal ag-btn-block" id="addPkgBtn" type="button">＋ Add package</button>
+          <p class="form-msg" id="pkgMsg" role="status" aria-live="polite"></p>
+          <div id="pkgList"></div>
+          <p class="ag-caption ag-muted" id="pkgEmpty" hidden>No packages yet.</p>
+        </div>
+      </section>
+
+      <!-- ===================== LOG ===================== -->
+      <section id="tab-log" class="tab-panel" hidden>
+        <h2 class="ag-section">Run log</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Every logged command and macro run, newest last. Export mirrors ADB Captain's “# ADB Captain log export” header.</p>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="copyLogBtn" type="button">Copy log export</button>
+            <button class="ag-btn ag-btn-danger" id="clearLogBtn" type="button">Clear log</button>
+          </div>
+          <pre class="packet-pre ag-selectable" id="logPreview">Log is empty.</pre>
+          <p class="ag-caption ag-muted" id="logStats"></p>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">Wireless pairing, step by step</div>
+          <p class="ag-body-s">Android 11+ wireless debugging pairs by QR/code — no USB cable needed after setup.</p>
+        </div>
+        <h2 class="ag-section">Pair over Wi-Fi</h2>
+        <div class="ag-card ag-card-outlined">
+          <ol class="steps">
+            <li>On the target phone: Settings → System → Developer options → <strong>Wireless debugging</strong> on.</li>
+            <li>Tap <strong>Pair device with pairing code</strong>; a notification shows the IP:port and a 6-digit code.</li>
+            <li>On the host: <code class="ag-mono">adb pair &lt;ip&gt;:&lt;pairing-port&gt;</code> and enter the code.</li>
+            <li>Connect with the main Wireless debugging address: <code class="ag-mono">adb connect &lt;ip&gt;:5555</code> (port shown on the Wireless debugging screen).</li>
+            <li>Verify with <code class="ag-mono">adb devices -l</code> — the device should read <code class="ag-mono">device</code>, not <code class="ag-mono">unauthorized</code>.</li>
+          </ol>
+        </div>
+        <h2 class="ag-section">Shizuku &amp; safety</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>Shizuku</strong> lets apps use shell-level APIs without root. Start it via wireless debugging or ADB, then grant the apps that need it.</li>
+            <li>Only run commands on <strong>your own devices</strong>. Shell access is powerful: <code class="ag-mono">pm clear</code>, <code class="ag-mono">pm disable-user</code> and <code class="ag-mono">adb reboot</code> act immediately and may need a manual undo.</li>
+            <li>This deck <strong>never executes anything</strong> — no shell, no network permission. It builds, copies and logs commands for your host shell.</li>
+            <li>Wireless ADB on a shared network is visible to that network — pair on a trusted Wi-Fi and turn wireless debugging off when done.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="commands" aria-selected="true"><span class="ag-navbar-icon">⌨️</span><span class="ag-navbar-label">Commands</span></button>
+      <button class="ag-navbar-item" data-tab="macros" aria-selected="false"><span class="ag-navbar-icon">🎬</span><span class="ag-navbar-label">Macros</span></button>
+      <button class="ag-navbar-item" data-tab="packages" aria-selected="false"><span class="ag-navbar-icon">📦</span><span class="ag-navbar-label">Packages</span></button>
+      <button class="ag-navbar-item" data-tab="log" aria-selected="false"><span class="ag-navbar-icon">📜</span><span class="ag-navbar-label">Log</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

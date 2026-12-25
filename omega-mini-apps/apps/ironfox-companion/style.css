@@ -1,0 +1,46 @@
+:root {
+  --ag-accent: #E66000;
+  --ag-on-accent: #fff;
+}
+.hero { margin-bottom: 12px; }
+.hero .ag-card-title { color: var(--ag-primary); }
+.ag-label-static {
+  display: block; font-size: 12px; color: var(--ag-on-surface-variant);
+  margin: 0 0 4px 2px;
+}
+.sel { min-height: 48px; width: 100%; }
+.form-row { align-items: flex-end; }
+.form-row .grow { flex: 1 1 140px; }
+.form-row .wide { flex: 1 1 200px; }
+.form-msg { min-height: 18px; font-size: 13px; color: var(--ag-error); margin: 6px 0; }
+.form-msg.ok { color: var(--ag-success); }
+.rules ul { margin: 0; padding-left: 20px; line-height: 1.5; }
+.rules li { margin: 6px 0; }
+.actions-row { align-items: center; margin-top: 10px; }
+.actions-row .ag-btn { min-height: 48px; }
+.btn-row { flex-wrap: wrap; gap: 8px; }
+.region-row { margin-top: 6px; }
+.ag-field { margin-bottom: 10px; }
+.ag-mono { font-family: var(--ag-mono, monospace); }
+.stats-grid { gap: 8px; margin: 6px 0 10px; flex-wrap: wrap; }
+.stat { flex: 1 1 100px; background: var(--ag-surface-container-high); border-radius: var(--ag-r-m, 12px); padding: 10px; }
+.stat-val { overflow-wrap: anywhere; font-size: 15px; }
+.progress-track { height: 12px; border-radius: 999px; background: var(--ag-surface-container-highest); overflow: hidden; margin: 8px 0 12px; }
+.progress-fill { height: 100%; background: var(--ag-primary); border-radius: 999px; transition: width .3s ease; }
+.link-row, .priv-row, .ext-row, .mine-row {
+  display: flex; align-items: flex-start; gap: 8px; padding: 9px 0;
+}
+.link-row + .link-row, .priv-row + .priv-row, .ext-row + .ext-row, .mine-row + .mine-row { border-top: 1px solid var(--ag-outline-variant); }
+.link-row .txt, .mine-row .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.link-row .sub, .mine-row .sub, .ext-row .sub {
+  display: block; font-size: 12px; color: var(--ag-on-surface-variant); overflow-wrap: anywhere;
+}
+.priv-row { align-items: flex-start; }
+.priv-row input { width: 22px; height: 22px; flex: none; margin-top: 2px; }
+.priv-row .txt { flex: 1; min-width: 0; }
+.priv-row .desc { display: block; font-size: 12px; color: var(--ag-on-surface-variant); line-height: 1.45; }
+.priv-row .pts { font-family: var(--ag-mono, monospace); font-size: 12px; color: var(--ag-primary); flex: none; }
+.ext-row .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.lib-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.lib-actions .ag-btn { min-height: 44px; }
+.icon-btn { width: 44px; min-height: 44px; flex: none; padding: 0; }

@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-040",
+  "category": "04-federal-statutes-regulations",
+  "title": "Requirements for 501(c)(3) hospitals under the Affordable Care Act: Section 501(r)",
+  "author": "Internal Revenue Service",
+  "year": "2026",
+  "site": "IRS",
+  "url": "https://irs.gov/charities-non-profits/charitable-organizations/requirements-for-501c3-hospitals-under-the-affordable-care-act-section-501r",
+  "apa_7th": "Internal Revenue Service (2026). Requirements for 501(c)(3) hospitals under the Affordable Care Act: Section 501(r). IRS. https://irs.gov/charities-non-profits/charitable-organizations/requirements-for-501c3-hospitals-under-the-affordable-care-act-section-501r.",
+  "laymans_terms": {
+    "what_it_is": "Official IRS guidance on the extra requirements charitable hospitals must meet to keep tax-exempt status.",
+    "what_it_can_tell_you": "Community health needs assessments, financial assistance policies, emergency medical care policies, billing limits, and billing/collections practices.",
+    "what_you_can_do_with_it": "Use as the authority for hospital financial-assistance and billing audits under IRC § 501(r).",
+    "best_for": "Hospital compliance staff, auditors, researchers"
+  },
+  "source_record": {
+    "id": "PS-040",
+    "category": "04-federal-statutes-regulations",
+    "approved_primary_source": true,
+    "author": "Internal Revenue Service",
+    "year": "2026",
+    "title": "Requirements for 501(c)(3) hospitals under the Affordable Care Act: Section 501(r)",
+    "site": "IRS",
+    "url": "https://irs.gov/charities-non-profits/charitable-organizations/requirements-for-501c3-hospitals-under-the-affordable-care-act-section-501r",
+    "apa_7th": "Internal Revenue Service (2026). Requirements for 501(c)(3) hospitals under the Affordable Care Act: Section 501(r). IRS. https://irs.gov/charities-non-profits/charitable-organizations/requirements-for-501c3-hospitals-under-the-affordable-care-act-section-501r.",
+    "laymans_terms": {
+      "what_it_is": "Official IRS guidance on the extra requirements charitable hospitals must meet to keep tax-exempt status.",
+      "what_it_can_tell_you": "Community health needs assessments, financial assistance policies, emergency medical care policies, billing limits, and billing/collections practices.",
+      "what_you_can_do_with_it": "Use as the authority for hospital financial-assistance and billing audits under IRC § 501(r).",
+      "best_for": "Hospital compliance staff, auditors, researchers"
+    },
+    "tags": [
+      "irs",
+      "501r",
+      "hospital",
+      "financial-assistance"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

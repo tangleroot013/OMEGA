@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-010",
+  "category": "01-pa-medicaid-ma",
+  "title": "Medical assistance bulletin 99-26-08: Retroactive eligibility periods",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-omap/mab2026100101.pdf",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). Medical assistance bulletin 99-26-08: Retroactive eligibility periods. Commonwealth of Pennsylvania. https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-omap/mab2026100101.pdf.",
+  "laymans_terms": {
+    "what_it_is": "Formal provider bulletin defining retroactive MA eligibility periods effective January 1, 2027.",
+    "what_it_can_tell_you": "Exact 1-month (adult expansion 19-64), 2-month (other federally funded MA), and 3-month (state-funded MA) windows tied to §§ 1902(a)(34) and 1905(a) of the Social Security Act.",
+    "what_you_can_do_with_it": "Use as the billing/provider authority for unpaid-bill triage and retroactive coverage calculations.",
+    "best_for": "Providers, billing teams, auditors"
+  },
+  "source_record": {
+    "id": "PS-010",
+    "category": "01-pa-medicaid-ma",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "Medical assistance bulletin 99-26-08: Retroactive eligibility periods",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-omap/mab2026100101.pdf",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). Medical assistance bulletin 99-26-08: Retroactive eligibility periods. Commonwealth of Pennsylvania. https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/documents/forms-and-pubs-omap/mab2026100101.pdf.",
+    "laymans_terms": {
+      "what_it_is": "Formal provider bulletin defining retroactive MA eligibility periods effective January 1, 2027.",
+      "what_it_can_tell_you": "Exact 1-month (adult expansion 19-64), 2-month (other federally funded MA), and 3-month (state-funded MA) windows tied to §§ 1902(a)(34) and 1905(a) of the Social Security Act.",
+      "what_you_can_do_with_it": "Use as the billing/provider authority for unpaid-bill triage and retroactive coverage calculations.",
+      "best_for": "Providers, billing teams, auditors"
+    },
+    "tags": [
+      "medicaid",
+      "retroactive",
+      "bulletin",
+      "billing"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

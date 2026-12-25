@@ -1,0 +1,44 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-018",
+  "category": "02-pa-chip",
+  "title": "Apply for children's health care",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits/apply-for-childrens-health-care",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). Apply for children's health care. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits/apply-for-childrens-health-care.",
+  "laymans_terms": {
+    "what_it_is": "How families apply for CHIP through COMPASS or paper forms.",
+    "what_it_can_tell_you": "Application channels, required information, and where to find a CHIP insurer in Pennsylvania.",
+    "what_you_can_do_with_it": "Link from consumer guidance to the correct application entry point.",
+    "best_for": "Families, navigators"
+  },
+  "source_record": {
+    "id": "PS-018",
+    "category": "02-pa-chip",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "Apply for children's health care",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits/apply-for-childrens-health-care",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). Apply for children's health care. Commonwealth of Pennsylvania. https://pa.gov/agencies/dhs/resources/chip/eligibility-and-benefits/apply-for-childrens-health-care.",
+    "laymans_terms": {
+      "what_it_is": "How families apply for CHIP through COMPASS or paper forms.",
+      "what_it_can_tell_you": "Application channels, required information, and where to find a CHIP insurer in Pennsylvania.",
+      "what_you_can_do_with_it": "Link from consumer guidance to the correct application entry point.",
+      "best_for": "Families, navigators"
+    },
+    "tags": [
+      "chip",
+      "application",
+      "compass"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.zipmanager.miniapp",
+  "name": "Zip & RAR Manager",
+  "version": "1.0.0",
+  "description": "Inspect, verify and extract ZIP archives and create new ones on-device; RAR files are detected and handed off (RAR extraction needs the native RAR app)",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#B71C1C"
+}

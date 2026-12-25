@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-033",
+  "category": "04-federal-statutes-regulations",
+  "title": "45 CFR § 147.102: Fair health insurance premiums",
+  "author": "Electronic Code of Federal Regulations",
+  "year": "2026",
+  "site": "eCFR (GovInfo / National Archives)",
+  "url": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102",
+  "apa_7th": "Electronic Code of Federal Regulations (2026). 45 CFR § 147.102: Fair health insurance premiums. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102.",
+  "laymans_terms": {
+    "what_it_is": "The federal regulation governing fair health insurance premium rating rules.",
+    "what_it_can_tell_you": "Permitted rating variations and the legal basis for linking rating areas to geography in rate filings.",
+    "what_you_can_do_with_it": "Cite when auditing PY2027 rate-area mapping and individual-market rating rules.",
+    "best_for": "Actuaries, rate-filing reviewers, legal staff"
+  },
+  "source_record": {
+    "id": "PS-033",
+    "category": "04-federal-statutes-regulations",
+    "approved_primary_source": true,
+    "author": "Electronic Code of Federal Regulations",
+    "year": "2026",
+    "title": "45 CFR § 147.102: Fair health insurance premiums",
+    "site": "eCFR (GovInfo / National Archives)",
+    "url": "https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102",
+    "apa_7th": "Electronic Code of Federal Regulations (2026). 45 CFR § 147.102: Fair health insurance premiums. eCFR (GovInfo / National Archives). https://ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-147/section-147.102.",
+    "laymans_terms": {
+      "what_it_is": "The federal regulation governing fair health insurance premium rating rules.",
+      "what_it_can_tell_you": "Permitted rating variations and the legal basis for linking rating areas to geography in rate filings.",
+      "what_you_can_do_with_it": "Cite when auditing PY2027 rate-area mapping and individual-market rating rules.",
+      "best_for": "Actuaries, rate-filing reviewers, legal staff"
+    },
+    "tags": [
+      "ecfr",
+      "45-cfr-147-102",
+      "rating-areas",
+      "premiums"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

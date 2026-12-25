@@ -1,0 +1,18 @@
+{
+  "case_id": "SAMPLE-PA-001",
+  "synthetic": true,
+  "notice": "SYNTHETIC SAMPLE — not a real patient record. For demonstration only. Not legal or medical advice.",
+  "plan_type": "commercial_fully_insured_pa",
+  "patient": {"name": "Sample Patient", "state": "PA"},
+  "provider": {"name": "Sample Imaging Center", "npi": "0000000000"},
+  "insurer": {"name": "Sample Health Plan"},
+  "documents": {
+    "bill": {"id": "BILL-001", "date": "2027-03-01", "total_billed_usd": "400.00"},
+    "eob": {"id": "EOB-001", "date": "2027-03-10", "patient_responsibility_usd": "50.00", "denial_code": "CO-50", "denial_reason_text": "Not medically necessary."},
+    "denial_notice": {"id": "DENIAL-001", "notice_date": "2027-03-10"}
+  },
+  "line_items": [
+    {"code": "70551", "description": "MRI brain w/o contrast", "billed_usd": "400.00", "eob_patient_responsibility_usd": "50.00"}
+  ],
+  "user_question": "I got a $400 bill but my EOB says I owe $50. What do I do?"
+}

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.powerdeck.app",
+  "name": "Power User Deck",
+  "version": "1.0.0",
+  "description": "Power-user companion built from three artifacts: searchable index of the 230-app ObtainX export (sources, outdated and duplicate detection), the MCP-reset 401 runbook as a checklist, and the InviZible Pro threat-model/mode guide — offline",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#334155"
+}

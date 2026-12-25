@@ -1,0 +1,60 @@
+:root {
+  --ag-accent: #16A34A;
+  --ag-on-accent: #fff;
+}
+.hero { margin-bottom: 12px; }
+.hero .ag-card-title { color: var(--ag-primary); }
+.ag-label-static {
+  display: block; font-size: 12px; color: var(--ag-on-surface-variant);
+  margin: 0 0 4px 2px;
+}
+.sel { min-height: 48px; width: 100%; }
+.form-row { align-items: flex-end; }
+.form-row .grow { flex: 1 1 140px; }
+.form-row .wide { flex: 1 1 200px; }
+.mode-row { align-items: stretch; margin-top: 10px; }
+.form-msg { min-height: 18px; font-size: 13px; color: var(--ag-error); margin: 6px 0; }
+.form-msg.ok { color: var(--ag-success); }
+.check-field { display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: 14px; }
+.check-field input { width: 22px; height: 22px; flex: none; }
+.rules ul { margin: 0; padding-left: 20px; line-height: 1.5; }
+.rules li { margin: 6px 0; }
+.packet-pre {
+  background: var(--ag-surface-container-highest);
+  color: var(--ag-on-surface);
+  border-radius: var(--ag-r-m, 12px);
+  padding: 12px; overflow: auto; max-height: 40vh;
+  font-family: var(--ag-mono, monospace); font-size: 12px; line-height: 1.5;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.check-out {
+  background: var(--ag-surface-container-high);
+  border-radius: var(--ag-r-m, 12px);
+  padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.stats-grid { gap: 8px; margin: 6px 0 10px; flex-wrap: wrap; }
+.stat { flex: 1 1 100px; background: var(--ag-surface-container-high); border-radius: var(--ag-r-m, 12px); padding: 10px; }
+.stat-val { overflow-wrap: anywhere; font-size: 15px; }
+.actions-row { align-items: center; margin-top: 10px; }
+.actions-row .ag-btn { min-height: 48px; }
+.btn-row { flex-wrap: wrap; gap: 8px; }
+.ag-field { margin-bottom: 10px; }
+.ag-mono { font-family: var(--ag-mono, monospace); }
+.app-row, .tun-row, .route-row, .dnslog-row, .deny-row, .mon-row {
+  display: flex; align-items: flex-start; gap: 8px; padding: 9px 0;
+}
+.app-row + .app-row, .tun-row + .tun-row, .route-row + .route-row,
+.dnslog-row + .dnslog-row, .deny-row + .deny-row, .mon-row + .mon-row { border-top: 1px solid var(--ag-outline-variant); }
+.app-row .txt, .tun-row .txt, .dnslog-row .txt, .deny-row .txt, .mon-row .txt { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.app-row .sub, .tun-row .sub, .dnslog-row .sub, .mon-row .sub {
+  display: block; font-size: 12px; color: var(--ag-on-surface-variant); overflow-wrap: anywhere;
+}
+.app-row .switch { flex: none; }
+.route-row .sel { max-width: 170px; min-height: 44px; }
+.lib-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.lib-actions .ag-btn { min-height: 44px; }
+.icon-btn { width: 44px; min-height: 44px; flex: none; padding: 0; }
+.mon-bar { height: 10px; border-radius: 999px; background: var(--ag-primary); opacity: .85; margin-top: 5px; }
+.mon-bar-wrap { flex: 1; min-width: 80px; }
+.badge-blocked { background: var(--ag-error); color: var(--ag-on-error); }
+.badge-allowed { background: var(--ag-success); color: #fff; }

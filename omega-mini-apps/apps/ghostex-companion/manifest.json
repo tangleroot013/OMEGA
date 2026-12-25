@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.ghostex.companion",
+  "name": "Ghostex Companion",
+  "version": "1.0.0",
+  "description": "Mobile companion deck inspired by Ghostex: fictional agent sessions with simulated chat, approval cards, QR/barcode payload scanner (paste or simulate), and the plain-language release-verification guide — everything local and simulated, offline",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#6D28D9"
+}

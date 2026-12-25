@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-045",
+  "category": "06-medicare-and-standards",
+  "title": "Joining a health or drug plan",
+  "author": "Centers for Medicare & Medicaid Services",
+  "year": "2026",
+  "site": "Medicare.gov",
+  "url": "https://medicare.gov/joining-a-health-or-drug-plan",
+  "apa_7th": "Centers for Medicare & Medicaid Services (2026). Joining a health or drug plan. Medicare.gov. https://medicare.gov/joining-a-health-or-drug-plan.",
+  "laymans_terms": {
+    "what_it_is": "Official Medicare.gov explanation of enrollment periods for Medicare health and drug plans.",
+    "what_it_can_tell_you": "Initial Enrollment Period (IEP), General Enrollment Period (GEP), and the October 15–December 7 Open Enrollment Period.",
+    "what_you_can_do_with_it": "Use as the primary source for Medicare enrollment-window statements.",
+    "best_for": "Beneficiaries, navigators, auditors"
+  },
+  "source_record": {
+    "id": "PS-045",
+    "category": "06-medicare-and-standards",
+    "approved_primary_source": true,
+    "author": "Centers for Medicare & Medicaid Services",
+    "year": "2026",
+    "title": "Joining a health or drug plan",
+    "site": "Medicare.gov",
+    "url": "https://medicare.gov/joining-a-health-or-drug-plan",
+    "apa_7th": "Centers for Medicare & Medicaid Services (2026). Joining a health or drug plan. Medicare.gov. https://medicare.gov/joining-a-health-or-drug-plan.",
+    "laymans_terms": {
+      "what_it_is": "Official Medicare.gov explanation of enrollment periods for Medicare health and drug plans.",
+      "what_it_can_tell_you": "Initial Enrollment Period (IEP), General Enrollment Period (GEP), and the October 15–December 7 Open Enrollment Period.",
+      "what_you_can_do_with_it": "Use as the primary source for Medicare enrollment-window statements.",
+      "best_for": "Beneficiaries, navigators, auditors"
+    },
+    "tags": [
+      "medicare",
+      "iep",
+      "gep",
+      "open-enrollment"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

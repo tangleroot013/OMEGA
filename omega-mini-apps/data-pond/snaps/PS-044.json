@@ -1,0 +1,44 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-044",
+  "category": "05-pa-insurance-statutes",
+  "title": "Disclosure requirements for health insurance policies",
+  "author": "Pennsylvania Insurance Department",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/insurance/documents/Filing-Reporting-Requirements/product-rate-filings/submission-checklists/accident-health/disclosure-requirements-for-health-insurance.pdf",
+  "apa_7th": "Pennsylvania Insurance Department (2026). Disclosure requirements for health insurance policies. Commonwealth of Pennsylvania. https://www.pa.gov/content/dam/copapwp-pagov/en/insurance/documents/Filing-Reporting-Requirements/product-rate-filings/submission-checklists/accident-health/disclosure-requirements-for-health-insurance.pdf.",
+  "laymans_terms": {
+    "what_it_is": "Official filing checklist describing required consumer disclosures in accident and health insurance policies.",
+    "what_it_can_tell_you": "Which disclosures issuers must include in health insurance policy filings in Pennsylvania.",
+    "what_you_can_do_with_it": "Use as a checklist when auditing policy forms and rate-filing disclosure compliance.",
+    "best_for": "Rate-filing reviewers, compliance staff"
+  },
+  "source_record": {
+    "id": "PS-044",
+    "category": "05-pa-insurance-statutes",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Insurance Department",
+    "year": "2026",
+    "title": "Disclosure requirements for health insurance policies",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/insurance/documents/Filing-Reporting-Requirements/product-rate-filings/submission-checklists/accident-health/disclosure-requirements-for-health-insurance.pdf",
+    "apa_7th": "Pennsylvania Insurance Department (2026). Disclosure requirements for health insurance policies. Commonwealth of Pennsylvania. https://www.pa.gov/content/dam/copapwp-pagov/en/insurance/documents/Filing-Reporting-Requirements/product-rate-filings/submission-checklists/accident-health/disclosure-requirements-for-health-insurance.pdf.",
+    "laymans_terms": {
+      "what_it_is": "Official filing checklist describing required consumer disclosures in accident and health insurance policies.",
+      "what_it_can_tell_you": "Which disclosures issuers must include in health insurance policy filings in Pennsylvania.",
+      "what_you_can_do_with_it": "Use as a checklist when auditing policy forms and rate-filing disclosure compliance.",
+      "best_for": "Rate-filing reviewers, compliance staff"
+    },
+    "tags": [
+      "pa-insurance-department",
+      "disclosures",
+      "rate-filings"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.nicotind.deck",
+  "name": "NicotinD Deck",
+  "version": "1.0.0",
+  "description": "Media acquisition deck inspired by NicotinD: search a fictional catalog across Soulseek/YouTube/Spotify/SoundCloud/Bandcamp/Internet Archive sources, queue simulated transfers with progress, and collect a local library with playlists — offline simulation, no server connection",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#16A34A"
+}

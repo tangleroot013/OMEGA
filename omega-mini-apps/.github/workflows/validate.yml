@@ -1,0 +1,19 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate-repos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@40a797dcac7e5d8a1d5e678f7b04dd6a7b10f33d
+      - uses: actions/setup-node@40a797dcac7e5d8a1d5e678f7b04dd6a7b10f33d
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@40a797dcac7e5d8a1d5e678f7b04dd6a7b10f33d
+        with:
+          python-version: '3.12'
+      - name: Validate all apps and plugins
+        run: python3 scripts/validate-repos.py

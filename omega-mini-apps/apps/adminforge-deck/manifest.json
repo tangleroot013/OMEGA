@@ -1,0 +1,13 @@
+{
+  "manifest_version": 1,
+  "id": "com.adminforge.deck",
+  "name": "adminForge Deck",
+  "version": "1.0.0",
+  "description": "adminForge companion deck: live service status from status.adminforge.de, searchable catalog of adminForge services (DNSForge, MollySocket, Linkding, Send, Lingva and more), news feed from adminforge.de, and a guide — network limited to adminForge hosts",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#1E3A5F",
+  "permissions": {
+    "network": { "hosts": ["status.adminforge.de", "adminforge.de"] }
+  }
+}

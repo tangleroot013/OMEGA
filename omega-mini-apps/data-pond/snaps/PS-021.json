@@ -1,0 +1,46 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-021",
+  "category": "03-pennie-marketplace",
+  "title": "What's new: Changes for Pennie enrollees",
+  "author": "Pennie",
+  "year": "2026",
+  "site": "Pennie (Pennsylvania Health Insurance Exchange)",
+  "url": "https://pennie.com/whatsnew",
+  "apa_7th": "Pennie (2026). What's new: Changes for Pennie enrollees. Pennie (Pennsylvania Health Insurance Exchange). https://pennie.com/whatsnew.",
+  "laymans_terms": {
+    "what_it_is": "Pennie's consumer notice of 2027 financial-savings and cost changes.",
+    "what_it_can_tell_you": "The three non-citizen groups that keep financial help starting in 2027 (lawful permanent residents, Cuban/Haitian entrants, COFA migrants) and why costs changed.",
+    "what_you_can_do_with_it": "Quote directly when explaining APTC/CSR immigration limits to enrollees.",
+    "best_for": "Consumers, brokers, navigators"
+  },
+  "source_record": {
+    "id": "PS-021",
+    "category": "03-pennie-marketplace",
+    "approved_primary_source": true,
+    "author": "Pennie",
+    "year": "2026",
+    "title": "What's new: Changes for Pennie enrollees",
+    "site": "Pennie (Pennsylvania Health Insurance Exchange)",
+    "url": "https://pennie.com/whatsnew",
+    "apa_7th": "Pennie (2026). What's new: Changes for Pennie enrollees. Pennie (Pennsylvania Health Insurance Exchange). https://pennie.com/whatsnew.",
+    "laymans_terms": {
+      "what_it_is": "Pennie's consumer notice of 2027 financial-savings and cost changes.",
+      "what_it_can_tell_you": "The three non-citizen groups that keep financial help starting in 2027 (lawful permanent residents, Cuban/Haitian entrants, COFA migrants) and why costs changed.",
+      "what_you_can_do_with_it": "Quote directly when explaining APTC/CSR immigration limits to enrollees.",
+      "best_for": "Consumers, brokers, navigators"
+    },
+    "tags": [
+      "pennie",
+      "aptc",
+      "csr",
+      "immigration",
+      "2027"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

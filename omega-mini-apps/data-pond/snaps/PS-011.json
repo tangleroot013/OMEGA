@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-011",
+  "category": "01-pa-medicaid-ma",
+  "title": "H.R. 1 implementation overview and update slides (MAAC, March 5, 2026)",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/about/dhs-information/documents/informationforadvocatesandstakeholders/maac/3-5-dhs-hr1-update-slides.pdf",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). H.R. 1 implementation overview and update slides (MAAC, March 5, 2026). Commonwealth of Pennsylvania. https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/about/dhs-information/documents/informationforadvocatesandstakeholders/maac/3-5-dhs-hr1-update-slides.pdf.",
+  "laymans_terms": {
+    "what_it_is": "Stakeholder slide deck mapping federal H.R. 1 sections to Pennsylvania implementation dates.",
+    "what_it_can_tell_you": "Section numbers (§ 71107 semiannual renewals, § 71112 retroactive coverage, § 71119 community engagement) and the 2027 mandate timeline.",
+    "what_you_can_do_with_it": "Use to map each state policy change back to its exact federal statutory section in an audit ledger.",
+    "best_for": "Policy analysts, auditors, advocates"
+  },
+  "source_record": {
+    "id": "PS-011",
+    "category": "01-pa-medicaid-ma",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "H.R. 1 implementation overview and update slides (MAAC, March 5, 2026)",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/about/dhs-information/documents/informationforadvocatesandstakeholders/maac/3-5-dhs-hr1-update-slides.pdf",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). H.R. 1 implementation overview and update slides (MAAC, March 5, 2026). Commonwealth of Pennsylvania. https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/about/dhs-information/documents/informationforadvocatesandstakeholders/maac/3-5-dhs-hr1-update-slides.pdf.",
+    "laymans_terms": {
+      "what_it_is": "Stakeholder slide deck mapping federal H.R. 1 sections to Pennsylvania implementation dates.",
+      "what_it_can_tell_you": "Section numbers (§ 71107 semiannual renewals, § 71112 retroactive coverage, § 71119 community engagement) and the 2027 mandate timeline.",
+      "what_you_can_do_with_it": "Use to map each state policy change back to its exact federal statutory section in an audit ledger.",
+      "best_for": "Policy analysts, auditors, advocates"
+    },
+    "tags": [
+      "medicaid",
+      "hr1",
+      "section-mapping",
+      "timeline"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

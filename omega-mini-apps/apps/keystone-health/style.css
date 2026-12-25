@@ -1,0 +1,41 @@
+:root {
+  --ag-accent: #0E5941;
+  --ag-on-accent: #fff;
+}
+.hero .ag-card-title { color: var(--ag-primary); }
+.switch-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; cursor: pointer; min-height: 44px; }
+.form-msg { min-height: 18px; font-size: 13px; margin: 6px 0; color: var(--ag-error); overflow-wrap: anywhere; }
+.form-msg.ok { color: var(--ag-success); }
+.panel-head { align-items: center; margin-bottom: 8px; }
+.panel-head .ag-btn { min-height: 44px; min-width: 48px; }
+.ag-label-static { display: block; font-size: 12px; color: var(--ag-on-surface-variant); margin: 0 0 4px 2px; }
+.sel { min-height: 48px; width: 100%; }
+.form-row { align-items: flex-end; }
+.form-row .grow { flex: 1 1 150px; }
+.plan-card, .claim-card, .area-card { padding: 12px; }
+.plan-head, .claim-head { display: flex; align-items: flex-start; gap: 8px; }
+.plan-title, .claim-title { flex: 1; font-weight: 700; overflow-wrap: anywhere; }
+.meta-row { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+.actions-row2 { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.actions-row2 .ag-btn { min-height: 46px; flex: 1; }
+.actions-row2 .icon-btn { flex: 0 0 48px; padding: 0; }
+.chip { display: inline-block; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--ag-outline-variant); font-size: 12px; margin: 2px 2px 0 0; }
+.chip.is-home { background: var(--ag-primary); color: var(--ag-on-primary, #fff); border-color: transparent; font-weight: 700; }
+.stat { flex: 1; text-align: center; padding: 10px 4px; }
+.stat-val { color: var(--ag-primary); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.stats-grid { margin: 6px 0; }
+.flag-danger { background: var(--ag-error); color: var(--ag-on-error, #fff); }
+.flag-warn { background: var(--ag-warning); color: var(--ag-on-warning, #fff); }
+.flag-info { background: var(--ag-surface-variant); color: var(--ag-on-surface-variant); }
+.flag-ok { background: var(--ag-success); color: var(--ag-on-success, #fff); }
+.flag-list { margin-top: 8px; display: grid; gap: 6px; }
+.flag-item { font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 10px; overflow-wrap: anywhere; }
+.rules { margin: 0; padding-left: 20px; }
+.rules li { margin: 8px 0; line-height: 1.5; font-size: 14px; }
+.rules li::marker { color: var(--ag-primary); font-weight: 700; }
+.ag-field { margin-bottom: 10px; }
+.metal-Bronze { background: #8D5524; color: #fff; }
+.metal-Silver { background: var(--ag-surface-variant); color: var(--ag-on-surface-variant); }
+.metal-Gold { background: #9A7B00; color: #fff; }
+.metal-Platinum { background: var(--ag-primary); color: var(--ag-on-primary, #fff); }
+.metal-Catastrophic { background: var(--ag-error); color: var(--ag-on-error, #fff); }

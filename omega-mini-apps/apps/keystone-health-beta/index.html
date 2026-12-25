@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Keystone Health Beta</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Keystone Health Beta</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== AUDIT ===================== -->
+      <section id="tab-audit" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Offline forensic audit — beta</div>
+          <p class="ag-body-s">HMAC pseudonyms, PA statute-of-limitations, FDCPA / FCEUA routing, NSA &amp; 501(r) timelines,
+            MPFS variance bands and the $400 GFE check. Nothing leaves this phone; there is <strong>no network permission</strong>.</p>
+          <p class="ag-caption ag-muted">Informational only. Not legal advice. Verify dates, amounts, and eligibility before sending any dispute.</p>
+        </div>
+
+        <div class="warn-card ag-card">
+          <div class="ag-card-title">🔒 Session secret — never stored</div>
+          <p class="ag-body-s">The HMAC secret below lives only in this page's memory. It is <strong>never written to storage</strong>,
+            and reloading the app clears the form. Stored records keep pseudonyms only
+            (<code class="ag-mono">PSEUDO_&lt;FIELD&gt;_&lt;hmac-prefix&gt;</code>) — no raw names, member IDs, claim numbers or secrets.</p>
+          <label class="ag-field">
+            <input class="ag-input" id="secretInput" type="password" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">HMAC session secret (16+ bytes required to hash)</span>
+          </label>
+          <p class="ag-caption ag-muted" id="secretHint">Shorter secrets still run the checks; pseudonyms then show “…_UNSET” and saving stays disabled until a 16+ byte secret is entered.</p>
+          <button class="ag-btn ag-btn-tonal" id="clearSecretBtn" type="button">Clear secret now</button>
+        </div>
+
+        <h2 class="ag-section">Identifiers (pseudonymized, never stored raw)</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field">
+            <input class="ag-input" id="memberId" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Member / patient identifier</span>
+          </label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="claimRef" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Claim / account reference</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="providerId" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Provider identifier</span>
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Creditor / biller type</span>
+              <select class="ag-input sel" id="creditorType">
+                <option value="original">Original creditor / provider</option>
+                <option value="collector">Debt collector / buyer</option>
+                <option value="insurer">Insurer / plan</option>
+              </select>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Debt type</span>
+              <select class="ag-input sel" id="debtType">
+                <option value="medical_bill">Medical bill</option>
+                <option value="consumer_debt">Consumer debt</option>
+                <option value="surprise_billing">Surprise / out-of-network billing</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <h2 class="ag-section">Dates &amp; SOL</h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="breachDate" type="date" placeholder=" ">
+              <span class="ag-label">Breach / default date (SOL accrual)</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">SOL years (PA consumer debt: 4)</span>
+              <select class="ag-input sel" id="solYears">
+                <option value="1">1 year</option>
+                <option value="2">2 years</option>
+                <option value="3">3 years</option>
+                <option value="4" selected>4 years</option>
+                <option value="6">6 years</option>
+              </select>
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="serviceDate" type="date" placeholder=" ">
+              <span class="ag-label">Date of service</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="firstStatementDate" type="date" placeholder=" ">
+              <span class="ag-label">First statement date</span>
+            </label>
+          </div>
+          <p class="ag-caption ag-muted">PA general consumer-debt SOL is 4 years (42 Pa.C.S. § 5525), accruing at breach/default. Feb 29 clamp: anniversary in a non-leap year falls on Feb 28.</p>
+        </div>
+
+        <h2 class="ag-section">Amounts ($)</h2>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="gfeInput" inputmode="decimal" placeholder=" " autocomplete="off">
+              <span class="ag-label">Good Faith Estimate</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="billedInput" inputmode="decimal" placeholder=" " autocomplete="off">
+              <span class="ag-label">Final billed</span>
+            </label>
+          </div>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <input class="ag-input" id="allowedInput" inputmode="decimal" placeholder=" " autocomplete="off">
+              <span class="ag-label">Allowed amount</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="paidInput" inputmode="decimal" placeholder=" " autocomplete="off">
+              <span class="ag-label">Paid amount</span>
+            </label>
+          </div>
+          <label class="ag-field">
+            <input class="ag-input" id="mpfsInput" inputmode="decimal" placeholder=" " autocomplete="off">
+            <span class="ag-label">MPFS allowable / expected allowed ($, optional)</span>
+          </label>
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="denialInput" placeholder=" " autocomplete="off">
+              <span class="ag-label">Denial reason (as written)</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="denialCodeInput" placeholder=" " autocomplete="off" autocapitalize="characters" spellcheck="false">
+              <span class="ag-label">Denial code (if any)</span>
+            </label>
+          </div>
+          <p class="ag-caption ag-muted">MPFS bands: variance &lt;15% PASS · 15–40% POTENTIAL_AUDIT · &gt;40% CRITICAL_OVERCHARGE. GFE: variance ≥ $400.00 → PPDR eligible (45 CFR 149.620).</p>
+        </div>
+
+        <h2 class="ag-section">Flags &amp; notes</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field check-field">
+            <input type="checkbox" id="emergencyOon">
+            <span>Emergency / out-of-network service (No Surprises Act)</span>
+          </label>
+          <label class="ag-field check-field">
+            <input type="checkbox" id="nonprofitHospital">
+            <span>Nonprofit hospital billing (IRS 501(r))</span>
+          </label>
+          <label class="ag-field">
+            <input class="ag-input" id="fapDate" type="date" placeholder=" ">
+            <span class="ag-label">Financial Assistance Policy application date (if applied)</span>
+          </label>
+          <label class="ag-field">
+            <input class="ag-input" id="notesInput" placeholder=" " autocomplete="off">
+            <span class="ag-label">Notes (SSNs, phones, DOBs and emails are scrubbed before storage)</span>
+          </label>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn" id="runAuditBtn" type="button">▶ Run audit</button>
+            <button class="ag-btn ag-btn-tonal" id="saveAuditBtn" type="button" disabled>💾 Save audit + log</button>
+          </div>
+          <p class="form-msg" id="auditMsg" role="status" aria-live="polite"></p>
+        </div>
+
+        <div id="auditOut" hidden>
+          <h2 class="ag-section">Audit result</h2>
+          <div class="ag-card ag-card-outlined">
+            <div class="ag-row stats-grid">
+              <div class="stat"><div class="ag-caption ag-muted">Track</div><div class="ag-title stat-val" id="sumTrack">—</div></div>
+              <div class="stat"><div class="ag-caption ag-muted">SOL</div><div class="ag-title stat-val" id="sumSol">—</div></div>
+              <div class="stat"><div class="ag-caption ag-muted">GFE ($400)</div><div class="ag-title stat-val" id="sumGfe">—</div></div>
+              <div class="stat"><div class="ag-caption ag-muted">MPFS</div><div class="ag-title stat-val" id="sumMpfs">—</div></div>
+            </div>
+            <pre class="check-out" id="summaryOut" role="status"></pre>
+            <div id="findingsList"></div>
+            <p class="ag-caption ag-muted" id="findingsEmpty" hidden>No findings from the entered values.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== TEMPLATES ===================== -->
+      <section id="tab-templates" class="tab-panel" hidden>
+        <h2 class="ag-section">Dispute notice templates</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Generated from the audit record using <strong>pseudonyms and citations only</strong> — never raw identifiers.
+            A-1 FDCPA validation · A-2 FCEUA (PA) · B time-barred · C NSA / QPA &amp; PPDR · D 501(r) / FAP.</p>
+          <label class="ag-field">
+            <span class="ag-label-static">Template</span>
+            <select class="ag-input sel" id="templateSel">
+              <option value="">Run an audit first — templates appear here</option>
+            </select>
+          </label>
+          <pre class="packet-pre ag-selectable" id="templateOut">No template selected.</pre>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="copyTemplateBtn" type="button">Copy template</button>
+            <button class="ag-btn ag-btn-tonal" id="shareTemplateBtn" type="button">Share template</button>
+          </div>
+          <p class="form-msg ok" id="templateMsg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ===================== LOG ===================== -->
+      <section id="tab-log" class="tab-panel" hidden>
+        <h2 class="ag-section">Saved audits &amp; manifest log</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Hash-chained append-only log (canonical sorted-key JSON → SHA-256). Deleting a saved audit does <strong>not</strong>
+            rewrite the chain — the log stays tamper-evident. Stored records contain pseudonyms only (<code class="ag-mono">pii_included: false</code>).</p>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="verifyChainBtn" type="button">⛓ Verify chain</button>
+            <button class="ag-btn ag-btn-tonal" id="exportLogBtn" type="button">Copy audits + chain JSON</button>
+          </div>
+          <p class="ag-body-s check-out" id="chainResult" role="status">Chain not verified yet this session.</p>
+          <p class="ag-caption ag-muted" id="logStats"></p>
+          <div id="logList"></div>
+          <p class="ag-caption ag-muted" id="logEmpty">No saved audits yet. Run an audit (with a 16+ byte secret) and tap “Save audit + log”.</p>
+          <h3 class="ag-section">Chain entries</h3>
+          <div id="chainList"></div>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">How to use this beta</div>
+          <p class="ag-body-s">Enter the session secret, fill the form with the notice in hand, run the audit, save it, then copy the
+            routed template. The form and secret clear on reload — stored data is pseudonyms, amounts, dates and findings only.</p>
+        </div>
+        <h2 class="ag-section">Checks encoded</h2>
+        <div class="ag-card ag-card-outlined rules">
+          <p><strong>PA SOL — 4 years</strong> (42 Pa.C.S. § 5525): expires breach/default date + SOL years (Feb 29 clamps to Feb 28). On/after expiry → TIME_BARRED (Template B); within 90 days → EXPIRING_SOON.</p>
+          <p><strong>Track A (collector):</strong> FDCPA validation, 15 U.S.C. § 1692g — 30-day validation window from the collector's first notice (Template A-1). <strong>PA FCEUA</strong>, 73 P.S. § 2270.4 (Template A-2). <strong>Track B (original creditor/provider/insurer):</strong> dispute directly with the biller.</p>
+          <p><strong>Ingestion flags:</strong> vague/placeholder denial reasons (N/A, NONE, NULL, OTHER, MISC, UNKNOWN, PENDING, TBD, or &lt;8 chars) and zero-payment anomalies (allowed &gt; $0, paid $0, no denial code).</p>
+          <p><strong>GFE / PPDR:</strong> billed − estimate ≥ $400.00 → PPDR_ELIGIBLE_OVER_400 (45 CFR 149.620), exact cent arithmetic (HALF_UP).</p>
+          <p><strong>MPFS variance:</strong> (billed − MPFS allowable) ÷ MPFS allowable: &lt;15% PASS · 15–40% POTENTIAL_AUDIT · &gt;40% CRITICAL_OVERCHARGE.</p>
+          <p><strong>No Surprises Act:</strong> emergency/OON cost-sharing protections and QPA-based amounts (Template C).</p>
+          <p><strong>IRS 501(r):</strong> no extraordinary collection actions for at least 120 days after the first post-discharge statement; FAP application window 240 days (Template D).</p>
+        </div>
+        <h2 class="ag-section">Privacy model</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>Zero permissions, zero network.</strong> Offline only.</li>
+            <li><strong>Session-only secret:</strong> HMAC-SHA256 key kept in page memory, never persisted; needs ≥16 bytes to hash/save.</li>
+            <li><strong>Pseudonyms only:</strong> <code class="ag-mono">PSEUDO_MEMBER_…</code> etc. Free-text notes and denial reasons are scrubbed (SSN/phone/DOB/email) before storage.</li>
+            <li><strong>Hash chain:</strong> every save appends a SHA-256 entry over canonical JSON linked to the previous hash; Verify detects edits.</li>
+          </ul>
+        </div>
+        <div class="ag-card warn-card">
+          <div class="ag-card-title">Disclaimer</div>
+          <p class="ag-body-s">Informational only. Not legal advice. Verify dates, amounts, and eligibility before sending any dispute.</p>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="audit" aria-selected="true"><span class="ag-navbar-icon">🔍</span><span class="ag-navbar-label">Audit</span></button>
+      <button class="ag-navbar-item" data-tab="templates" aria-selected="false"><span class="ag-navbar-icon">✉️</span><span class="ag-navbar-label">Templates</span></button>
+      <button class="ag-navbar-item" data-tab="log" aria-selected="false"><span class="ag-navbar-icon">⛓</span><span class="ag-navbar-label">Log</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

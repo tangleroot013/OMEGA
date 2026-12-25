@@ -1,0 +1,42 @@
+:root {
+  --ag-accent: #00695C;
+  --ag-on-accent: #fff;
+}
+.hero .ag-card-title { color: var(--ag-primary); }
+.ag-label-static { display: block; font-size: 12px; color: var(--ag-on-surface-variant); margin: 0 0 4px 2px; }
+.sel { min-height: 48px; width: 100%; }
+.form-row { align-items: flex-end; }
+.form-row .grow { flex: 1 1 150px; }
+.form-row .wide { flex: 1 1 200px; }
+.switch-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; cursor: pointer; min-height: 44px; }
+#catChips { margin: 8px 0 4px; }
+#catChips .ag-chip, #dnsModeChips .ag-chip { min-height: 44px; }
+#dnsModeChips { margin-bottom: 10px; }
+.form-msg { min-height: 18px; font-size: 13px; margin: 6px 0; color: var(--ag-error); overflow-wrap: anywhere; }
+.form-msg.ok { color: var(--ag-success); }
+.entry-card { padding: 12px; }
+.entry-head { display: flex; align-items: flex-start; gap: 8px; }
+.entry-title { flex: 1; font-weight: 700; overflow-wrap: anywhere; }
+.fav-btn { flex: 0 0 48px; min-height: 48px; padding: 0; font-size: 19px; }
+.fav-btn.is-fav { color: var(--ag-warning); }
+.entry-key { font-family: var(--ag-mono, monospace); font-size: 12.5px; color: var(--ag-on-surface-variant); overflow-wrap: anywhere; margin-top: 2px; }
+.entry-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.entry-desc { margin: 6px 0 0; }
+.value-chips { margin-top: 8px; }
+.value-chips .ag-chip { min-height: 44px; }
+.cmd-pre {
+  background: var(--ag-surface-container-high); color: var(--ag-on-surface);
+  border-radius: var(--ag-r-m, 12px); padding: 10px 12px; margin: 8px 0;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+  font-family: var(--ag-mono, monospace); font-size: 12.5px; line-height: 1.55;
+}
+.entry-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.entry-actions .ag-btn { min-height: 48px; flex: 1; }
+.actions-row { align-items: center; margin-top: 8px; }
+.actions-row .ag-btn { min-height: 48px; flex: 1; }
+.warn-card { border: 1px solid var(--ag-error); margin-top: 14px; }
+.warn-card .ag-card-title { color: var(--ag-error); }
+.rules { margin: 0; padding-left: 20px; }
+.rules li { margin: 8px 0; line-height: 1.5; font-size: 14px; }
+.rules li::marker { color: var(--ag-primary); font-weight: 700; }
+.ag-field { margin-bottom: 10px; }

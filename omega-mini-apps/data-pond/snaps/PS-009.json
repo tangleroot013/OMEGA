@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-009",
+  "category": "01-pa-medicaid-ma",
+  "title": "Operations memorandum #26-09-01: Changes for noncitizen federally funded Medical Assistance eligibility under H.R. 1",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). Operations memorandum #26-09-01: Changes for noncitizen federally funded Medical Assistance eligibility under H.R. 1. Commonwealth of Pennsylvania. https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf.",
+  "laymans_terms": {
+    "what_it_is": "Internal directive to County Assistance Offices implementing the October 1, 2026 noncitizen rule.",
+    "what_it_can_tell_you": "The statutory basis (Pub. L. 119-21, § 71109), covered MA budgets, and exact operational instructions for county staff.",
+    "what_you_can_do_with_it": "Cite as the authoritative operational source when auditing eligibility decisions made on or after October 1, 2026.",
+    "best_for": "County staff, compliance auditors, legal reviewers"
+  },
+  "source_record": {
+    "id": "PS-009",
+    "category": "01-pa-medicaid-ma",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "Operations memorandum #26-09-01: Changes for noncitizen federally funded Medical Assistance eligibility under H.R. 1",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). Operations memorandum #26-09-01: Changes for noncitizen federally funded Medical Assistance eligibility under H.R. 1. Commonwealth of Pennsylvania. https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf.",
+    "laymans_terms": {
+      "what_it_is": "Internal directive to County Assistance Offices implementing the October 1, 2026 noncitizen rule.",
+      "what_it_can_tell_you": "The statutory basis (Pub. L. 119-21, § 71109), covered MA budgets, and exact operational instructions for county staff.",
+      "what_you_can_do_with_it": "Cite as the authoritative operational source when auditing eligibility decisions made on or after October 1, 2026.",
+      "best_for": "County staff, compliance auditors, legal reviewers"
+    },
+    "tags": [
+      "medicaid",
+      "noncitizen",
+      "ops-memo",
+      "hr1"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

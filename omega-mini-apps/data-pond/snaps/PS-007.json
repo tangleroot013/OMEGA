@@ -1,0 +1,44 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-007",
+  "category": "01-pa-medicaid-ma",
+  "title": "Federal cuts: Federal changes to benefits programs",
+  "author": "Pennsylvania Department of Human Services",
+  "year": "2026",
+  "site": "Commonwealth of Pennsylvania",
+  "url": "https://www.pa.gov/agencies/dhs/resources/federal-cuts",
+  "apa_7th": "Pennsylvania Department of Human Services (2026). Federal cuts: Federal changes to benefits programs. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/federal-cuts.",
+  "laymans_terms": {
+    "what_it_is": "State overview of federal benefit program changes and their Pennsylvania effects.",
+    "what_it_can_tell_you": "Summary of shortened retroactive coverage periods and the December 2026 hold-harmless update.",
+    "what_you_can_do_with_it": "Use for a high-level cross-check that program summaries agree with detailed bulletins and FAQ pages.",
+    "best_for": "Policy reviewers, auditors"
+  },
+  "source_record": {
+    "id": "PS-007",
+    "category": "01-pa-medicaid-ma",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Department of Human Services",
+    "year": "2026",
+    "title": "Federal cuts: Federal changes to benefits programs",
+    "site": "Commonwealth of Pennsylvania",
+    "url": "https://www.pa.gov/agencies/dhs/resources/federal-cuts",
+    "apa_7th": "Pennsylvania Department of Human Services (2026). Federal cuts: Federal changes to benefits programs. Commonwealth of Pennsylvania. https://www.pa.gov/agencies/dhs/resources/federal-cuts.",
+    "laymans_terms": {
+      "what_it_is": "State overview of federal benefit program changes and their Pennsylvania effects.",
+      "what_it_can_tell_you": "Summary of shortened retroactive coverage periods and the December 2026 hold-harmless update.",
+      "what_you_can_do_with_it": "Use for a high-level cross-check that program summaries agree with detailed bulletins and FAQ pages.",
+      "best_for": "Policy reviewers, auditors"
+    },
+    "tags": [
+      "medicaid",
+      "federal-changes",
+      "retroactive"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

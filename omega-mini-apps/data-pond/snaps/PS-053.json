@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-053",
+  "category": "06-medicare-and-standards",
+  "title": "Virtual Routing and Forwarding (VRF)",
+  "author": "The Linux Kernel Organization",
+  "year": "2026",
+  "site": "kernel.org",
+  "url": "https://docs.kernel.org/networking/vrf.html",
+  "apa_7th": "The Linux Kernel Organization (2026). Virtual Routing and Forwarding (VRF). kernel.org. https://docs.kernel.org/networking/vrf.html.",
+  "laymans_terms": {
+    "what_it_is": "Kernel documentation explaining VRF devices and their relationship to network namespaces.",
+    "what_it_can_tell_you": "How VRFs create separate routing tables and can be nested within network namespaces.",
+    "what_you_can_do_with_it": "Use to prevent misreading a VRF-scoped or namespaced listener as globally exposed or unused.",
+    "best_for": "Network engineers, security responders"
+  },
+  "source_record": {
+    "id": "PS-053",
+    "category": "06-medicare-and-standards",
+    "approved_primary_source": true,
+    "author": "The Linux Kernel Organization",
+    "year": "2026",
+    "title": "Virtual Routing and Forwarding (VRF)",
+    "site": "kernel.org",
+    "url": "https://docs.kernel.org/networking/vrf.html",
+    "apa_7th": "The Linux Kernel Organization (2026). Virtual Routing and Forwarding (VRF). kernel.org. https://docs.kernel.org/networking/vrf.html.",
+    "laymans_terms": {
+      "what_it_is": "Kernel documentation explaining VRF devices and their relationship to network namespaces.",
+      "what_it_can_tell_you": "How VRFs create separate routing tables and can be nested within network namespaces.",
+      "what_you_can_do_with_it": "Use to prevent misreading a VRF-scoped or namespaced listener as globally exposed or unused.",
+      "best_for": "Network engineers, security responders"
+    },
+    "tags": [
+      "vrf",
+      "netns",
+      "routing",
+      "forensics"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

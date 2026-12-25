@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "claim_id": "CLM-2026-0001",
+  "generated_at_utc": "2026-12-25T16:28:00Z",
+  "status": "ok",
+  "sol": {
+    "statute": "42 Pa.C.S. § 5525(a)",
+    "service_date": "2025-03-10",
+    "deadline_date": "2029-03-10",
+    "days_remaining": 1536,
+    "urgency": "normal"
+  },
+  "findings": [
+    {
+      "id": "F-01",
+      "code": "CARC-45",
+      "severity": "info",
+      "summary": "Contractual obligation adjustment",
+      "billed_cents": 25000,
+      "allowed_cents": 18000,
+      "citations": ["45 CFR 149", "EOB-LINE-2"],
+      "redacted": true
+    }
+  ],
+  "error": null
+}
+
+

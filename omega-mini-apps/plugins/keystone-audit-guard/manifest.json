@@ -1,0 +1,169 @@
+{
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "description": "Guard an audit/ingestion pipeline against dark-pattern traps: vague-denial masking, zero-payment limbo, GFE $400 variance, statistical baseline poisoning (MAD/IQR/Z-score consensus), replay duplicates (composite SHA-256 dedupe), temporal/version blindness, and ReDoS regex patterns — plus static-only analysis of rooted-Android CA bind-mount scripts (never executes them).",
+  "icon": "icon.svg",
+  "id": "keystone-audit-guard",
+  "manifest_version": 3,
+  "mcp_tools": [
+    {
+      "description": "Audit one claim record against the Keystone ingestion safeguards. Amounts are decimal strings (exact cents). Checks: paid\u003c=allowed\u003c=billed invariant, vague/placeholder denial reasons (blacklist + length + token rule), zero-payment-without-denial-code, Good Faith Estimate $400 PPDR variance when gfe is given, and temporal validity (effective_date \u003c= date_of_service \u003c deletion_date) plus rules_version stamping when those fields are given. Returns findings [{severity, rule_id, message}], formatted fields, and the Keystone disclaimer. Informational only, not legal advice.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "allowed": {
+            "description": "Allowed amount, e.g. \"1430.00\".",
+            "type": "string"
+          },
+          "billed": {
+            "description": "Billed amount, e.g. \"1600.00\".",
+            "type": "string"
+          },
+          "date_of_service": {
+            "description": "Optional YYYY-MM-DD.",
+            "type": "string"
+          },
+          "denial_code": {
+            "description": "Formal denial code if present (optional).",
+            "type": "string"
+          },
+          "denial_reason": {
+            "description": "Denial reason exactly as written on the notice (optional).",
+            "type": "string"
+          },
+          "gfe": {
+            "description": "Optional Good Faith Estimate amount for the $400 variance check.",
+            "type": "string"
+          },
+          "paid": {
+            "description": "Paid amount, e.g. \"0.00\".",
+            "type": "string"
+          },
+          "rules_deletion_date": {
+            "description": "Optional YYYY-MM-DD rule deletion (exclusive).",
+            "type": "string"
+          },
+          "rules_effective_date": {
+            "description": "Optional YYYY-MM-DD rule validity start.",
+            "type": "string"
+          },
+          "rules_version": {
+            "description": "Optional rules/benchmark version stamp, e.g. \"2026-Q4\". Recommended.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "billed",
+          "allowed",
+          "paid"
+        ],
+        "type": "object"
+      },
+      "name": "audit_claim"
+    },
+    {
+      "description": "Flag statistical outliers with multi-method consensus (Z-score, MAD modified Z-score, IQR fences) so extreme synthetic charges cannot stretch a single baseline. A value is consensus-flagged only when at least 2 of 3 robust methods flag it. Needs at least 8 numeric values. Returns stats (median, MAD, quartiles, mean/std) and per-method + consensus flags.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "values": {
+            "description": "Charge amounts to screen (8 to 10000 finite numbers).",
+            "items": {
+              "type": "number"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "values"
+        ],
+        "type": "object"
+      },
+      "name": "audit_outliers"
+    },
+    {
+      "description": "Detect replay/re-ingestion duplicates before ingestion. Each record is canonicalized (tokenized policy id as supplied, service date, provider lowercased/trimmed, billed normalized to cents) and hashed with SHA-256; returns duplicate groups by composite hash (hash + indices only, never echoes the policy token) plus unique/duplicate counts for INSERT-OR-IGNORE style idempotent ingestion.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "records": {
+            "description": "1 to 1000 records. Use tokenized policy ids only — never raw member identifiers.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "billed": {
+                  "description": "Decimal string, e.g. \"1200.00\"",
+                  "type": "string"
+                },
+                "policy_token": {
+                  "type": "string"
+                },
+                "provider": {
+                  "type": "string"
+                },
+                "service_date": {
+                  "description": "YYYY-MM-DD",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "policy_token",
+                "service_date",
+                "provider",
+                "billed"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "records"
+        ],
+        "type": "object"
+      },
+      "name": "dedupe_records"
+    },
+    {
+      "description": "Screen one regex pattern for ReDoS risks before deploying it in an ingestion/sanitization pipeline: lookarounds, backreferences, nested quantifiers, and risky alternation repetition. Returns findings and a safe boolean. Heuristic, not a proof — test flagged patterns with guard vectors.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "pattern": {
+            "description": "Regular expression source to screen (max 500 chars).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "pattern"
+        ],
+        "type": "object"
+      },
+      "name": "audit_regex_safety"
+    },
+    {
+      "description": "STATIC analysis only (never executes anything) of a rooted-Android CA bind-mount shell script of the kind that nsenter/umount/mount --binds /system/etc/security/cacerts into zygote namespace groups. Flags: unguarded rm -rf on a variable, missing cert fingerprint verification, unbind-before-bind windows, enumeration races, no set -e, and reboot-only persistence. Returns findings, a risk level, and detected behaviours.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "script": {
+            "description": "Shell script text to analyze (max 50000 chars). It is parsed as text only.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "script"
+        ],
+        "type": "object"
+      },
+      "name": "analyze_ca_script"
+    }
+  ],
+  "name": "Keystone Audit Guard",
+  "permissions": [
+    "storage"
+  ],
+  "version": "1.0.1"
+}

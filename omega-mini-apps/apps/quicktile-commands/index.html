@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>QuickTile Commands</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">QuickTile Commands</h1>
+    </header>
+    <main class="ag-content">
+
+      <section id="tab-commands" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">The tiles' settings, as commands</div>
+          <p class="ag-body-s">QuickTile Settings toggles secure settings from Quick Settings tiles via a Shizuku privileged service.
+            This app can't add tiles or write settings itself — instead it builds the exact <code class="ag-mono">settings get/put</code>
+            commands those tiles run, for adb, Shizuku/rish, or a root shell.</p>
+        </div>
+
+        <label class="ag-field">
+          <input class="ag-input" id="searchInput" type="search" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+          <span class="ag-label">Search settings (e.g. dns, usb, animation)</span>
+        </label>
+        <div class="ag-chips" id="catChips" role="group" aria-label="Category filter"></div>
+        <label class="switch-row compact"><input type="checkbox" class="ag-switch" id="favOnly"><span>Favorites only</span></label>
+        <p class="ag-caption ag-muted" id="cmdStats"></p>
+        <div id="entryList" class="ag-stack"></div>
+        <div class="ag-empty" id="entryEmpty" hidden>
+          <div class="ag-empty-icon">⌘</div>
+          <div class="ag-empty-title">No settings match</div>
+          <p class="ag-muted">Try “dns”, “usb” or clear the category filter.</p>
+        </div>
+        <p class="form-msg ok" id="pageMsg" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="tab-builder" class="tab-panel" hidden>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title">Private DNS composer</div>
+          <p class="ag-body-s">What the Private DNS tile toggles: mode plus the resolver hostname (required for strict “on” mode).</p>
+          <div class="ag-chips" id="dnsModeChips" role="group" aria-label="Private DNS mode">
+            <button type="button" class="ag-chip" data-mode="off" aria-pressed="false">off</button>
+            <button type="button" class="ag-chip" data-mode="opportunistic" aria-pressed="false">opportunistic</button>
+            <button type="button" class="ag-chip is-selected" data-mode="on" aria-pressed="true">on (strict)</button>
+          </div>
+          <label class="ag-field">
+            <input class="ag-input" id="dnsHost" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false" value="dns.google">
+            <span class="ag-label">Resolver hostname (e.g. dns.google, one.one.one.one)</span>
+          </label>
+          <pre class="cmd-pre ag-selectable" id="dnsOut"></pre>
+          <p class="form-msg" id="dnsMsg" role="status" aria-live="polite"></p>
+          <button class="ag-btn ag-btn-block" id="copyDnsBtn" type="button">Copy Private DNS commands</button>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title">Custom command builder</div>
+          <p class="ag-body-s">Any <code class="ag-mono">settings</code> key: pick a namespace, name the key, give a value.</p>
+          <div class="ag-row form-row">
+            <label class="ag-field grow">
+              <span class="ag-label-static">Namespace</span>
+              <select class="ag-input sel" id="cbNs">
+                <option value="global">global</option>
+                <option value="system">system</option>
+                <option value="secure" selected>secure</option>
+              </select>
+            </label>
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="cbKey" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Key (a-z, 0-9, underscore)</span>
+            </label>
+            <label class="ag-field grow">
+              <input class="ag-input" id="cbValue" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Value</span>
+            </label>
+          </div>
+          <pre class="cmd-pre ag-selectable" id="cbOut">Fill the fields to build commands.</pre>
+          <p class="form-msg" id="cbMsg" role="status" aria-live="polite"></p>
+          <div class="ag-row actions-row">
+            <button class="ag-btn" id="cbCopyPutBtn" type="button">Copy put</button>
+            <button class="ag-btn ag-btn-tonal" id="cbCopyGetBtn" type="button">Copy get</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-guide" class="tab-panel" hidden>
+        <h2 class="ag-section">About the original app</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s"><strong>QuickTile Settings</strong> (<code class="ag-mono">com.rbn.qtsettings</code>) adds custom Quick Settings tiles —
+            Private DNS, USB debugging, Wi-Fi scan throttling and more — backed by a Shizuku privileged service
+            that writes secure settings Android normally reserves to the system. It also monitors network state
+            (Wi-Fi SSID rules for DNS targets, VPN state) to keep tiles truthful.</p>
+          <p class="ag-body-s">A WebView mini app cannot register QS tiles or hold WRITE_SECURE_SETTINGS, so this companion
+            works at the command level instead: same settings, same keys, run from adb/Shizuku/root shell.</p>
+        </div>
+        <h2 class="ag-section">Running the commands</h2>
+        <div class="ag-card ag-card-outlined">
+          <pre class="cmd-pre ag-selectable">adb shell settings get global private_dns_mode
+adb shell settings put global private_dns_mode on
+adb shell settings put global private_dns_specifier dns.google</pre>
+          <ul class="rules">
+            <li><strong>Reads</strong> (<code class="ag-mono">settings get</code>) usually work from a plain shell.</li>
+            <li><strong>Writes</strong> to global/secure often need Shizuku (rish), root, or adb with elevated context — expect <code class="ag-mono">SecurityException</code> otherwise.</li>
+            <li>Restore a default by putting the documented default value (often <code class="ag-mono">null</code> deletion is not portable — prefer the values listed per entry).</li>
+          </ul>
+        </div>
+        <div class="ag-card warn-card">
+          <div class="ag-card-title">⚠ Careful</div>
+          <p class="ag-body-s">USB debugging and Private DNS change device trust posture: turning USB debugging on exposes adb to anyone with the cable;
+            a strict Private DNS hostname that is wrong/unreachable can break connectivity. Double-check values before applying, and know how to revert (each card's read command shows the current value first).</p>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="commands" aria-selected="true"><span class="ag-navbar-icon">⌘</span><span class="ag-navbar-label">Commands</span></button>
+      <button class="ag-navbar-item" data-tab="builder" aria-selected="false"><span class="ag-navbar-icon">🛠</span><span class="ag-navbar-label">Builder</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

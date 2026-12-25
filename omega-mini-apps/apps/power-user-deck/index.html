@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Power User Deck</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Power User Deck</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== LIBRARY ===================== -->
+      <section id="tab-library" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">ObtainX library — 230 apps</div>
+          <p class="ag-body-s">Searchable index of <code class="ag-mono">obtainx-export-2026-12-14T11-00-17…auto.json</code> (schemaVersion 2, exported 2026-12-14):
+            name, package id, source host, installed vs latest version.</p>
+          <p class="ag-caption ag-muted">Metadata only — the full export stays in your file. “Outdated” = both versions present and different; “Not installed” = blank installedVersion in the export.</p>
+        </div>
+
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Apps</div><div class="ag-title stat-val" id="statApps">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Outdated</div><div class="ag-title stat-val" id="statOutdated">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Not installed</div><div class="ag-title stat-val" id="statNotInst">—</div></div>
+            <div class="stat"><div class="ag-caption ag-muted">Duplicate ids</div><div class="ag-title stat-val" id="statDupes">—</div></div>
+          </div>
+          <pre class="check-out" id="hostStats"></pre>
+          <div class="ag-row form-row">
+            <label class="ag-field grow wide">
+              <input class="ag-input" id="libSearch" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+              <span class="ag-label">Search name / package / host</span>
+            </label>
+            <label class="ag-field grow">
+              <span class="ag-label-static">Show</span>
+              <select class="ag-input sel" id="libFilter">
+                <option value="all">All apps</option>
+                <option value="outdated">Outdated only</option>
+                <option value="notinstalled">Not installed only</option>
+                <option value="duplicates">Duplicate ids only</option>
+                <option value="f-droid.org">f-droid.org</option>
+                <option value="www.apkmirror.com">apkmirror</option>
+                <option value="apkpure">apkpure (.com/.net)</option>
+              </select>
+            </label>
+          </div>
+          <p class="ag-caption ag-muted" id="libStats"></p>
+          <div id="libList"></div>
+          <p class="ag-caption ag-muted" id="libEmpty" hidden>No apps match.</p>
+        </div>
+
+        <div class="ag-card ag-card-outlined" id="appDetailCard" hidden>
+          <div class="ag-card-title">App detail</div>
+          <pre class="check-out" id="appDetail"></pre>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="copyIdBtn" type="button">Copy package id</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== MCP RESET ===================== -->
+      <section id="tab-mcp" class="tab-panel" hidden>
+        <h2 class="ag-section">MCP reset runbook (401 on every personal server)</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">From the <code class="ag-mono">mcp-reset</code> skill (proven on-device 2026-12-15): stale <code class="ag-mono">X-Device-Id</code> headers in the bridge configs vs the current device TOKEN. Tools live in the mcp-reset-reconnect plugin and only ever return fingerprints (first 8 hex chars) — never secret values.</p>
+          <div class="ag-row stats-grid">
+            <div class="stat"><div class="ag-caption ag-muted">Runbook</div><div class="ag-title stat-val" id="mcpStat">0/6</div></div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="mcpBar" style="width:0%"></div></div>
+          <div id="mcpSteps"></div>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="mcpResetBtn" type="button">↺ Reset checklist</button>
+          </div>
+          <p class="form-msg ok" id="mcpMsg" role="status" aria-live="polite"></p>
+        </div>
+        <div class="ag-card ag-card-outlined">
+          <div class="ag-card-title">Guardrails</div>
+          <ul class="rules">
+            <li>Never print/copy/log the TOKEN or header values — fingerprints only.</li>
+            <li>Never edit configs by hand outside the apply flow; never skip the backup (<code class="ag-mono">~/backups/mcp-reset-&lt;timestamp&gt;/</code>).</li>
+            <li>Don't clear <code class="ag-mono">~/.mcp-auth/</code> tokens for this symptom — those are remote OAuth (e.g. stitch still works); this 401 is the local device credential.</li>
+            <li>Still stale after apply? Escalate: reconnect servers in the app's /mcps (user-only sign-in), then re-diagnose in a fresh chat.</li>
+            <li>Undo: restore both JSON files from the backup folder, then re-test one MCP call.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== INVIZIBLE ===================== -->
+      <section id="tab-invizible" class="tab-panel" hidden>
+        <h2 class="ag-section">InviZible Pro — threat model first</h2>
+        <div class="ag-card ag-card-outlined">
+          <label class="ag-field">
+            <span class="ag-label-static">What do you want?</span>
+            <select class="ag-input sel" id="invGoal">
+              <option value="dns">Encrypt DNS / stop DNS leaks</option>
+              <option value="anon-apps">Anonymize ordinary app traffic</option>
+              <option value="i2p-services">Reach or host I2P services</option>
+              <option value="censorship">Evade DPI / censorship</option>
+            </select>
+          </label>
+          <pre class="check-out" id="invRecommend"></pre>
+          <p class="ag-caption ag-muted">From the guide: more modules ≠ more anonymity — each adds battery, latency and fingerprinting surface. Default to VPN mode; root only deliberately.</p>
+        </div>
+
+        <h2 class="ag-section">VPN vs Root mode</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>VPN mode:</strong> Android VpnService, no root, per-app routing through the VPN — but only one VPN per user profile.</li>
+            <li><strong>Root mode:</strong> iptables/redirect via Magisk/KernelSU; frees the VPN slot (can coexist with NetGuard) but widens the attack surface.</li>
+            <li><strong>Integration order matters:</strong> NetGuard → InviZible Tor SOCKS; or InviZible (root) + NetGuard (VPN); or chain via Shadowsocks — document the order, never loop proxies.</li>
+          </ul>
+        </div>
+
+        <h2 class="ag-section">Verification checklist</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Run after every configuration change (stored ticks):</p>
+          <div id="invChecks"></div>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn ag-btn-tonal" id="invResetBtn" type="button">↺ Reset checks</button>
+          </div>
+          <ul class="rules">
+            <li>Drops when screen off → battery optimization/Doze (guide §9).</li>
+            <li>Carrier DNS still visible → Private DNS override; disable and re-test.</li>
+            <li>Tor blocked → bridges (obfs4 usually most reliable on mobile; meek slow/conspicuous; snowflake needs a proxy).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">Three artifacts, one deck</div>
+          <p class="ag-body-s">This app joins your ObtainX export, the mcp-reset skill doc, and the InviZible Pro guide README — all read-only sources. Nothing here modifies them or the systems they describe.</p>
+        </div>
+        <h2 class="ag-section">Stewardship notes</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li>Your ObtainX export is a fingerprint of your interests (230 apps incl. banks, VPNs, trackers tools) — treat the JSON like a password list for sharing purposes.</li>
+            <li>Duplicates exist in the export (e.g. DuckDuckGo listed from two sources) — the Library tab flags duplicate package ids.</li>
+            <li>The MCP runbook's one rule that matters most: fingerprints only, never the token — in chat, logs, or screenshots.</li>
+            <li>InviZible honesty rule from its guide: confirm menu labels in your installed version; nothing guarantees anonymity.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="library" aria-selected="true"><span class="ag-navbar-icon">📦</span><span class="ag-navbar-label">Library</span></button>
+      <button class="ag-navbar-item" data-tab="mcp" aria-selected="false"><span class="ag-navbar-icon">🔧</span><span class="ag-navbar-label">MCP Reset</span></button>
+      <button class="ag-navbar-item" data-tab="invizible" aria-selected="false"><span class="ag-navbar-icon">👻</span><span class="ag-navbar-label">InviZible</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 1,
+  "id": "com.settingsdir.miniapp",
+  "name": "Settings Directory",
+  "version": "1.0.0",
+  "description": "Searchable directory of Android Settings screens with copyable adb am-start commands and favorites — companion to Automatic Advanced Settings Expander",
+  "entry": "index.html",
+  "icon": "icon.png",
+  "theme_color": "#455A64"
+}

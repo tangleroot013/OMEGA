@@ -1,0 +1,45 @@
+{
+  "snap_type": "primary_source_json",
+  "snap_verified_date": "2026-12-25",
+  "id": "PS-023",
+  "category": "03-pennie-marketplace",
+  "title": "Pennie's open enrollment deadline has been extended for 2027 coverage until December 22",
+  "author": "Pennsylvania Health Insurance Exchange Authority",
+  "year": "2026",
+  "site": "PHIEA",
+  "url": "https://agency.pennie.com/pennies-open-enrollment-deadline-has-been-extended-for-2027-coverage-until-december-22",
+  "apa_7th": "Pennsylvania Health Insurance Exchange Authority (2026). Pennie's open enrollment deadline has been extended for 2027 coverage until December 22. PHIEA. https://agency.pennie.com/pennies-open-enrollment-deadline-has-been-extended-for-2027-coverage-until-december-22.",
+  "laymans_terms": {
+    "what_it_is": "Official announcement extending the January 1 start cutoff to December 22, 2026.",
+    "what_it_can_tell_you": "Why the December 15 deadline was extended and the final date to enroll for a January 1, 2027 start.",
+    "what_you_can_do_with_it": "Use as the authoritative date for any enrollment deadline check on or after December 16, 2026.",
+    "best_for": "Consumers, navigators, compliance reviewers"
+  },
+  "source_record": {
+    "id": "PS-023",
+    "category": "03-pennie-marketplace",
+    "approved_primary_source": true,
+    "author": "Pennsylvania Health Insurance Exchange Authority",
+    "year": "2026",
+    "title": "Pennie's open enrollment deadline has been extended for 2027 coverage until December 22",
+    "site": "PHIEA",
+    "url": "https://agency.pennie.com/pennies-open-enrollment-deadline-has-been-extended-for-2027-coverage-until-december-22",
+    "apa_7th": "Pennsylvania Health Insurance Exchange Authority (2026). Pennie's open enrollment deadline has been extended for 2027 coverage until December 22. PHIEA. https://agency.pennie.com/pennies-open-enrollment-deadline-has-been-extended-for-2027-coverage-until-december-22.",
+    "laymans_terms": {
+      "what_it_is": "Official announcement extending the January 1 start cutoff to December 22, 2026.",
+      "what_it_can_tell_you": "Why the December 15 deadline was extended and the final date to enroll for a January 1, 2027 start.",
+      "what_you_can_do_with_it": "Use as the authoritative date for any enrollment deadline check on or after December 16, 2026.",
+      "best_for": "Consumers, navigators, compliance reviewers"
+    },
+    "tags": [
+      "pennie",
+      "open-enrollment",
+      "deadline",
+      "extension"
+    ],
+    "verified_on": "2026-12-25",
+    "cited_in": [
+      "briefings/pa-health-public/2026-12-25.md"
+    ]
+  }
+}

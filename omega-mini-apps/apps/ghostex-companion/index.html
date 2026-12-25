@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ghostex Companion</title>
+  <link rel="stylesheet" href="/_antigem/ui.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ag-page">
+    <header class="ag-appbar">
+      <h1 class="ag-appbar-title">Ghostex Companion</h1>
+    </header>
+    <main class="ag-content">
+
+      <!-- ===================== SESSIONS ===================== -->
+      <section id="tab-sessions" class="tab-panel">
+        <div class="ag-card ag-card-filled hero">
+          <div class="ag-card-title">Agent sessions — simulated demo</div>
+          <p class="ag-body-s">Inspired by the Ghostex mobile companion (Expo/React Native) that talks to a desktop coding agent:
+            sessions, approvals, spaces and pairing.</p>
+          <p class="ag-caption ag-muted">This deck is a local simulation: fictional sessions, canned agent replies, no computer connected, no network or camera permission. Nothing leaves this phone.</p>
+        </div>
+
+        <h2 class="ag-section">Sessions</h2>
+        <div id="sessionList"></div>
+        <p class="ag-caption ag-muted" id="sessionEmpty" hidden>No sessions.</p>
+
+        <div id="chatCard" class="ag-card ag-card-outlined" hidden>
+          <div class="ag-card-title" id="chatTitle">Chat</div>
+          <p class="ag-caption ag-muted" id="chatMeta"></p>
+          <div id="chatThread" class="chat-thread" aria-live="polite"></div>
+          <label class="ag-field">
+            <input class="ag-input" id="promptInput" placeholder=" " autocomplete="off">
+            <span class="ag-label">Message the agent (simulated)</span>
+          </label>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn" id="sendBtn" type="button">Send</button>
+            <button class="ag-btn ag-btn-tonal" id="statusBtn" type="button">Ask status</button>
+          </div>
+          <p class="form-msg ok" id="chatMsg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- ===================== APPROVALS ===================== -->
+      <section id="tab-approvals" class="tab-panel" hidden>
+        <h2 class="ag-section">Approvals</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">Pending agent actions waiting on you. Approve/deny here updates the local simulation only — no real command runs anywhere.</p>
+          <div id="approvalList"></div>
+          <p class="ag-caption ag-muted" id="approvalEmpty" hidden>No pending approvals. 🎉</p>
+          <h3 class="ag-section">Decided</h3>
+          <div id="decidedList"></div>
+          <p class="ag-caption ag-muted" id="decidedEmpty" hidden>Nothing decided yet.</p>
+        </div>
+      </section>
+
+      <!-- ===================== SCAN ===================== -->
+      <section id="tab-scan" class="tab-panel" hidden>
+        <h2 class="ag-section">QR / barcode payloads</h2>
+        <div class="ag-card ag-card-outlined">
+          <p class="ag-body-s">The original ships a ZXing barcode engine for pairing codes. This deck classifies payload text — paste a payload (or simulate a scan) and it identifies URLs, Wi-Fi joins, Ghostex pairing links, JSON and plain text.</p>
+          <label class="ag-field">
+            <input class="ag-input" id="payloadInput" placeholder=" " autocomplete="off" autocapitalize="off" spellcheck="false">
+            <span class="ag-label">Payload text</span>
+          </label>
+          <div class="ag-row actions-row btn-row">
+            <button class="ag-btn" id="classifyBtn" type="button">Classify payload</button>
+            <button class="ag-btn ag-btn-tonal" id="simulateScanBtn" type="button">🎲 Simulate scan</button>
+            <button class="ag-btn ag-btn-tonal" id="copyPayloadBtn" type="button">Copy result</button>
+          </div>
+          <pre class="packet-pre ag-selectable" id="payloadOut">No payload yet. Try: ghostex://pair?host=desk.local&code=482913 — or WIFI:S:HomeNet;T:WPA;P:secret;;</pre>
+          <p class="form-msg" id="scanMsg" role="status" aria-live="polite"></p>
+          <h3 class="ag-section">Scan history</h3>
+          <div id="scanList"></div>
+          <p class="ag-caption ag-muted" id="scanEmpty" hidden>No scans yet this install.</p>
+        </div>
+      </section>
+
+      <!-- ===================== RELEASES ===================== -->
+      <section id="tab-releases" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">Verify first, open second</div>
+          <p class="ag-body-s">Plain-language guide to checking a downloaded release (APK, Git <code class="ag-mono">.bundle</code>, or <code class="ag-mono">.tar.zst</code>) before you open it —
+            like checking the tamper-evident seal on a jar before opening it.</p>
+        </div>
+        <h2 class="ag-section">Step 1 — Go to the folder</h2>
+        <div class="ag-card ag-card-outlined">
+          <pre class="packet-pre">cd ~/Downloads/keystone-release
+ls -la</pre>
+          <p class="ag-body-s">You should see the release files plus <code class="ag-mono">MANIFEST.sha256</code> — the list of each file's digital fingerprint.</p>
+        </div>
+        <h2 class="ag-section">Step 2 — Check fingerprints</h2>
+        <div class="ag-card ag-card-outlined">
+          <pre class="packet-pre">sha256sum -c MANIFEST.sha256</pre>
+          <p class="ag-body-s">Good: every file says <strong>OK</strong>. If a file says <strong>FAILED</strong>, stop — do not install or unpack it; download a fresh copy from the official source.</p>
+          <p class="ag-caption ag-muted">On macOS without sha256sum: <code class="ag-mono">shasum -a 256 -c MANIFEST.sha256</code>.</p>
+        </div>
+        <h2 class="ag-section">Step 3 — Inspect safely (only after OK)</h2>
+        <div class="ag-card ag-card-outlined">
+          <p><strong>Git bundle (offline code copy):</strong></p>
+          <pre class="packet-pre">git clone v1.0_beta_FOSS.bundle ~/Desktop/keystone-repo-copy
+cd ~/Desktop/keystone-repo-copy
+git log -n 3 --oneline</pre>
+          <p><strong>.tar.zst archive:</strong></p>
+          <pre class="packet-pre">mkdir -p ~/Desktop/unpacked-release
+tar --zstd -tf your-archive.tar.zst
+tar --zstd -xf your-archive.tar.zst -C ~/Desktop/unpacked-release</pre>
+          <p><strong>APK file:</strong></p>
+          <pre class="packet-pre">mkdir -p ~/Desktop/apk-contents
+unzip -q keystone-health-v1.0_beta_FOSS.apk -d ~/Desktop/apk-contents
+ls -la ~/Desktop/apk-contents</pre>
+          <p class="ag-caption ag-muted">To install: transfer the verified APK to the phone and tap it (allow install from your browser/file manager in settings if prompted).</p>
+        </div>
+        <h2 class="ag-section">Quick checklist &amp; hiccups</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>Verify first, open second</strong> — always run the checksum check before unpacking or installing.</li>
+            <li>Unpack into a <strong>new folder</strong> so old and new files don't mix; don't run mystery scripts/binaries from archives.</li>
+            <li><code class="ag-mono">sha256sum: command not found</code> (Mac) → use <code class="ag-mono">shasum -a 256 -c</code>.</li>
+            <li><code class="ag-mono">No such file or directory</code> → check <code class="ag-mono">pwd</code> + <code class="ag-mono">ls -la</code>; a typo is usually the culprit.</li>
+            <li>Checksum <code class="ag-mono">FAILED</code> → delete the bad download and fetch a fresh copy.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== GUIDE ===================== -->
+      <section id="tab-guide" class="tab-panel" hidden>
+        <div class="ag-card ag-card-filled">
+          <div class="ag-card-title">About this companion</div>
+          <p class="ag-body-s">The Ghostex phone app (Expo/React Native, ZXing scanner, Hermes) is a mobile window onto a desktop coding agent:
+            live sessions, approval prompts, spaces/projects, and QR pairing to your computer.</p>
+        </div>
+        <h2 class="ag-section">What's simulated here</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li><strong>Sessions &amp; chat:</strong> fictional seeds with canned replies (try “status”, “run tests”, “commit”).</li>
+            <li><strong>Approvals:</strong> approve/deny flips local state only — no command executes anywhere.</li>
+            <li><strong>Scanner:</strong> payload classifier for pasted/simulated codes; no camera permission is requested.</li>
+            <li><strong>Releases tab:</strong> the full plain-language verification guide (checksums, bundles, tar.zst, APKs).</li>
+          </ul>
+        </div>
+        <h2 class="ag-section">Notes on the source build</h2>
+        <div class="ag-card ag-card-outlined">
+          <ul class="rules">
+            <li>Bundle identified as a React Native/Expo app: Hermes JS bundle (~9.6 MB), libzxingcpp barcode engine, CameraX.</li>
+            <li>Its build number is maxed out (2147483647) — treat it as a mod/repacked build and verify checksums before trusting it, per the Releases tab.</li>
+            <li>For the real pairing/agent workflow, run the actual Ghostex desktop + phone apps on your own machines.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+    <nav class="ag-navbar" aria-label="Sections">
+      <button class="ag-navbar-item is-active" data-tab="sessions" aria-selected="true"><span class="ag-navbar-icon">👻</span><span class="ag-navbar-label">Sessions</span></button>
+      <button class="ag-navbar-item" data-tab="approvals" aria-selected="false"><span class="ag-navbar-icon">✅</span><span class="ag-navbar-label">Approvals</span></button>
+      <button class="ag-navbar-item" data-tab="scan" aria-selected="false"><span class="ag-navbar-icon">📷</span><span class="ag-navbar-label">Scan</span></button>
+      <button class="ag-navbar-item" data-tab="releases" aria-selected="false"><span class="ag-navbar-icon">🔐</span><span class="ag-navbar-label">Releases</span></button>
+      <button class="ag-navbar-item" data-tab="guide" aria-selected="false"><span class="ag-navbar-icon">ⓘ</span><span class="ag-navbar-label">Guide</span></button>
+    </nav>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
