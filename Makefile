@@ -1,4 +1,4 @@
-.PHONY: venv lint test check ci status fmt
+.PHONY: venv lint test check ci status fmt handover
 
 VENV ?= .venv
 PYTHON := $(VENV)/bin/python
@@ -28,3 +28,6 @@ status:
 fmt:
 	$(RUFF) format .
 	$(RUFF) check .
+
+handover:
+	$(PYTHON) omega-scaffold/scripts/validate_handover.py omega-scaffold/examples/handover.json --schema omega-scaffold/schemas/handover.schema.json

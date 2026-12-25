@@ -34,3 +34,8 @@ def test_extract_replay_payload_and_reason_filter() -> None:
     rec = _build_export_record(SimpleNamespace(offset=7), env)
     assert rec["dlq_offset"] == 7
     assert rec["replay_key"] == "s-42"
+
+
+def test_parse_dlq_envelope_rejects_non_dict_json() -> None:
+    assert parse_dlq_envelope("[1, 2, 3]") is None
+    assert parse_dlq_envelope({"already": "dict"}) == {"already": "dict"}

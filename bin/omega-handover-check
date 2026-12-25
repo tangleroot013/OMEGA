@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+if [ "$#" -lt 2 ]; then
+  echo "Usage: ./bin/omega-handover-check <payload.json> --schema <schema.json>" >&2
+  echo "  Hint: validate handover JSON against its schema before deployment" >&2
+  exit 1
+fi
+
+exec .venv/bin/python omega-scaffold/scripts/validate_handover.py "$@"
