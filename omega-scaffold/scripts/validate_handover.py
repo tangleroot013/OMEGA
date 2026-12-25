@@ -55,15 +55,30 @@ def _validate_file(file_path: Path, schema: dict[str, Any]) -> list[str]:
         return [f"{file_path}: file not found"]
     try:
         payload = _load_json(file_path)
-    except (OSError, json.JSONDecodeError) as exc:
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
         return [f"{file_path}: invalid JSON ({exc})"]
     errors = _check_schema(payload, schema)
     return [f"{file_path}: {err}" for err in errors]
 
 
+def _load_schema_safe(schema_path: Path) -> tuple[dict[str, Any] | None, str | None]:
+    if not schema_path.is_file():
+        return None, f"{schema_path}: schema file not found"
+    try:
+        loaded = _load_json(schema_path)
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        return None, f"{schema_path}: invalid schema JSON ({exc})"
+    if not isinstance(loaded, dict):
+        return None, f"{schema_path}: schema root must be a JSON object"
+    return loaded, None
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parse_args(argv)
-    schema = _load_json(args.schema)
+    schema, schema_err = _load_schema_safe(args.schema)
+    if schema_err is not None or schema is None:
+        print(schema_err or f"{args.schema}: failed to load schema")
+        return 1
 
     all_errors: list[str] = []
     for target in args.paths:
