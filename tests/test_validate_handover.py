@@ -29,7 +29,8 @@ def test_missing_schema_returns_nonzero(tmp_path: Path, capsys: pytest.CaptureFi
     captured = capsys.readouterr()
 
     assert rc == 1
-    assert "schema file not found" in captured.out
+    assert "schema missing" in captured.out
+    assert "--schema" in captured.out
 
 
 def test_invalid_json_payload_returns_nonzero(

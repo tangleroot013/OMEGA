@@ -86,7 +86,17 @@ async def test_replay_exports_matched_envelopes_to_jsonl(tmp_path: Path) -> None
 def test_cli_main_passes_export_jsonl(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     out_file = tmp_path / "out.jsonl"
     with patch("telemetry.dlq_replay.replay_dlq_messages", new=AsyncMock()) as m_replay:
-        rc = main(["--dlq-topic", "dlq", "--target-topic", "out", "--export-jsonl", str(out_file)])
+        rc = main(
+            [
+                "--dlq-topic",
+                "dlq",
+                "--target-topic",
+                "out",
+                "--yes",
+                "--export-jsonl",
+                str(out_file),
+            ]
+        )
     assert rc == 0
     assert m_replay.await_args.kwargs["export_jsonl"] == str(out_file)
     captured = capsys.readouterr()

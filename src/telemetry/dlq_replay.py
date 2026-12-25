@@ -11,6 +11,9 @@ from typing import Any
 
 from aiokafka import AIOKafkaConsumer, AIOKafkaProducer
 
+from telemetry.cli_hints import print_banner, report_and_exit
+from telemetry.interactive_prompt import confirm_action
+
 
 @dataclass
 class ReplayStats:
@@ -110,9 +113,12 @@ async def _create_replay_clients(
     producer: AIOKafkaProducer | None = None
     if not dry_run:
         producer = AIOKafkaProducer(bootstrap_servers=bootstrap_servers)
-    await consumer.start()
-    if producer is not None:
-        await producer.start()
+    try:
+        await consumer.start()
+        if producer is not None:
+            await producer.start()
+    except (OSError, ValueError, RuntimeError) as exc:
+        raise RuntimeError(f"Failed to connect to Kafka at {bootstrap_servers}: {exc}") from exc
     return consumer, producer
 
 
@@ -221,6 +227,12 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--group-id", default="omega-dlq-replay")
     parser.add_argument("--reason-filter", default=None)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument(
+        "-y",
+        "--yes",
+        action="store_true",
+        help="Skip interactive confirmation before publishing",
+    )
     parser.add_argument("--export-jsonl", default=None)
     parser.add_argument("--max-messages", type=int, default=None)
     return parser
@@ -228,19 +240,40 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
-    export_arg = str(args.export_jsonl) if args.export_jsonl is not None else None
-    result = asyncio.run(
-        replay_dlq_messages(
-            args.bootstrap_servers,
-            args.dlq_topic,
-            args.target_topic,
-            group_id=args.group_id,
-            reason_filter=args.reason_filter,
-            dry_run=args.dry_run,
-            export_jsonl=export_arg,
-            max_messages=args.max_messages,
+    if args.dry_run:
+        print_banner(
+            "OMEGA DLQ Replay (Dry Run)",
+            ["No messages will be published; remove --dry-run to replay live"],
         )
-    )
+    elif not args.yes:
+        approved = confirm_action(
+            f"replaying '{args.dlq_topic}' -> '{args.target_topic}' on {args.bootstrap_servers}",
+            hint="Type 'y' to publish matching DLQ payloads, or pass --dry-run / --yes",
+        )
+        if not approved:
+            print("Replay cancelled. Next step: run with --dry-run to inspect payloads safely.")
+            return 0
+
+    export_arg = str(args.export_jsonl) if args.export_jsonl is not None else None
+    try:
+        result = asyncio.run(
+            replay_dlq_messages(
+                args.bootstrap_servers,
+                args.dlq_topic,
+                args.target_topic,
+                group_id=args.group_id,
+                reason_filter=args.reason_filter,
+                dry_run=args.dry_run,
+                export_jsonl=export_arg,
+                max_messages=args.max_messages,
+            )
+        )
+    except (OSError, ValueError, RuntimeError) as exc:
+        return report_and_exit(
+            f"DLQ replay failed: {exc}",
+            "Verify Kafka broker connectivity, topic names, or pass --dry-run",
+            code=1,
+        )
     payload = result.to_dict() if isinstance(result, ReplayStats) else ReplayStats().to_dict()
     print(json.dumps(payload, indent=2))
     return 0

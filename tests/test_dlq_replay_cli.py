@@ -33,7 +33,7 @@ def test_main_dry_run_prints_banner_and_stats(
 
     assert rc == 0
     assert "OMEGA DLQ Replay (Dry Run)" in captured.out
-    stats = json.loads(captured.out.split("{\n", 1)[1].rsplit("}", 1)[0] + "}")
+    stats, _ = json.JSONDecoder().raw_decode(captured.out[captured.out.index("{") :])
     assert stats["replayed"] == 2
 
 

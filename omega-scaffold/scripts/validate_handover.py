@@ -52,7 +52,9 @@ def _check_schema(payload: Any, schema: dict[str, Any]) -> list[str]:
 
 def _validate_file(file_path: Path, schema: dict[str, Any]) -> list[str]:
     if not file_path.is_file():
-        return [f"{file_path}: file not found"]
+        return [
+            f"{file_path}: file not found -> Next: check the handover JSON file path and try again"
+        ]
     try:
         payload = _load_json(file_path)
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
@@ -63,7 +65,10 @@ def _validate_file(file_path: Path, schema: dict[str, Any]) -> list[str]:
 
 def _load_schema_safe(schema_path: Path) -> tuple[dict[str, Any] | None, str | None]:
     if not schema_path.is_file():
-        return None, f"{schema_path}: schema file not found"
+        return (
+            None,
+            f"{schema_path}: schema missing -> Next: pass --schema <path/to/schema.json>",
+        )
     try:
         loaded = _load_json(schema_path)
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
