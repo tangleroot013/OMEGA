@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+if [ "$#" -lt 1 ]; then
+  echo "Usage: ./bin/omega-script-convert --input <path> --output <path> [--target ascii|nfc|nfkc|upper|lower] [--format jsonl|json|csv|md]" >&2
+  echo "  Next step: pass --input and --output (or run with --help to see all options)." >&2
+  exit 1
+fi
+
+exec .venv/bin/python -m telemetry.script_converter "$@"
