@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+if [ "$#" -lt 1 ]; then
+  echo "Usage: ./bin/omega-dlq-inspect <path/to/export.jsonl>" >&2
+  echo "  Hint: export records first via --export-jsonl /tmp/dlq_export.jsonl" >&2
+  exit 1
+fi
+
+exec .venv/bin/python - "$1" <<'PYEOF'
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+path = Path(sys.argv[1])
+if not path.is_file():
+    print(f"Error: export file not found: {path}", file=sys.stderr)
+    print("  Next step: run dlq_replay with --export-jsonl first.", file=sys.stderr)
+    sys.exit(1)
+
+reasons = Counter()
+total = 0
+with path.open(encoding="utf-8") as fh:
+    for line in fh:
+        line = line.strip()
+        if not line:
+            continue
+        total += 1
+        row = json.loads(line)
+        reasons[str(row.get("error") or "unknown")] += 1
+
+print(f"Exported DLQ records: {total}")
+for reason, count in reasons.most_common():
+    print(f"  * {count}x: {reason}")
+PYEOF

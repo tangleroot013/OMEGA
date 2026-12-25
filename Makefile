@@ -1,4 +1,4 @@
-.PHONY: venv lint test check ci status
+.PHONY: venv lint test check ci status fmt
 
 VENV ?= .venv
 PYTHON := $(VENV)/bin/python
@@ -24,3 +24,7 @@ ci: check lint test
 
 status:
 	./bin/omega-status
+
+fmt:
+	$(RUFF) format .
+	$(RUFF) check .
