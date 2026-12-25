@@ -46,3 +46,8 @@ def test_matches_reason_and_export_fallback_fields() -> None:
     assert _matches_reason(env, None) is True
     assert _matches_reason(env, "connection reset") is True
     assert _matches_reason(env, "schema mismatch") is False
+
+
+def test_parse_dlq_envelope_none_and_invalid_json() -> None:
+    assert parse_dlq_envelope(None) is None
+    assert parse_dlq_envelope("{not valid json") is None

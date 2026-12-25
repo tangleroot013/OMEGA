@@ -52,7 +52,7 @@ def detect_script_family(text: str) -> str:
         else:
             family = "other"
         counts[family] = counts.get(family, 0) + 1
-    if not counts:
+    if not text or not counts:
         return "empty"
     return max(counts.items(), key=lambda item: item[1])[0]
 
