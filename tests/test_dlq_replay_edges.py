@@ -51,3 +51,13 @@ def test_matches_reason_and_export_fallback_fields() -> None:
 def test_parse_dlq_envelope_none_and_invalid_json() -> None:
     assert parse_dlq_envelope(None) is None
     assert parse_dlq_envelope("{not valid json") is None
+
+
+def test_extract_replay_payload_keys_and_fallback() -> None:
+    key, payload = extract_replay_payload({"payload": {"device_id": "dev-42", "temp": 21.5}})
+    assert key == "dev-42"
+    assert payload == {"device_id": "dev-42", "temp": 21.5}
+
+    raw_key, raw_val = extract_replay_payload({"raw_payload": "plain-string-payload"})
+    assert raw_key is None
+    assert raw_val == "plain-string-payload"

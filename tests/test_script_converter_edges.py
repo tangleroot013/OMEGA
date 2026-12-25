@@ -18,3 +18,11 @@ def test_detect_script_empty_and_nested_export(tmp_path: Path) -> None:
     )
     assert summary.records_converted == 1
     assert nested_out.is_file()
+
+
+def test_convert_text_normalization_modes() -> None:
+    from telemetry.script_converter import convert_text
+
+    assert convert_text("ABC", target="lower") == "abc"
+    assert convert_text("e\u0301", target="nfc") == "\u00e9"
+    assert convert_text("\uff21\uff22", target="nfkc") == "AB"

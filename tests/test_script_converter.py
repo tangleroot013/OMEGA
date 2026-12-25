@@ -43,3 +43,26 @@ def test_export_formats_and_cli_error(tmp_path: Path, capsys: pytest.CaptureFixt
     captured = capsys.readouterr()
     assert rc == 1
     assert "Next step:" in captured.out
+
+
+def test_cli_plain_text_input_and_export(tmp_path: Path) -> None:
+    src_file = tmp_path / "notes.txt"
+    out_file = tmp_path / "notes_out.json"
+    src_file.write_text("Über cool\n\nSecond line\n", encoding="utf-8")
+
+    rc = main(
+        [
+            "--input",
+            str(src_file),
+            "--output",
+            str(out_file),
+            "--target",
+            "ascii",
+            "--format",
+            "json",
+        ]
+    )
+    assert rc == 0
+    rows = json.loads(out_file.read_text(encoding="utf-8"))
+    assert len(rows) == 2
+    assert rows[0]["converted_text"] == "Uber cool"
