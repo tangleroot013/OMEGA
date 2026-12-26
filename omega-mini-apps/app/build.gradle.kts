@@ -17,7 +17,7 @@ kapt {
     correctErrorTypes = true
     arguments {
         arg("room.schemaLocation", "$projectDir/schemas")
-        arg("room.incremental", "true")
+        arg("room.incremental", "false")
     }
 }
 
@@ -25,6 +25,10 @@ android {
     namespace = "com.keystone.health"
     compileSdk = 35
     defaultConfig {
+        ndk {
+            abiFilters += listOf("arm64-v8a", "x86_64")
+        }
+
         applicationId = "com.keystone.health"
         minSdk = 26
         targetSdk = 35
