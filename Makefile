@@ -73,3 +73,8 @@ health-summary:
 
 guarded-health:
 	./scripts/run_guarded_json.sh repo_health_check 60 -- bash -c 'set -euo pipefail; ./scripts/check_scripts.sh; ./scripts/repo_health_summary.sh'
+
+.PHONY: scaffold-strict
+
+scaffold-strict:
+	./scripts/run_guarded_json.sh scaffold_strict 120 -- ./scripts/scaffold_strict.sh
