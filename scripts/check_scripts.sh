@@ -1,19 +1,34 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-[ -d "scripts" ] || { echo "No scripts/ directory found." >&2; exit 1; }
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+cd "$ROOT"
 
-shopt -s nullglob
-files=(scripts/*.sh)
-if [ "${#files[@]}" -eq 0 ]; then
-  echo "No .sh files found in scripts/."
+SCRIPTS_DIR="./scripts"
+if [ ! -d "$SCRIPTS_DIR" ]; then
+  echo "No scripts directory found at $SCRIPTS_DIR" >&2
+  exit 1
+fi
+
+COUNT=0
+FAILURES=0
+
+while IFS= read -r -d '' script_path; do
+  COUNT=$((COUNT + 1))
+  if ! bash -n "$script_path"; then
+    echo "Syntax check failed: $script_path" >&2
+    FAILURES=$((FAILURES + 1))
+  fi
+done < <(find "$SCRIPTS_DIR" -type f -name '*.sh' -print0 | sort -z)
+
+if [ "$COUNT" -eq 0 ]; then
+  echo "No .sh scripts found under $SCRIPTS_DIR."
   exit 0
 fi
 
-for f in "${files[@]}"; do
-  bash -n "$f"
-  if [ ! -x "$f" ]; then
-    echo "WARN (not executable): $f"
-  fi
-done
-echo "Syntax-checked ${#files[@]} script(s) in scripts/."
+if [ "$FAILURES" -gt 0 ]; then
+  echo "Syntax check failed for ${FAILURES} of ${COUNT} script(s) under scripts/." >&2
+  exit 1
+fi
+
+echo "Syntax-checked ${COUNT} script(s) in scripts/ (recursive)."
