@@ -31,3 +31,45 @@ fmt:
 
 handover:
 	$(PYTHON) omega-scaffold/scripts/validate_handover.py omega-scaffold/examples/handover.json --schema omega-scaffold/schemas/handover.schema.json
+
+.PHONY: quick-check doctor-crostini
+
+quick-check:
+	./scripts/quick_check.sh
+
+doctor-crostini:
+	./scripts/doctor_crostini.sh
+
+.PHONY: clean-caches env-diff check-scripts
+
+clean-caches:
+	./scripts/clean_caches.sh
+
+env-diff:
+	./scripts/env_diff.sh
+
+check-scripts:
+	./scripts/check_scripts.sh
+
+.PHONY: auto-verify prune-logs
+
+auto-verify:
+	./scripts/auto_verify.sh
+
+prune-logs:
+	./scripts/prune_logs.sh
+
+.PHONY: gate
+
+gate:
+	./scripts/autonomous_gate.sh $(GATE_ARGS)
+
+.PHONY: health-summary
+
+health-summary:
+	./scripts/repo_health_summary.sh
+
+.PHONY: guarded-health
+
+guarded-health:
+	./scripts/run_guarded_json.sh repo_health_check 60 -- bash -c 'set -euo pipefail; ./scripts/check_scripts.sh; ./scripts/repo_health_summary.sh'

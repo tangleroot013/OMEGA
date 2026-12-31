@@ -13,3 +13,8 @@ dist/
 *.key
 rclone.conf
 artifacts/
+
+# Runtime logs, locks, and virtualenv backups
+.logs/
+.locks/
+.venv.bak.*
